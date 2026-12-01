@@ -597,6 +597,65 @@ footer a:hover{color:var(--yl)}
 .top:not(.solid) .prog{background:#fff}
 .cl{background:rgba(255,255,255,.12)}
 @media (max-width:1100px){.hero-clouds{display:none}}
+
+/* ===== services bento ===== */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(250px,auto);gap:16px}
+.sv{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:22px;min-height:250px;background:linear-gradient(150deg,#1A2949 0%,#101B33 55%,#0F2F86 100%)}
+.sv-bg{position:absolute;inset:0;z-index:-2}
+.sv-bg img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.sv::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(10,18,36,.96) 8%,rgba(10,18,36,.6) 45%,rgba(10,18,36,.12) 100%);transition:background .5s var(--ease)}
+.sv:hover .sv-bg img{transform:scale(1.08)}
+.sv:hover::after{background:linear-gradient(to top,rgba(10,18,36,.97) 15%,rgba(16,40,110,.72) 60%,rgba(20,73,204,.35) 100%)}
+.sv-ic{width:52px;height:52px;border-radius:16px;background:var(--y);display:grid;place-items:center;box-shadow:0 8px 24px rgba(20,73,204,.45)}
+.sv-ic svg{width:28px;height:28px}
+.sv-body h3{font-size:22px;font-weight:800;margin:0 0 6px;color:#fff}
+.sv-body p{font-size:15px;line-height:1.8;color:#D3DCEE;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sv-go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:700;font-size:14px;text-decoration:none;transition:background .25s,color .25s,gap .3s var(--ease)}
+.sv-go svg{width:16px;height:16px}
+.sv:hover .sv-go,.sv-go:focus-visible{background:#fff;color:var(--ink);gap:12px}
+.sv-go::before{content:"";position:absolute;inset:0;z-index:1}
+.sv-go{position:static}
+.sv-go>*{position:relative;z-index:2}
+.sv-xl{grid-column:span 2;grid-row:span 2;padding:32px}
+.sv-xl .sv-body h3{font-size:clamp(28px,2.6vw,38px);font-weight:900}
+.sv-xl .sv-body p{font-size:17px;-webkit-line-clamp:4;max-width:44ch}
+.sv-xl .sv-ic{width:64px;height:64px;border-radius:20px}
+.sv-xl .sv-ic svg{width:34px;height:34px}
+.sv-w{grid-column:span 2}
+.sv-help{grid-column:span 2;border-radius:26px;padding:28px 30px;background:var(--y);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;overflow:hidden;isolation:isolate}
+.sv-help::before{content:"";position:absolute;inset-inline-start:-40px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08);z-index:-1}
+.sv-help h3{font-size:24px;font-weight:900;margin-bottom:6px}
+.sv-help p{color:#E6EDFF;font-size:15px;max-width:40ch}
+.sv-help .btn{background:#fff;color:var(--ink);flex:none}
+.sv-help .btn:hover{background:#EEF3FF}
+@media (hover:hover){.sv:not(.sv-xl) .sv-body p{-webkit-line-clamp:2}.sv:hover .sv-body p{-webkit-line-clamp:5}}
+@media (max-width:1100px){.bento{grid-template-columns:1fr 1fr}.sv-xl{grid-column:span 2;grid-row:span 1;min-height:380px}.sv-w,.sv-help{grid-column:span 2}}
+@media (max-width:767px){.bento{grid-template-columns:1fr;gap:12px}.sv,.sv-xl,.sv-w,.sv-help{grid-column:auto;grid-row:auto}.sv{min-height:230px;padding:20px}.sv-xl{min-height:340px;padding:24px}.sv-body p{-webkit-line-clamp:3}.sv-help{flex-direction:column;align-items:stretch;padding:24px}.sv-help .btn{width:100%}}
+
+/* ===== perks ribbon ===== */
+.perks{background:#fff;border-bottom:1px solid var(--line)}
+.perks-in{display:grid;grid-template-columns:repeat(4,1fr)}
+.perk{display:flex;align-items:center;gap:14px;padding:30px 22px;border-inline-start:1px solid var(--line)}
+.perk:first-child{border-inline-start:0;padding-inline-start:0}
+.pk-ic{flex:none;width:50px;height:50px;border-radius:15px;background:var(--y-soft);color:var(--y);display:grid;place-items:center}
+.pk-ic svg{width:26px;height:26px}
+.perk b{display:block;font:800 17px/1.4 var(--disp)}
+.perk small{display:block;color:var(--steel);font-size:14px;font-weight:600}
+@media (max-width:1100px){.perks-in{grid-template-columns:1fr 1fr}.perk:nth-child(3){border-inline-start:0;padding-inline-start:0}.perk:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:767px){.perk{padding:20px 12px;gap:10px}.pk-ic{width:42px;height:42px;border-radius:12px}.perk b{font-size:15px}.perk small{font-size:12.5px}}
+
+/* ===== image fallbacks: designed surfaces even if a photo fails ===== */
+.about-img,.duo figure,.g-item,.band-bg,.frame .ph{background:linear-gradient(150deg,#1A2949,#101B33 55%,#0F2F86)}
+img{color:transparent}
+@media (max-width:767px){
+  .sv{min-height:0;padding:18px;gap:28px}
+  .sv-xl{min-height:300px}
+  .sv-ic{width:44px;height:44px;border-radius:13px}.sv-ic svg{width:24px;height:24px}
+  .sv-body h3{font-size:20px}
+  .sv-body p{font-size:14px;-webkit-line-clamp:2}
+  .sv-xl .sv-body p{-webkit-line-clamp:3;font-size:15px}
+  .sv-go{margin-top:12px;padding:8px 14px;font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -722,6 +781,14 @@ footer a:hover{color:var(--yl)}
     <span>ونش رفع عفش</span><span>نقل أثاث</span><span>فك وتركيب</span><span>تغليف</span><span>القاهرة</span><span>الجيزة</span><span>ونش رفع عفش</span><span>نقل أثاث</span><span>فك وتركيب</span><span>تغليف</span><span>القاهرة</span><span>الجيزة</span>
   </div>
 </div>
+<section class="perks" aria-label="مميزات الخدمة">
+  <div class="wrap perks-in">
+    <div class="perk"><span class="pk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V8l9-4v3M6 8l9 3"/><path d="M15 7v5"/></svg></span><div><b>رفع بالونش</b><small>حسب ظروف كل موقع</small></div></div>
+    <div class="perk"><span class="pk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></span><div><b>فك وتغليف</b><small>على حسب نوع كل قطعة</small></div></div>
+    <div class="perk"><span class="pk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span><div><b>تنسيق كامل</b><small>من الاستلام للتسليم</small></div></div>
+    <div class="perk"><span class="pk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><div><b>سعر واضح</b><small>متفق عليه قبل الحجز</small></div></div>
+  </div>
+</section>
 
 <!-- ================= ABOUT ================= -->
 <section class="sec" aria-labelledby="about-h">
@@ -745,49 +812,72 @@ footer a:hover{color:var(--yl)}
 </section>
 
 <!-- ================= SERVICES ================= -->
-<section class="hscroll paper" id="services" aria-labelledby="svc-h">
-  <div class="hs-sticky">
-    <div class="hs-head head" style="margin-bottom:40px"><h2 id="svc-h" class="reveal">كل اللي محتاجه في نقلة واحدة</h2><p>اطلب خدمة لوحدها، أو اجمع أكتر من خدمة في طلب واحد.</p></div>
-    <div class="hs-track" id="hsTrack">
-      <article class="svc feat">
-        <div class="svc-ph"><img src="https://sharktrans.com/wp-content/uploads/2026/06/ونش-رفع-عفش-ونش-العمدة-لرفع-الاثاث.webp" alt="ونش العمدة بيرفع أثاث لدور عالي" loading="lazy" decoding="async"></div>
-        <h3>ونش رفع عفش</h3>
-        <p>بيرفع وينزّل القطع من برّه المبنى لما السلم أو المدخل ما يسمحش. استخدامه بيتحدد حسب ارتفاع الدور ومسار الرفع والحمولة ومكان وقوف المعدات.</p>
-        <a href="https://wa.me/201005459221?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%88%D9%86%D8%B4%20%D8%B1%D9%81%D8%B9%20%D8%B9%D9%81%D8%B4" target="_blank" rel="noopener">اطلب ونش<svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        
+<section class="sec paper" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="head"><h2 id="svc-h" class="reveal">كل اللي محتاجه في نقلة واحدة</h2><p>اطلب خدمة لوحدها، أو اجمع أكتر من خدمة في طلب واحد ونرتّبها معاك بالترتيب الصح.</p></div>
+    <div class="bento">
+      <article class="sv sv-xl">
+        <div class="sv-bg"><img src="https://sharktrans.com/wp-content/uploads/2026/06/ونش-رفع-عفش-ونش-العمدة-لرفع-الاثاث.webp" alt="ونش العمدة بيرفع أثاث لدور عالي" loading="lazy" decoding="async"></div>
+        <span class="sv-ic" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 24h20M7 24V10l14-6v4M7 10l14 4" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="14" width="6" height="4"/></svg></span>
+        <div class="sv-body">
+          <h3>ونش رفع عفش</h3>
+          <p>بيرفع وينزّل القطع من برّه المبنى لما السلم أو المدخل ما يسمحش. استخدامه بيتحدد حسب ارتفاع الدور ومسار الرفع والحمولة ومكان وقوف المعدات.</p>
+          <a class="sv-go" href="https://wa.me/201005459221?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%88%D9%86%D8%B4%20%D8%B1%D9%81%D8%B9%20%D8%B9%D9%81%D8%B4" target="_blank" rel="noopener">اطلب ونش<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
       </article>
-      <article class="svc inv">
-        <div class="svc-ph"><img src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث-ونش-رفع-اثاث.webp" alt="عربية نقل الأثاث" loading="lazy" decoding="async"></div>
-        <h3>نقل الأثاث</h3>
-        <p>نقل أثاث البيوت والمكاتب من عنوان لعنوان، مع ترتيب التحميل والتفريغ. وضّح كمية الحاجة والمسافة، وهل محتاج ونش في عنوان واحد ولا الاتنين.</p>
-        <a href="https://wa.me/201005459221?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%A3%D8%AB%D8%A7%D8%AB" target="_blank" rel="noopener">ناقش النقل<svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <article class="sv sv-a">
+        <div class="sv-bg"><img src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث-ونش-رفع-اثاث.webp" alt="عربية نقل الأثاث" loading="lazy" decoding="async"></div>
+        <span class="sv-ic" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 9h15v11H2zM17 13h5l4 4v3h-9"/><circle cx="7" cy="21.5" r="2.2"/><circle cx="21" cy="21.5" r="2.2"/></svg></span>
+        <div class="sv-body">
+          <h3>نقل الأثاث</h3>
+          <p>نقل أثاث البيوت والمكاتب من عنوان لعنوان، مع ترتيب التحميل والتفريغ. وضّح كمية الحاجة والمسافة، وهل محتاج ونش في عنوان واحد ولا الاتنين.</p>
+          <a class="sv-go" href="https://wa.me/201005459221?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%A3%D8%AB%D8%A7%D8%AB" target="_blank" rel="noopener">ناقش النقل<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
       </article>
-      <article class="svc">
-        <div class="svc-ph"><img src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث-ونش-رفع-عفش.webp" alt="فك وتجهيز الأثاث قبل النقل" loading="lazy" decoding="async"></div>
-        <h3>فك وتركيب</h3>
-        <p>دواليب وسراير وغرف نوم والقطع اللي محتاجة تجهيز قبل النقل. قول لنا لو فيه أثاث متثبت في الحيطة أو معمول بمقاس.</p>
-        <a href="https://wa.me/201005459221?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%81%D9%83%20%D9%88%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D8%A7%D9%84%D8%A3%D8%AB%D8%A7%D8%AB" target="_blank" rel="noopener">اطلب الفك والتركيب<svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <article class="sv sv-b">
+        <div class="sv-bg"><img src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث-ونش-رفع-عفش.webp" alt="فك وتجهيز الأثاث قبل النقل" loading="lazy" decoding="async"></div>
+        <span class="sv-ic" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 7a5 5 0 0 0-6.7 6.7L4 21l3 3 7.3-7.3A5 5 0 0 0 21 10l-3 3-3-.8-.8-3z" stroke-linejoin="round"/></svg></span>
+        <div class="sv-body">
+          <h3>فك وتركيب</h3>
+          <p>دواليب وسراير وغرف نوم والقطع اللي محتاجة تجهيز قبل النقل. قول لنا لو فيه أثاث متثبت في الحيطة أو معمول بمقاس.</p>
+          <a class="sv-go" href="https://wa.me/201005459221?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%81%D9%83%20%D9%88%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D8%A7%D9%84%D8%A3%D8%AB%D8%A7%D8%AB" target="_blank" rel="noopener">اطلب الفك والتركيب<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
       </article>
-      <article class="svc">
-        <div class="svc-ph"><img src="https://sharktrans.com/wp-content/uploads/2021/03/957ebf02-d5c1-4646-97f3-0acff5797a9b.jpg" alt="تغليف قطع الأثاث" loading="lazy" decoding="async"></div>
-        <h3>تغليف العفش</h3>
-        <p>تغليف على حسب الخامة: بابلز أو كرتون أو أغطية. وضّح القطع اللي محتاجة حماية زيادة، ونحدد المواد اللي داخلة في طلبك.</p>
-        <a href="https://wa.me/201005459221?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%BA%D9%84%D9%8A%D9%81%20%D8%A7%D9%84%D8%B9%D9%81%D8%B4" target="_blank" rel="noopener">استفسر عن التغليف<svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <article class="sv sv-c">
+        <div class="sv-bg"><img src="https://sharktrans.com/wp-content/uploads/2021/03/957ebf02-d5c1-4646-97f3-0acff5797a9b.jpg" alt="تغليف قطع الأثاث" loading="lazy" decoding="async"></div>
+        <span class="sv-ic" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M25 9 14 3 3 9v10l11 6 11-6zM3 9l11 6 11-6M14 15v10" stroke-linejoin="round"/></svg></span>
+        <div class="sv-body">
+          <h3>تغليف العفش</h3>
+          <p>تغليف على حسب الخامة: بابلز أو كرتون أو أغطية. وضّح القطع اللي محتاجة حماية زيادة، ونحدد المواد اللي داخلة في طلبك.</p>
+          <a class="sv-go" href="https://wa.me/201005459221?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%BA%D9%84%D9%8A%D9%81%20%D8%A7%D9%84%D8%B9%D9%81%D8%B4" target="_blank" rel="noopener">استفسر عن التغليف<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
       </article>
-      <article class="svc inv">
-        <div class="svc-ph"><img src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث.webp" alt="نقلة كاملة مع ونش العمدة" loading="lazy" decoding="async"></div>
-        <h3>نقلة كاملة</h3>
-        <p>طلب واحد بيجمع الفك والتجهيز والنقل وإعادة التركيب، وتضيف الونش أو التغليف حسب حالة الأثاث والمبنيين.</p>
-        <a href="https://wa.me/201005459221?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D9%82%D9%84%20%D9%85%D8%B9%20%D9%81%D9%83%20%D9%88%D8%AA%D8%B1%D9%83%D9%8A%D8%A8" target="_blank" rel="noopener">نسّق النقلة<svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <article class="sv sv-d">
+        <div class="sv-bg"><img src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث.webp" alt="نقلة كاملة مع ونش العمدة" loading="lazy" decoding="async"></div>
+        <span class="sv-ic" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h8v8H4zM16 4h8v8h-8zM4 16h8v8H4zM16 16h8v8h-8z"/></svg></span>
+        <div class="sv-body">
+          <h3>نقلة كاملة</h3>
+          <p>طلب واحد بيجمع الفك والتجهيز والنقل وإعادة التركيب، وتضيف الونش أو التغليف حسب حالة الأثاث والمبنيين.</p>
+          <a class="sv-go" href="https://wa.me/201005459221?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D9%82%D9%84%20%D9%85%D8%B9%20%D9%81%D9%83%20%D9%88%D8%AA%D8%B1%D9%83%D9%8A%D8%A8" target="_blank" rel="noopener">نسّق النقلة<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
       </article>
-      <article class="svc">
-        <div class="svc-ph"><img src="https://sharktrans.com/wp-content/uploads/2021/03/WhatsApp-Image-2021-03-09-at-2.25.35-PM-1.jpeg" alt="نقل الأجهزة والقطع الكبيرة" loading="lazy" decoding="async"></div>
-        <h3>أجهزة وقطع كبيرة</h3>
-        <p>تلاجات وغسالات وكنب كبير محتاجين مراجعة المقاسات ومسار الخروج والدخول. ابعت صور القطع ومقاساتها.</p>
-        <a href="https://wa.me/201005459221?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D9%88%D8%A7%D9%84%D9%82%D8%B7%D8%B9%20%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1%D8%A9" target="_blank" rel="noopener">ابعت تفاصيل القطع<svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <article class="sv sv-w">
+        <div class="sv-bg"><img src="https://sharktrans.com/wp-content/uploads/2021/03/WhatsApp-Image-2021-03-09-at-2.25.35-PM-1.jpeg" alt="نقل الأجهزة والقطع الكبيرة" loading="lazy" decoding="async"></div>
+        <span class="sv-ic" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="8" y="2" width="12" height="24" rx="2"/><path d="M8 10h12M11 5.5v1.5M11 13v4"/></svg></span>
+        <div class="sv-body">
+          <h3>أجهزة وقطع كبيرة</h3>
+          <p>تلاجات وغسالات وكنب كبير محتاجين مراجعة المقاسات ومسار الخروج والدخول. ابعت صور القطع ومقاساتها.</p>
+          <a class="sv-go" href="https://wa.me/201005459221?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D9%88%D8%A7%D9%84%D9%82%D8%B7%D8%B9%20%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1%D8%A9" target="_blank" rel="noopener">ابعت تفاصيل القطع<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
       </article>
+      <aside class="sv-help">
+        <div>
+          <h3>مش متأكد محتاج إيه؟</h3>
+          <p>ابعت صور المكان والقطع على واتساب، ونقولك الخدمة المناسبة والتجهيزات اللازمة.</p>
+        </div>
+        <a class="btn b-y" href="https://wa.me/201005459221" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>ابعت الصور</a>
+      </aside>
     </div>
-    <div class="hs-bar" aria-hidden="true"><i id="hsBar"></i></div>
   </div>
 </section>
 
@@ -1159,6 +1249,7 @@ footer a:hover{color:var(--yl)}
   var hs=document.querySelector('.hscroll'), track=document.getElementById('hsTrack'), bar=document.getElementById('hsBar');
   var desk=matchMedia('(min-width:1101px)');
   function sizeHS(){
+    if(!hs) return;
     if(desk.matches && !RM){ var shift=track.scrollWidth-innerWidth; hs.style.height=(innerHeight+Math.max(shift,0))+'px'; hs.dataset.shift=Math.max(shift,0); }
     else { hs.style.height=''; track.style.transform=''; hs.dataset.shift=0; }
   }
@@ -1177,7 +1268,7 @@ footer a:hover{color:var(--yl)}
     var r=st.getBoundingClientRect(), p=Math.min(Math.max((vh*.85-r.top)/(r.height+vh*.35),0),1), on=Math.floor(p*words.length*1.05);
     if(on!==lastOn){ var lo=Math.min(on,lastOn<0?0:lastOn), hi=Math.max(on,lastOn<0?words.length:lastOn); for(var wi=lo;wi<hi&&wi<words.length;wi++) words[wi].classList.toggle('on', wi<on); lastOn=on; }
     // horizontal
-    var shift=+hs.dataset.shift||0;
+    var shift=hs?(+hs.dataset.shift||0):0;
     if(shift){ var hr=hs.getBoundingClientRect(), hp=Math.min(Math.max(-hr.top/shift,0),1); track.style.transform='translateX('+(hp*shift)+'px)'; bar.parentNode.style.setProperty('--hp',hp); bar.style.transform='scaleX('+hp+')'; }
     // steps
     var sr=sb.getBoundingClientRect(), sp=Math.min(Math.max((vh*.55-sr.top)/sr.height,0),1);
