@@ -716,6 +716,65 @@ section{position:relative}
 @media (max-width:767px){.fcard{padding:10px 14px 10px 10px}.fcard b{font-size:13px}.fcard small{font-size:11px}.fc-ic{width:34px;height:34px}.d-ring{width:70px;height:70px;border-width:10px}.d-dots{display:none}.deco-final .fl-box{width:56px}.fl-box.b2{width:70px}}
 .hero.off .fchip{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.fchip,.fcard,.d-ring,.d-plus,.d-dots,.fl-box{animation:none!important}}
+
+/* ===== lower sections polish ===== */
+.st-top{display:flex;align-items:center;justify-content:space-between}
+.st-ic{width:50px;height:50px;border-radius:15px;background:rgba(255,255,255,.07);color:var(--yl);display:grid;place-items:center;transition:background .4s,color .4s}
+.st-ic svg{width:26px;height:26px}
+.step.on .st-ic{background:rgba(255,255,255,.18);color:#fff}
+.step{border:1px solid rgba(255,255,255,.06)}
+.tp-ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--y-soft);color:var(--y);display:grid;place-items:center;transition:background .3s,color .3s}
+.tp-ic svg{width:24px;height:24px}
+.tip:hover .tp-ic{background:var(--y);color:#fff}
+.tip{align-items:flex-start}
+.duo{position:relative}
+.fc3{top:44%;left:calc(50% - 105px);z-index:3}
+@media (max-width:767px){.fc3{top:auto;bottom:-14px;left:calc(50% - 90px)}}
+.qb-form legend{display:flex;align-items:center;gap:10px}
+.lg-n{width:30px;height:30px;border-radius:50%;background:var(--y);color:#fff;display:grid;place-items:center;font:800 14px var(--disp)}
+.inp:focus{border-color:var(--y);box-shadow:0 0 0 4px var(--y-soft)}
+.phone{margin-top:6px;border-radius:30px;background:#0B1326;padding:10px;box-shadow:inset 0 0 0 2px #24365E}
+.ph-top{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:22px 22px 0 0;background:#1B2B4F;color:#fff}
+.ph-top b{display:block;font:800 15px var(--disp)}
+.ph-top small{display:block;font-size:12px;color:#B5C2D8;text-align:right}
+.ph-av{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;padding:6px}
+.ph-av svg{width:100%;height:100%}
+.ph-chat{padding:16px 12px 18px;border-radius:0 0 22px 22px;background:#E9EEF6 radial-gradient(rgba(16,27,51,.08) 1px,transparent 1.2px) 0 0/16px 16px;min-height:200px}
+.ph-chat .bubble{position:relative;margin:0;max-width:92%;margin-inline-start:auto;border-radius:16px 4px 16px 16px;box-shadow:0 2px 0 rgba(16,27,51,.08)}
+.ask{margin-top:30px;padding:26px;border-radius:24px;background:var(--ink);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.ask::after{content:"";position:absolute;inset-inline-end:-50px;top:-50px;width:160px;height:160px;border-radius:50%;background:var(--y);opacity:.35;z-index:-1}
+.ask-ic{width:46px;height:46px;border-radius:14px;background:var(--y);display:grid;place-items:center;margin-bottom:14px}
+.ask-ic svg{width:24px;height:24px}
+.ask h3{font-size:21px;color:#fff}
+.ask p{color:#B5C2D8;font-size:15px;margin-top:4px}
+.ask-acts{display:flex;gap:10px;margin-top:18px}
+.ask-acts .btn{flex:1;min-height:48px;padding:10px 14px;font-size:15px}
+.final{padding:110px 0 120px;text-align:start}
+.final .swing{position:absolute;top:0;inset-inline-start:12%;margin:0;width:90px;z-index:1}
+.fin-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.final h2{margin-top:0}
+.final .fin-copy p{margin:16px 0 0;max-width:44ch}
+.fin-tags{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.fin-tags li{padding:8px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);font-weight:700;font-size:15px}
+.fin-card{background:var(--ink);border-radius:30px;padding:34px;display:flex;flex-direction:column;gap:12px;box-shadow:14px 14px 0 rgba(10,18,36,.35);position:relative}
+.fin-card small{color:#B5C2D8;font-weight:700;font-size:15px}
+.final .fin-card .big-tel{margin:0;padding:0;background:none;font:900 clamp(34px,3.6vw,50px)/1.1 var(--disp);color:#fff;text-align:start}
+.fin-alt{color:var(--yl);text-decoration:none;font-weight:700;font-size:17px}
+.fin-card .btn{margin-top:10px}
+.social{display:flex;gap:10px;margin-top:18px}
+.social a{width:44px;height:44px;border-radius:12px;background:var(--ink3);color:#fff;display:grid;place-items:center;transition:background .25s,transform .25s var(--ease)}
+.social a:hover{background:var(--y);transform:translateY(-3px)}
+.social svg{width:20px;height:20px}
+.fg{grid-template-columns:1.4fr 1fr 1fr 1fr 1.1fr}
+.f-mark{font:900 clamp(60px,12vw,190px)/1 var(--disp);color:rgba(255,255,255,.035);text-align:center;margin:10px 0 -30px;user-select:none;white-space:nowrap;overflow:hidden}
+@media (max-width:1100px){.fin-grid{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}.final .swing{display:none}}
+@media (max-width:767px){.final{padding:80px 0 90px}.fin-card{padding:24px;box-shadow:8px 8px 0 rgba(10,18,36,.35)}.fin-tags li{font-size:13px;padding:6px 12px}.fg>div:last-child{grid-column:1/-1}.ask{padding:22px}.f-mark{margin-bottom:-12px}}
+.fl-box.b1{top:10%;left:auto;right:3%;width:70px}
+.fl-box.b2{top:auto;bottom:8%;right:auto;left:3%;width:100px}
+.fl-box.b3{top:8%;bottom:auto;left:44%;width:54px}
+.f-mark{font-size:clamp(48px,9vw,140px);margin:0 0 -18px}
+.ask::after{opacity:.22}
+@media (max-width:767px){.fl-box.b1,.fl-box.b3{display:none}}
 </style>
 </head>
 <body>
@@ -996,10 +1055,10 @@ section{position:relative}
     <div class="steps" id="stepsBox">
       <div class="cable" aria-hidden="true"><i></i></div>
       <svg class="hook" viewBox="0 0 40 60" aria-hidden="true"><rect x="12" y="0" width="16" height="18" rx="3" fill="#8AB0FF"/><path d="M20 18v14a10 10 0 1 1-10 10" fill="none" stroke="#8AB0FF" stroke-width="5" stroke-linecap="round"/></svg>
-      <article class="step"><span class="n">١</span><h3>شارك تفاصيل النقل</h3><p>منطقة الاستلام والتسليم، والدور في كل مبنى، والميعاد، وقائمة مختصرة بالعفش.</p></article>
-      <article class="step"><span class="n">٢</span><h3>وضّح ظروف الموقع</h3><p>صور القطع الكبيرة والمداخل والشارع، ووجود أسانسير أو قيود على الوقوف ومواعيد دخول المبنى.</p></article>
-      <article class="step"><span class="n">٣</span><h3>راجع عرض السعر</h3><p>الخدمات والعمالة والتجهيزات المشمولة وشروط الحجز، قبل ما تأكد الميعاد.</p></article>
-      <article class="step"><span class="n">٤</span><h3>جهّز ليوم الانتقال</h3><p>فضّي المداخل ومكان الوقوف، وحدد شخص يستلم ويسلّم ويتابع توزيع القطع في المكان الجديد.</p></article>
+      <article class="step"><div class="st-top"><span class="n">١</span><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg></span></div><h3>شارك تفاصيل النقل</h3><p>منطقة الاستلام والتسليم، والدور في كل مبنى، والميعاد، وقائمة مختصرة بالعفش.</p></article>
+      <article class="step"><div class="st-top"><span class="n">٢</span><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></div><h3>وضّح ظروف الموقع</h3><p>صور القطع الكبيرة والمداخل والشارع، ووجود أسانسير أو قيود على الوقوف ومواعيد دخول المبنى.</p></article>
+      <article class="step"><div class="st-top"><span class="n">٣</span><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span></div><h3>راجع عرض السعر</h3><p>الخدمات والعمالة والتجهيزات المشمولة وشروط الحجز، قبل ما تأكد الميعاد.</p></article>
+      <article class="step"><div class="st-top"><span class="n">٤</span><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8.5 15l2.5 2.5 4.5-4.5"/></svg></span></div><h3>جهّز ليوم الانتقال</h3><p>فضّي المداخل ومكان الوقوف، وحدد شخص يستلم ويسلّم ويتابع توزيع القطع في المكان الجديد.</p></article>
     </div>
   </div>
 </section>
@@ -1022,7 +1081,7 @@ section{position:relative}
 <!-- ================= CARE ================= -->
 <section class="sec" aria-labelledby="care-h">
   <div class="wrap care">
-    <div class="duo">
+    <div class="duo"><div class="fcard fc3" aria-hidden="true"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>حماية حاجتك</b><small>تغليف حسب كل خامة</small></span></div>
       <figure><img data-parallax="0.08" src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث-ونش-رفع-عفش.webp" width="500" height="750" alt="فك وتجهيز الأثاث قبل النقل" loading="lazy" decoding="async"></figure>
       <figure><img data-parallax="0.14" src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث-ونش-رفع-اثاث.webp" width="500" height="750" alt="عربية نقل الأثاث" loading="lazy" decoding="async"></figure>
     </div>
@@ -1030,9 +1089,9 @@ section{position:relative}
       <h2 id="care-h" class="reveal">العناية بتبدأ قبل التحميل</h2>
       <p style="color:var(--steel);margin-top:18px">شوية تجهيز بسيط قبل يوم النقل بيوفّر وقت كتير ويحمي حاجتك.</p>
       <div class="tips">
-        <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="#101B33" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><div><h3>صوّر قبل الفك</h3><p>صوّر ترتيب الأجزاء، وحط المسامير والإكسسوارات في أكياس مكتوب عليها اسم القطعة.</p></div></div>
-        <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="#101B33" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z"/></svg><div><h3>تغليف يناسب الخامة</h3><p>افصل الزجاج المتحرك والحاجات الصغيرة، ووضّح الأسطح اللي بتتخدش بسهولة.</p></div></div>
-        <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="#101B33" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 12 12 20l-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><div><h3>اكتب اسم الأوضة على كل كرتونة</h3><p>حدد أماكن القطع الكبيرة قبل ما توصل، وخلّي المستندات والحاجات الغالية معاك.</p></div></div>
+        <div class="tip"><span class="tp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>صوّر قبل الفك</h3><p>صوّر ترتيب الأجزاء، وحط المسامير والإكسسوارات في أكياس مكتوب عليها اسم القطعة.</p></div></div>
+        <div class="tip"><span class="tp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z"/></svg></span><div><h3>تغليف يناسب الخامة</h3><p>افصل الزجاج المتحرك والحاجات الصغيرة، ووضّح الأسطح اللي بتتخدش بسهولة.</p></div></div>
+        <div class="tip"><span class="tp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 12 20l-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><h3>اكتب اسم الأوضة على كل كرتونة</h3><p>حدد أماكن القطع الكبيرة قبل ما توصل، وخلّي المستندات والحاجات الغالية معاك.</p></div></div>
       </div>
     </div>
   </div>
@@ -1044,19 +1103,19 @@ section{position:relative}
     <div class="head"><h2 id="q-h" class="reveal">جهّز طلبك في دقيقة</h2><p>السعر بيتحدد حسب الدور وكمية العفش ومقاساته وظروف الوصول والمسافة. اختار اللي محتاجه، والرسالة هتتكتب لوحدها وتتبعت على واتساب.</p></div>
     <div class="qb">
       <form class="qb-form" id="qbForm" onsubmit="return false">
-        <fieldset><legend>العنوانين</legend>
+        <fieldset><legend><span class="lg-n">١</span>العنوانين</legend>
           <div class="row2">
             <div><label class="sr" for="qFrom">منطقة الاستلام</label><input class="inp" id="qFrom" placeholder="منطقة الاستلام، مثلًا: مدينة نصر" autocomplete="off"></div>
             <div><label class="sr" for="qTo">منطقة التسليم</label><input class="inp" id="qTo" placeholder="منطقة التسليم، مثلًا: التجمع" autocomplete="off"></div>
           </div>
         </fieldset>
-        <fieldset><legend>الدور</legend>
+        <fieldset><legend><span class="lg-n">٢</span>الدور</legend>
           <div class="row2">
             <div><label class="sr" for="qF1">دور الاستلام</label><select class="inp" id="qF1"><option value="">دور الاستلام</option></select></div>
             <div><label class="sr" for="qF2">دور التسليم</label><select class="inp" id="qF2"><option value="">دور التسليم</option></select></div>
           </div>
         </fieldset>
-        <fieldset><legend>الخدمات المطلوبة</legend>
+        <fieldset><legend><span class="lg-n">٣</span>الخدمات المطلوبة</legend>
           <div class="tog" id="qSvc">
             <input type="checkbox" id="s1" value="ونش رفع" checked><label for="s1">ونش رفع</label>
             <input type="checkbox" id="s2" value="عربية نقل"><label for="s2">عربية نقل</label>
@@ -1065,7 +1124,7 @@ section{position:relative}
             <input type="checkbox" id="s5" value="أجهزة وقطع كبيرة"><label for="s5">أجهزة وقطع كبيرة</label>
           </div>
         </fieldset>
-        <fieldset style="margin:0"><legend>الحمولة والميعاد</legend>
+        <fieldset style="margin:0"><legend><span class="lg-n">٤</span>الحمولة والميعاد</legend>
           <div class="row2">
             <div><label class="sr" for="qLoad">الحمولة</label><select class="inp" id="qLoad"><option value="">حجم الحمولة</option><option>قطعة واحدة</option><option>كام قطعة</option><option>أوضة كاملة</option><option>شقة كاملة</option><option>مكتب</option></select></div>
             <div><label class="sr" for="qDate">الميعاد</label><input class="inp" id="qDate" type="date"></div>
@@ -1076,7 +1135,10 @@ section{position:relative}
         <div class="bubble-box">
           <h3>رسالتك جاهزة</h3>
           <p>ده اللي هيتبعت لنا على واتساب. تقدر تعدّل عليه قبل ما تبعت.</p>
-          <div class="bubble" id="qPreview" aria-live="polite"></div>
+          <div class="phone">
+            <div class="ph-top"><span class="ph-av" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M60 6 112 44v58a12 12 0 0 1-12 12H20a12 12 0 0 1-12-12V44z" fill="#1449CC"/><g transform="translate(26 104) rotate(-54)" stroke="#fff"><path d="M2 -7H62M2 7H62" stroke-width="8" stroke-linecap="round"/></g></svg></span><span><b>ونش العمدة</b><small class="tel">01005459221</small></span></div>
+            <div class="ph-chat"><div class="bubble" id="qPreview" aria-live="polite"></div></div>
+          </div>
           <a class="btn b-wa" id="qSend" href="https://wa.me/201005459221" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>ابعت الطلب على واتساب</a>
           <div class="factors">
             <div class="factor"><b>ونش بس ولا نقل كامل؟</b><span>عدد المواقع، وهل فيه عربية بين العنوانين.</span></div>
@@ -1120,7 +1182,13 @@ section{position:relative}
 <!-- ================= FAQ ================= -->
 <section class="sec paper" id="faq" aria-labelledby="fq-h"><div class="deco" aria-hidden="true"><span class="d-ring"></span><span class="d-plus"></span><span class="d-dots"></span></div>
   <div class="wrap faq-grid">
-    <div class="stick"><h2 id="fq-h" class="reveal">أسئلة قبل الحجز</h2><p style="color:var(--steel);margin-top:16px">لو سؤالك مش هنا، كلّمنا على طول.</p><a class="btn b-ink" style="margin-top:24px" href="tel:+201005459221"><svg aria-hidden="true"><use href="#i-phone"/></svg>اسأل العمدة</a></div>
+    <div class="stick"><h2 id="fq-h" class="reveal">أسئلة قبل الحجز</h2><p style="color:var(--steel);margin-top:16px">إجابات سريعة عن حجز الونش وتجهيز العفش.</p>
+      <div class="ask">
+        <span class="ask-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg></span>
+        <h3>سؤالك مش موجود؟</h3>
+        <p>كلّمنا أو ابعت رسالة، ونرد عليك بكل التفاصيل.</p>
+        <div class="ask-acts"><a class="btn b-y" href="tel:+201005459221"><svg aria-hidden="true"><use href="#i-phone"/></svg>اتصل</a><a class="btn b-wa" href="https://wa.me/201005459221" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>واتساب</a></div>
+      </div></div>
     <div class="faq">
       <details><summary>ينفع أحجز ونش لقطعة واحدة بس؟<span class="pm" aria-hidden="true"></span></summary><div class="ans"><div><p>أيوه. وضّح مقاسات القطعة والدور وابعت صور المكان، علشان تتأكد من إمكانية الرفع والتوفر والتكلفة قبل الحجز.</p></div></div></details>
       <details><summary>الونش ينفع لكل الأدوار؟<span class="pm" aria-hidden="true"></span></summary><div class="ans"><div><p>مش كل موقع أو ارتفاع مناسب لنفس المعدة. القرار بيتوقف على حدود تشغيل الونش والحمولة ومسار الرفع والمساحة المتاحة، وبيتأكد بعد مراجعة بيانات المبنى.</p></div></div></details>
@@ -1139,14 +1207,17 @@ section{position:relative}
   <svg class="fl-box b2" viewBox="0 0 64 64"><path d="M32 6 58 19v26L32 58 6 45V19z" fill="#fff" opacity=".14"/><path d="M6 19l26 13 26-13M32 32v26" stroke="#fff" stroke-width="2.5" fill="none" opacity=".5"/></svg>
   <svg class="fl-box b3" viewBox="0 0 64 64"><path d="M32 6 58 19v26L32 58 6 45V19z" fill="#fff" opacity=".14"/><path d="M6 19l26 13 26-13M32 32v26" stroke="#fff" stroke-width="2.5" fill="none" opacity=".5"/></svg>
 </div>
-  <svg class="swing" viewBox="0 0 120 200" aria-hidden="true"><path d="M60 0v120" stroke="#101B33" stroke-width="5"/><rect x="40" y="110" width="40" height="36" rx="6" fill="#101B33"/><path d="M60 146v20a16 16 0 1 1-16 16" fill="none" stroke="#101B33" stroke-width="8" stroke-linecap="round"/></svg>
-  <div class="wrap">
-    <h2 id="fin-h">جاهز تنقل؟</h2>
-    <p>كلّمنا دلوقتي وقول منطقتك والدور والميعاد، ونرتّب معاك الباقي.</p>
-    <a class="big-tel tel" href="tel:+201005459221">01005459221</a>
-    <div class="sub">
-      <a class="btn b-wa" href="https://wa.me/201005459221" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>واتساب</a>
-      <a class="btn b-line" href="tel:+201115229018"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="tel">01115229018</span></a>
+  <div class="wrap fin-grid">
+    <div class="fin-copy">
+      <h2 id="fin-h">جاهز تنقل؟</h2>
+      <p>كلّمنا دلوقتي وقول منطقتك والدور والميعاد، ونرتّب معاك الونش والعربية والعمالة.</p>
+      <ul class="fin-tags"><li>ونش رفع عفش</li><li>نقل أثاث</li><li>فك وتركيب</li><li>تغليف</li><li>القاهرة والجيزة</li></ul>
+    </div>
+    <div class="fin-card">
+      <small>اتصل بالعمدة</small>
+      <a class="big-tel tel" href="tel:+201005459221">01005459221</a>
+      <a class="fin-alt tel" href="tel:+201115229018">أو 01115229018</a>
+      <a class="btn b-wa" href="https://wa.me/201005459221" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>ابعت على واتساب</a>
     </div>
   </div>
 </section>
@@ -1163,11 +1234,13 @@ section{position:relative}
   </g>
   <path d="M52 57h42" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
   <g fill="#FFFFFF"><rect x="59" y="41" width="28" height="12" rx="3.5"/><rect x="52" y="35" width="9" height="18" rx="3.5"/><rect x="85" y="35" width="9" height="18" rx="3.5"/><rect x="61" y="30" width="24" height="12" rx="3.5"/></g>
-</g></svg></a><p style="margin-top:16px">رفع ونقل الأثاث في القاهرة والجيزة، مع الفك والتركيب والتغليف حسب احتياجك.</p><a href="https://www.facebook.com/omdatranspor/" style="display:inline-block;margin-top:10px;font-weight:700">تابعنا على فيسبوك</a></div>
+</g></svg></a><p style="margin-top:16px">رفع ونقل الأثاث في القاهرة والجيزة، مع الفك والتركيب والتغليف حسب احتياجك.</p><div class="social"><a href="https://www.facebook.com/omdatranspor/" target="_blank" rel="noopener" aria-label="فيسبوك ونش العمدة"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8H17l.6-4h-4.1V9c0-.6.4-1 1-1z"/></svg></a><a href="https://wa.me/201005459221" target="_blank" rel="noopener" aria-label="واتساب ونش العمدة"><svg><use href="#i-wa"/></svg></a><a href="tel:+201005459221" aria-label="اتصل بونش العمدة"><svg><use href="#i-phone"/></svg></a></div></div>
       <nav aria-label="الخدمات"><h3>خدماتنا</h3><ul><li><a href="#services">ونش رفع عفش</a></li><li><a href="#services">نقل الأثاث</a></li><li><a href="#services">فك وتركيب</a></li><li><a href="#services">تغليف</a></li><li><a href="#equipment">أنواع الأوناش</a></li></ul></nav>
+      <nav aria-label="مناطق"><h3>مناطق الخدمة</h3><ul><li><a href="https://sharktrans.com/ونش-رفع-اثاث-التجمع-الخامس">التجمع الخامس</a></li><li><a href="https://sharktrans.com/ونش-رفع-الاثاث-مدينة-نصر/">مدينة نصر</a></li><li><a href="https://sharktrans.com/أوناش-رفع-أثاث-بالمعادي/">المعادي</a></li><li><a href="https://sharktrans.com/أوناش-رفع-اثاث-بأكتوبر/">أكتوبر</a></li><li><a href="https://sharktrans.com/ونش-رفع-عفش-بالهرم-و-فيصل/">الهرم وفيصل</a></li></ul></nav>
       <nav aria-label="روابط"><h3>روابط تهمك</h3><ul><li><a href="https://sharktrans.com/category/نقل-الاثاث-بالقاهرة/">نقل الأثاث بالقاهرة</a></li><li><a href="https://sharktrans.com/category/نقل-الاثاث-بالجيزة/">نقل الأثاث بالجيزة</a></li><li><a href="https://sharktrans.com/category/نقل-الاثاث-بالمحافظات/">النقل بالمحافظات</a></li><li><a href="https://sharktrans.com/المدونة/">المدونة</a></li><li><a href="https://sharktrans.com/اتصل-بنا/">اتصل بنا</a></li></ul></nav>
       <div><h3>تواصل معنا</h3><a class="ft tel" href="tel:+201005459221">01005459221</a><a class="ft tel" href="tel:+201115229018">01115229018</a><a class="btn b-y" style="margin-top:14px;min-height:48px" href="https://wa.me/201005459221" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>واتساب</a></div>
     </div>
+    <div class="f-mark" aria-hidden="true">ونش العمدة</div>
     <div class="fb"><span>© 2026 ونش العمدة لرفع الأثاث. جميع الحقوق محفوظة.</span><a href="#hero">الرجوع لأعلى</a></div>
   </div>
 </footer>
