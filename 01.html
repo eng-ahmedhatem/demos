@@ -811,7 +811,7 @@ footer .clogo{height:58px}
 @media (max-width:767px){.fin-card{padding:20px}.num-row b{font-size:20px}.num-row.main b{font-size:24px}.fc-head b{font-size:17px}}
 
 /* ===== price calculator ===== */
-.calc-sec{background:#fff;overflow:hidden}
+.calc-sec{background:#fff;overflow-x:clip}
 .calc-sec::before{content:"";position:absolute;inset:auto -10% -40% auto;width:620px;height:620px;border-radius:50%;background:var(--y-soft);opacity:.6;pointer-events:none}
 .calc{position:relative;display:grid;grid-template-columns:1.35fr .9fr;gap:36px;align-items:start}
 .calc-ctl{display:grid;gap:22px}
@@ -924,6 +924,114 @@ footer .clogo{height:58px}
   .calc-mini em{font-style:normal;font:700 13px var(--disp);background:var(--y);padding:6px 12px;border-radius:999px}
 }
 @media (min-width:768px) and (max-width:1100px){.calc-mini{bottom:20px}}
+
+/* ===== calculator v2 ===== */
+.calc{grid-template-columns:1.4fr .9fr;gap:40px}
+.calc-main{min-width:0}
+.calc-ctl{gap:18px}
+/* sticky stepper (desktop) */
+.csteps{position:sticky;top:96px;z-index:5;display:flex;gap:6px;align-items:center;padding:8px;margin-bottom:18px;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 10px 30px -14px rgba(16,27,51,.35),inset 0 0 0 1px var(--line);overflow:hidden}
+.csteps a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 10px;border-radius:999px;text-decoration:none;font:700 14px var(--disp);color:var(--steel);transition:background .3s,color .3s;position:relative;z-index:1;white-space:nowrap}
+.csteps a i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--paper);font-size:12px;transition:background .3s,color .3s}
+.csteps a:hover{color:var(--ink)}
+.csteps a.done{color:var(--ink)}
+.csteps a.done i{background:var(--y-soft);color:var(--y)}
+.csteps a.act{background:var(--ink);color:#fff}
+.csteps a.act i{background:var(--y);color:#fff}
+.csteps a.skip{opacity:.4;text-decoration:line-through}
+.cs-bar{position:absolute;inset-inline:24px;bottom:2px;height:3px;border-radius:3px;background:transparent;z-index:0}
+.cs-bar b{display:block;height:100%;background:var(--y);border-radius:3px;transform-origin:right;transform:scaleX(0);transition:transform .5s var(--ease)}
+/* step cards */
+.cg{padding:26px;border-radius:26px;background:var(--paper);transition:opacity .3s,filter .3s;scroll-margin-top:190px}
+.cg legend{flex-wrap:wrap}
+.cg-val{margin-inline-start:auto;padding:5px 12px;border-radius:999px;background:#fff;color:var(--y);font:700 13px var(--disp);box-shadow:inset 0 0 0 1.5px var(--y-soft)}
+.cg[disabled] legend::after{content:none}
+.cg.off{opacity:.5;filter:grayscale(.7)}
+.cg.off .cg-val{color:var(--steel);box-shadow:inset 0 0 0 1.5px var(--line)}
+.cg-off{display:none;margin:12px 0 0;font-size:13.5px;color:var(--steel)}
+.cg.off .cg-off{display:block}
+.kc-in{min-height:150px}
+.kc-in small{line-height:1.6}
+/* floor */
+.floor-ui{display:flex;gap:44px;align-items:center}
+.tower{width:132px}
+.tower button{height:18px}
+.tw-hook{position:absolute;bottom:22px;inset-inline-end:-34px;width:22px;height:18px;border-radius:5px;background:var(--y);transition:transform .45s var(--ease);box-shadow:0 0 0 3px #fff}
+.tw-hook::before{content:"";position:absolute;bottom:100%;left:50%;width:2px;height:var(--ln,200px);background:var(--y);opacity:.5;transform:translateX(-50%)}
+.floor-side{flex:1;min-width:0;padding-bottom:6px}
+.fl-step{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:10px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.fl-step button{width:54px;height:54px;border-radius:16px;border:0;background:var(--ink);color:#fff;font:800 26px var(--disp);cursor:pointer;flex:none;transition:background .2s,transform .2s}
+.fl-step button:hover{background:var(--y)}
+.fl-step button:active{transform:scale(.94)}
+.fl-step output{flex:1;text-align:center;font:900 clamp(24px,2.4vw,32px)/1.2 var(--disp);color:var(--y)}
+.fl-hint{margin:12px 0 14px;font-size:13.5px;color:var(--steel)}
+.fl-quick{display:flex;flex-wrap:wrap;gap:8px}
+.fl-quick button{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:700 13.5px var(--disp);cursor:pointer;color:var(--ink);transition:all .2s}
+.fl-quick button:hover{border-color:var(--y)}
+.fl-quick button.on{background:var(--y);border-color:var(--y);color:#fff}
+/* loads */
+.loads{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.loads label{cursor:pointer;position:relative}
+.loads input{position:absolute;opacity:0}
+.loads span{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border-radius:18px;background:#fff;border:2px solid var(--line);font:700 14px var(--disp);text-align:center;transition:all .25s}
+.loads svg{width:28px;height:28px;color:var(--y)}
+.loads label:hover span{border-color:var(--y)}
+.loads input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateY(-3px)}
+.loads input:checked+span svg{color:var(--yl)}
+.loads input:focus-visible+span{outline:3px solid var(--y);outline-offset:2px}
+/* distance */
+.dist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dist label{cursor:pointer;position:relative}
+.dist input{position:absolute;opacity:0}
+.dist span{display:block;padding:16px;border-radius:18px;background:#fff;border:2px solid var(--line);transition:all .25s}
+.dist b{display:block;font:800 15px var(--disp)}
+.dist small{display:block;font-size:12.5px;color:var(--steel);margin-top:2px}
+.dbar{display:block;margin-top:12px;height:6px;border-radius:6px;background:var(--paper);position:relative;overflow:hidden}
+.dbar::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--d)*100%);background:var(--y-soft);border-radius:6px;transition:background .25s}
+.dist input:checked+span{border-color:var(--y);background:#F4F7FF}
+.dist input:checked+span .dbar::after{background:var(--y)}
+.dist input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+/* receipt */
+.receipt-wrap{top:96px}
+.rc-sum{display:flex;flex-wrap:wrap;gap:6px;padding:14px 0 4px}
+.rc-sum span{padding:4px 10px;border-radius:8px;background:var(--paper);font:700 12.5px var(--disp);color:var(--ink)}
+.rc-lines li{animation:none;border-bottom:1px dashed var(--line)}
+.rc-lines li.new{animation:rcin .45s var(--ease)}
+.rc-lines li.ch b{animation:flash 1s var(--ease)}
+@keyframes flash{0%{background:var(--y-soft);color:var(--y)}100%{background:transparent}}
+.rc-lines li b{padding:2px 6px;border-radius:6px}
+.rc-reset{display:block;margin:12px auto 0;border:0;background:none;color:var(--steel);font:700 14px var(--disp);text-decoration:underline;cursor:pointer;padding:6px}
+.rc-reset:hover{color:var(--ink)}
+@media (max-width:1100px){.csteps{display:none}.calc{grid-template-columns:1fr}.loads{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:767px){
+  .cg{padding:18px}
+  .cg legend{font-size:15.5px}
+  .cg-val{margin-inline-start:40px;margin-top:6px}
+  .kc-in{min-height:0}
+  .floor-ui{gap:18px}
+  .tower{width:96px}
+  .tw-hook{display:none}
+  .fl-step{gap:8px;padding:8px;border-radius:18px}
+  .fl-step button{width:44px;height:44px;font-size:22px}
+  .fl-step output{font-size:20px}
+  .loads{grid-template-columns:repeat(2,1fr)}
+  .loads label:last-child{grid-column:span 2}
+  .dist{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.tw-hook,.cs-bar b{transition:none}}
+@media (max-width:767px){
+  .floor-ui{flex-direction:column;align-items:stretch;gap:16px}
+  .floor-side{order:-1;padding:0}
+  .fl-step output{font-size:22px;white-space:nowrap}
+  .tower{width:100%;max-width:none;flex-direction:column-reverse}
+  .tower{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;padding:8px;border-radius:12px;direction:rtl}
+  .tower::before,.tower .gnd{display:none}
+  .tower button{height:34px;grid-template-columns:1fr;padding:3px;gap:2px}
+  .tower button i:nth-child(n+2){display:none}
+  .tower button span{position:static;transform:none;opacity:1;font-size:9px;color:#9FB0CC;display:block;text-align:center;line-height:1}
+  .tower button.cur span{color:#fff}
+  .tower button i{height:12px}
+}
 </style>
 </head>
 <body>
@@ -1242,56 +1350,75 @@ footer .clogo{height:58px}
 <!-- ================= QUOTE BUILDER ================= -->
 <section class="sec calc-sec" id="calc" aria-labelledby="calc-h">
   <div class="wrap">
-    <div class="head"><h2 id="calc-h" class="reveal">احسب تكلفة نقلتك تقريبًا</h2><p>اختار نوع الطلب والدور والحمولة، والفاتورة التقديرية هتتحسب قدامك على طول. السعر النهائي بيتأكد بعد مراجعة تفاصيل الموقع.</p></div>
+    <div class="head"><h2 id="calc-h" class="reveal">احسب تكلفة نقلتك تقريبًا</h2><p>٥ اختيارات بسيطة، والفاتورة التقديرية بتتحسب قدامك مع كل اختيار. السعر النهائي بيتأكد بعد مراجعة تفاصيل الموقع.</p></div>
     <div class="calc">
-      <div class="calc-ctl">
-        <fieldset class="cg">
-          <legend><span class="lg-n">١</span>نوع الطلب</legend>
-          <div class="kind" role="radiogroup" aria-label="نوع الطلب">
-            <label class="kc"><input type="radio" name="ck" value="crane" checked><span class="kc-in"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24h20M7 24V10l14-6v4M7 10l14 4"/><rect x="18" y="14" width="6" height="4"/></svg><b>ونش بس</b><small>رفع أو تنزيل</small></span></label>
-            <label class="kc"><input type="radio" name="ck" value="move"><span class="kc-in"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h15v11H2zM17 13h5l4 4v3h-9"/><circle cx="7" cy="21.5" r="2.2"/><circle cx="21" cy="21.5" r="2.2"/></svg><b>نقل بالعربية</b><small>من عنوان لعنوان</small></span></label>
-            <label class="kc"><input type="radio" name="ck" value="both"><span class="kc-in"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h8v8H4zM16 4h8v8h-8zM4 16h8v8H4zM16 16h8v8h-8z"/></svg><b>ونش ونقل</b><small>النقلة كاملة</small></span></label>
-          </div>
-        </fieldset>
-
-        <div class="cg-row">
-          <fieldset class="cg cg-floor" id="cgFloor">
-            <legend><span class="lg-n">٢</span>الدور</legend>
-            <div class="tower-wrap">
-              <div class="tower" id="tower" role="radiogroup" aria-label="اختار الدور"></div>
-              <div class="tower-read"><small>الدور المختار</small><b id="floorOut">الخامس</b><span class="hint">دوس على الدور في المبنى</span></div>
+      <div class="calc-main">
+        <nav class="csteps" id="csteps" aria-label="خطوات الحاسبة">
+          <a href="#cs1" data-s="cs1"><i>١</i><span>نوع الطلب</span></a>
+          <a href="#cs2" data-s="cs2"><i>٢</i><span>الدور</span></a>
+          <a href="#cs3" data-s="cs3"><i>٣</i><span>الحمولة</span></a>
+          <a href="#cs4" data-s="cs4"><i>٤</i><span>المسافة</span></a>
+          <a href="#cs5" data-s="cs5"><i>٥</i><span>إضافات</span></a>
+          <b class="cs-bar" aria-hidden="true"><b id="csFill"></b></b>
+        </nav>
+        <div class="calc-ctl">
+          <fieldset class="cg" id="cs1">
+            <legend><span class="lg-n">١</span>إيه اللي محتاجه؟<span class="cg-val" id="v1"></span></legend>
+            <div class="kind" role="radiogroup" aria-label="نوع الطلب">
+              <label class="kc"><input type="radio" name="ck" value="crane" checked data-l="ونش بس"><span class="kc-in"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24h20M7 24V10l14-6v4M7 10l14 4"/><rect x="18" y="14" width="6" height="4"/></svg><b>ونش بس</b><small>رفع أو تنزيل قطع من برّه المبنى</small></span></label>
+              <label class="kc"><input type="radio" name="ck" value="move" data-l="نقل بالعربية"><span class="kc-in"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h15v11H2zM17 13h5l4 4v3h-9"/><circle cx="7" cy="21.5" r="2.2"/><circle cx="21" cy="21.5" r="2.2"/></svg><b>نقل بالعربية</b><small>من عنوان لعنوان بالسلم أو الأسانسير</small></span></label>
+              <label class="kc"><input type="radio" name="ck" value="both" data-l="ونش ونقل"><span class="kc-in"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h8v8H4zM16 4h8v8h-8zM4 16h8v8H4zM16 16h8v8h-8z"/></svg><b>ونش ونقل</b><small>النقلة كاملة في طلب واحد</small></span></label>
             </div>
           </fieldset>
-          <div class="cg-col">
-            <fieldset class="cg">
-              <legend><span class="lg-n">٣</span>حجم الحمولة</legend>
-              <div class="pills" id="loadPills">
-                <label><input type="radio" name="cl" value="piece" checked><span>قطعة واحدة</span></label>
-                <label><input type="radio" name="cl" value="room"><span>أوضة</span></label>
-                <label><input type="radio" name="cl" value="small"><span>شقة صغيرة</span></label>
-                <label><input type="radio" name="cl" value="large"><span>شقة كبيرة</span></label>
-                <label><input type="radio" name="cl" value="office"><span>مكتب</span></label>
-              </div>
-            </fieldset>
-            <fieldset class="cg" id="cgDist">
-              <legend><span class="lg-n">٤</span>المسافة</legend>
-              <div class="pills">
-                <label><input type="radio" name="cd" value="near" checked><span>نفس المنطقة</span></label>
-                <label><input type="radio" name="cd" value="city"><span>جوه القاهرة والجيزة</span></label>
-                <label><input type="radio" name="cd" value="gov"><span>محافظة تانية</span></label>
-              </div>
-            </fieldset>
-          </div>
-        </div>
 
-        <fieldset class="cg">
-          <legend><span class="lg-n">٥</span>خدمات إضافية</legend>
-          <div class="extras">
-            <div class="ex" data-ex="dis"><label class="ex-tg"><input type="checkbox" id="exDis"><span class="sw" aria-hidden="true"></span><span><b>فك وتركيب</b><small>دواليب وسراير</small></span></label><div class="cnt" aria-label="عدد القطع"><button type="button" data-d="-1" aria-label="أقل">−</button><output id="nDis">٢</output><button type="button" data-d="1" aria-label="أكتر">+</button></div></div>
-            <div class="ex" data-ex="wrap"><label class="ex-tg"><input type="checkbox" id="exWrap"><span class="sw" aria-hidden="true"></span><span><b>تغليف</b><small>حسب حجم الحمولة</small></span></label></div>
-            <div class="ex" data-ex="app"><label class="ex-tg"><input type="checkbox" id="exApp"><span class="sw" aria-hidden="true"></span><span><b>أجهزة كبيرة</b><small>تلاجة، غسالة</small></span></label><div class="cnt" aria-label="عدد الأجهزة"><button type="button" data-d="-1" aria-label="أقل">−</button><output id="nApp">١</output><button type="button" data-d="1" aria-label="أكتر">+</button></div></div>
-          </div>
-        </fieldset>
+          <fieldset class="cg cg-floor" id="cs2">
+            <legend><span class="lg-n">٢</span>الأثاث هيطلع أو ينزل من أنهي دور؟<span class="cg-val" id="v2"></span></legend>
+            <div class="floor-ui">
+              <div class="tower" id="tower" role="radiogroup" aria-label="اختار الدور من المبنى"></div>
+              <div class="floor-side">
+                <div class="fl-step">
+                  <button type="button" id="flDn" aria-label="دور أقل">−</button>
+                  <output id="floorOut" aria-live="polite">الخامس</output>
+                  <button type="button" id="flUp" aria-label="دور أعلى">+</button>
+                </div>
+                <p class="fl-hint">دوس على الدور في المبنى، أو استخدم + و −</p>
+                <div class="fl-quick" aria-label="اختيارات سريعة">
+                  <button type="button" data-q="0">الأرضي</button><button type="button" data-q="3">التالت</button><button type="button" data-q="5">الخامس</button><button type="button" data-q="8">التامن</button><button type="button" data-q="12">١٢</button>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="cg" id="cs3">
+            <legend><span class="lg-n">٣</span>حجم الحمولة<span class="cg-val" id="v3"></span></legend>
+            <div class="loads" id="loadPills">
+              <label><input type="radio" name="cl" value="piece" checked data-l="قطعة واحدة"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v5H4zM6 12V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3M6 17v2M18 17v2"/></svg>قطعة واحدة</span></label>
+              <label><input type="radio" name="cl" value="room" data-l="أوضة"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M7 10V7h10v3"/></svg>أوضة</span></label>
+              <label><input type="radio" name="cl" value="small" data-l="شقة صغيرة"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>شقة صغيرة</span></label>
+              <label><input type="radio" name="cl" value="large" data-l="شقة كبيرة"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 9 5l7 6v9H2zM16 9l3-2 3 2v11h-6"/></svg>شقة كبيرة</span></label>
+              <label><input type="radio" name="cl" value="office" data-l="مكتب"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>مكتب</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="cg" id="cs4">
+            <legend><span class="lg-n">٤</span>المسافة بين العنوانين<span class="cg-val" id="v4"></span></legend>
+            <div class="dist">
+              <label><input type="radio" name="cd" value="near" checked data-l="نفس المنطقة"><span><b>نفس المنطقة</b><small>مسافة قريبة</small><i class="dbar" style="--d:.25"></i></span></label>
+              <label><input type="radio" name="cd" value="city" data-l="جوه القاهرة والجيزة"><span><b>جوه القاهرة والجيزة</b><small>من منطقة لمنطقة</small><i class="dbar" style="--d:.6"></i></span></label>
+              <label><input type="radio" name="cd" value="gov" data-l="محافظة تانية"><span><b>محافظة تانية</b><small>نقل بين محافظات</small><i class="dbar" style="--d:1"></i></span></label>
+            </div>
+            <p class="cg-off">مش محتاجة مع "ونش بس"، لأن الونش بيشتغل في عنوان واحد.</p>
+          </fieldset>
+
+          <fieldset class="cg" id="cs5">
+            <legend><span class="lg-n">٥</span>محتاج حاجة زيادة؟<span class="cg-val" id="v5"></span></legend>
+            <div class="extras">
+              <div class="ex" data-ex="dis"><label class="ex-tg"><input type="checkbox" id="exDis"><span class="sw" aria-hidden="true"></span><span><b>فك وتركيب</b><small>دواليب وسراير وغرف نوم</small></span></label><div class="cnt" aria-label="عدد القطع"><button type="button" data-d="-1" aria-label="قطع أقل">−</button><output id="nDis">٢</output><button type="button" data-d="1" aria-label="قطع أكتر">+</button></div></div>
+              <div class="ex" data-ex="wrap"><label class="ex-tg"><input type="checkbox" id="exWrap"><span class="sw" aria-hidden="true"></span><span><b>تغليف</b><small>بابلز وكرتون حسب الحمولة</small></span></label></div>
+              <div class="ex" data-ex="app"><label class="ex-tg"><input type="checkbox" id="exApp"><span class="sw" aria-hidden="true"></span><span><b>أجهزة كبيرة</b><small>تلاجة، غسالة، بوتاجاز</small></span></label><div class="cnt" aria-label="عدد الأجهزة"><button type="button" data-d="-1" aria-label="أجهزة أقل">−</button><output id="nApp">١</output><button type="button" data-d="1" aria-label="أجهزة أكتر">+</button></div></div>
+            </div>
+          </fieldset>
+        </div>
       </div>
 
       <a class="calc-mini" id="calcMini" href="#rcAnchor" aria-hidden="true" tabindex="-1"><span>التقدير: <b id="miniAmt">—</b> جنيه</span><em>شوف الفاتورة</em></a>
@@ -1302,13 +1429,15 @@ footer .clogo{height:58px}
             <div><b>فاتورة تقديرية</b><small>ونش العمدة</small></div>
             <span class="rc-no" id="rcNo">#0001</span>
           </div>
+          <div class="rc-sum" id="rcSum"></div>
           <ul class="rc-lines" id="rcLines"></ul>
           <div class="rc-total">
             <small>التكلفة التقريبية</small>
             <div class="rc-amt"><b id="rcMin">0</b><span>–</span><b id="rcMax">0</b><em>جنيه</em></div>
           </div>
-          <p class="rc-note">سعر تقديري للاسترشاد. السعر النهائي بيتأكد بعد مراجعة الصور أو المعاينة.</p>
+          <p class="rc-note">سعر تقديري للاسترشاد، والسعر النهائي بيتأكد بعد مراجعة الصور أو المعاينة.</p>
           <a class="btn b-wa" id="rcSend" href="https://wa.me/201005459221" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>ابعت التقدير واحجز</a>
+          <button type="button" class="rc-reset" id="rcReset">ابدأ من الأول</button>
         </div>
       </aside>
     </div>
@@ -1709,25 +1838,34 @@ footer .clogo{height:58px}
   if (calc) {
     var tower = document.getElementById('tower'), floorOut = document.getElementById('floorOut');
     var FL = ['الأرضي','الأول','التاني','التالت','الرابع','الخامس','السادس','السابع','التامن','التاسع','العاشر','الحادي عشر','التاني عشر','التالت عشر','الرابع عشر'];
-    var cFloor = 5, nDis = 2, nApp = 1;
+    var DEF = { floor: 5, dis: 2, app: 1 }, cFloor = DEF.floor, nDis = DEF.dis, nApp = DEF.app;
     var gnd = document.createElement('span'); gnd.className = 'gnd'; tower.appendChild(gnd);
     var fbtns = [];
     for (var f = 0; f < FL.length; f++) {
       var bt = document.createElement('button'); bt.type = 'button'; bt.setAttribute('role', 'radio');
-      bt.setAttribute('aria-label', 'الدور ' + FL[f]); bt.dataset.f = f;
+      bt.setAttribute('aria-label', f ? 'الدور ' + FL[f] : 'الدور الأرضي'); bt.dataset.f = f;
       bt.innerHTML = '<i></i><i></i><i></i><span>' + ar(f) + '</span>';
       tower.appendChild(bt); fbtns.push(bt);
     }
+    var hook = document.createElement('span'); hook.className = 'tw-hook'; hook.setAttribute('aria-hidden','true'); tower.appendChild(hook);
+    function flName(n){ return n === 0 ? 'الأرضي' : 'الدور ' + FL[n]; }
+    function setFloorC(n){ cFloor = Math.max(0, Math.min(FL.length - 1, n)); paintTower(); compute(); }
     function paintTower() {
       fbtns.forEach(function (b, i) { b.classList.toggle('lit', i < cFloor); b.classList.toggle('cur', i === cFloor); b.setAttribute('aria-checked', i === cFloor); b.tabIndex = i === cFloor ? 0 : -1; });
-      floorOut.textContent = cFloor === 0 ? 'الأرضي' : 'الدور ' + FL[cFloor];
+      floorOut.textContent = flName(cFloor);
+      hook.style.transform = 'translate3d(0,' + (-(cFloor * 21)) + 'px,0)'; hook.style.setProperty('--ln', ((FL.length - 1 - cFloor) * 21 + 24) + 'px');
+      calc.querySelectorAll('.fl-quick button').forEach(function(q){ q.classList.toggle('on', +q.dataset.q === cFloor); });
     }
-    tower.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cFloor = +b.dataset.f; paintTower(); compute(); });
+    tower.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setFloorC(+b.dataset.f); });
     tower.addEventListener('keydown', function (e) {
       var d = (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? 1 : (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? -1 : 0;
-      if (!d) return; e.preventDefault(); cFloor = Math.max(0, Math.min(FL.length - 1, cFloor + d)); paintTower(); fbtns[cFloor].focus(); compute();
+      if (!d) return; e.preventDefault(); setFloorC(cFloor + d); fbtns[cFloor].focus();
     });
-    function val(n) { var el = calc.querySelector('input[name=' + n + ']:checked'); return el ? el.value : ''; }
+    document.getElementById('flUp').addEventListener('click', function(){ setFloorC(cFloor + 1); });
+    document.getElementById('flDn').addEventListener('click', function(){ setFloorC(cFloor - 1); });
+    calc.querySelectorAll('.fl-quick button').forEach(function(q){ q.addEventListener('click', function(){ setFloorC(+q.dataset.q); }); });
+
+    function inp(n) { return calc.querySelector('input[name=' + n + ']:checked'); }
     var exMap = { dis: 'exDis', wrap: 'exWrap', app: 'exApp' };
     calc.querySelectorAll('.cnt button').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -1737,14 +1875,14 @@ footer .clogo{height:58px}
         compute();
       });
     });
-    var lines = document.getElementById('rcLines'), oMin = document.getElementById('rcMin'), oMax = document.getElementById('rcMax'), send = document.getElementById('rcSend');
-    var shown = { min: 0, max: 0 }, anim = null;
-    function fmt(n) { return ar(Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')).replace(/,/g, '٬'); }
+    var lines = document.getElementById('rcLines'), oMin = document.getElementById('rcMin'), oMax = document.getElementById('rcMax'), send = document.getElementById('rcSend'), sum = document.getElementById('rcSum');
+    var shown = { min: 0, max: 0 }, anim = null, prevVals = {};
+    function fmt(n) { return ar(Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '٬')); }
     function roll(min, max) {
       if (RM) { oMin.textContent = fmt(min); oMax.textContent = fmt(max); shown = { min: min, max: max }; return; }
       var from = { min: shown.min, max: shown.max }, t0 = null; cancelAnimationFrame(anim);
       anim = requestAnimationFrame(function step(ts) {
-        if (!t0) t0 = ts; var p = Math.min((ts - t0) / 600, 1), e = 1 - Math.pow(1 - p, 3);
+        if (!t0) t0 = ts; var p = Math.min((ts - t0) / 650, 1), e = 1 - Math.pow(1 - p, 3);
         shown.min = from.min + (min - from.min) * e; shown.max = from.max + (max - from.max) * e;
         oMin.textContent = fmt(shown.min); oMax.textContent = fmt(shown.max);
         if (p < 1) anim = requestAnimationFrame(step);
@@ -1752,39 +1890,66 @@ footer .clogo{height:58px}
     }
     var LOADN = { piece: 'قطعة واحدة', room: 'أوضة', small: 'شقة صغيرة', large: 'شقة كبيرة', office: 'مكتب' };
     var DISTN = { near: 'نفس المنطقة', city: 'جوه القاهرة والجيزة', gov: 'محافظة تانية' };
-    var lastKey = '';
+    var stepLinks = [].slice.call(document.querySelectorAll('#csteps a'));
     function compute() {
-      var kind = val('ck'), load = val('cl'), dist = val('cd'), items = [], total = 0;
+      var kind = inp('ck').value, load = inp('cl').value, dist = inp('cd').value, items = [], total = 0;
       var useCrane = kind !== 'move', useTruck = kind !== 'crane';
-      document.getElementById('cgFloor').disabled = !useCrane;
-      document.getElementById('cgDist').disabled = !useTruck;
+      var fsF = document.getElementById('cs2'), fsD = document.getElementById('cs4');
+      fsF.disabled = !useCrane; fsD.disabled = !useTruck;
+      fsF.classList.toggle('off', !useCrane); fsD.classList.toggle('off', !useTruck);
+      stepLinks[1].classList.toggle('skip', !useCrane); stepLinks[3].classList.toggle('skip', !useTruck);
+      var extrasOn = [];
       ['dis', 'wrap', 'app'].forEach(function (k) { var on = document.getElementById(exMap[k]).checked; calc.querySelector('.ex[data-ex=' + k + ']').classList.toggle('on', on); });
       var lx = PRICES.loadX[load];
-      if (useCrane) {
-        var cr = (PRICES.crane.base + Math.max(0, cFloor - PRICES.crane.freeFloors) * PRICES.crane.perFloor) * Math.max(lx, 0.8);
-        items.push(['ونش للدور ' + (cFloor === 0 ? 'الأرضي' : FL[cFloor]), cr]); total += cr;
-      }
-      if (useTruck) { var tr = PRICES.truck[dist] * Math.max(lx, 0.7); items.push(['عربية نقل (' + DISTN[dist] + ')', tr]); total += tr; }
-      var wk = PRICES.workers[load]; items.push(['عمالة تحميل وتفريغ (' + LOADN[load] + ')', wk]); total += wk;
-      if (document.getElementById('exDis').checked) { var d = nDis * PRICES.dis; items.push(['فك وتركيب ' + ar(nDis) + ' قطع', d]); total += d; }
-      if (document.getElementById('exWrap').checked) { var w = PRICES.wrap[load]; items.push(['تغليف', w]); total += w; }
-      if (document.getElementById('exApp').checked) { var a = nApp * PRICES.app; items.push(['أجهزة كبيرة ×' + ar(nApp), a]); total += a; }
-      var key = items.map(function (x) { return x[0]; }).join('|');
-      var html = items.map(function (x) { return '<li><span>' + x[0] + '</span><b>' + fmt(Math.round(x[1] / 10) * 10) + ' ج</b></li>'; }).join('');
-      if (key !== lastKey) { lines.innerHTML = html; lastKey = key; } else { lines.querySelectorAll('li b').forEach(function (b, i) { b.textContent = fmt(Math.round(items[i][1] / 10) * 10) + ' ج'; }); }
+      if (useCrane) { var cr = (PRICES.crane.base + Math.max(0, cFloor - PRICES.crane.freeFloors) * PRICES.crane.perFloor) * Math.max(lx, 0.8); items.push(['crane', 'ونش للدور ' + (cFloor ? FL[cFloor] : 'الأرضي'), cr]); total += cr; }
+      if (useTruck) { var tr = PRICES.truck[dist] * Math.max(lx, 0.7); items.push(['truck', 'عربية نقل، ' + DISTN[dist], tr]); total += tr; }
+      var wk = PRICES.workers[load]; items.push(['work', 'عمالة تحميل وتفريغ', wk]); total += wk;
+      if (document.getElementById('exDis').checked) { var d = nDis * PRICES.dis; items.push(['dis', 'فك وتركيب ' + ar(nDis) + ' قطع', d]); total += d; extrasOn.push('فك وتركيب'); }
+      if (document.getElementById('exWrap').checked) { var w = PRICES.wrap[load]; items.push(['wrap', 'تغليف', w]); total += w; extrasOn.push('تغليف'); }
+      if (document.getElementById('exApp').checked) { var a = nApp * PRICES.app; items.push(['app', 'أجهزة كبيرة ×' + ar(nApp), a]); total += a; extrasOn.push('أجهزة'); }
+      /* value chips on step headers */
+      document.getElementById('v1').textContent = inp('ck').dataset.l;
+      document.getElementById('v2').textContent = useCrane ? flName(cFloor) : 'مش مطلوب';
+      document.getElementById('v3').textContent = inp('cl').dataset.l;
+      document.getElementById('v4').textContent = useTruck ? inp('cd').dataset.l : 'مش مطلوب';
+      document.getElementById('v5').textContent = extrasOn.length ? extrasOn.join(' + ') : 'مفيش';
+      /* summary tags */
+      sum.innerHTML = '<span>' + inp('ck').dataset.l + '</span><span>' + LOADN[load] + '</span>' + (useCrane ? '<span>' + flName(cFloor) + '</span>' : '') + (useTruck ? '<span>' + DISTN[dist] + '</span>' : '');
+      /* lines with change flash */
+      lines.innerHTML = items.map(function (x) { var v = Math.round(x[2] / 10) * 10, ch = prevVals[x[0]] !== undefined && prevVals[x[0]] !== v ? ' class="ch"' : (prevVals[x[0]] === undefined && Object.keys(prevVals).length ? ' class="new"' : ''); return '<li' + ch + '><span>' + x[1] + '</span><b>' + fmt(v) + ' ج</b></li>'; }).join('');
+      prevVals = {}; items.forEach(function (x) { prevVals[x[0]] = Math.round(x[2] / 10) * 10; });
       var mn = Math.round(total * (1 - PRICES.spread) / 50) * 50, mx = Math.round(total * (1 + PRICES.spread) / 50) * 50;
-      roll(mn, mx); var mA=document.getElementById('miniAmt'); if(mA) mA.textContent=fmt(mn)+' – '+fmt(mx);
-      var msg = ['مرحباً، عملت تقدير سعر على موقع ونش العمدة وعايز أحجز:'].concat(items.map(function (x) { return '• ' + x[0]; }));
+      roll(mn, mx);
+      var mA = document.getElementById('miniAmt'); if (mA) mA.textContent = fmt(mn) + ' – ' + fmt(mx);
+      var msg = ['مرحباً، عملت تقدير سعر على موقع ونش العمدة وعايز أحجز:'].concat(items.map(function (x) { return '• ' + x[1]; }));
       msg.push('التقدير: ' + mn + ' - ' + mx + ' جنيه');
       send.href = 'https://wa.me/201005459221?text=' + encodeURIComponent(msg.join('\n'));
     }
     calc.addEventListener('change', compute);
+    document.getElementById('rcReset').addEventListener('click', function () {
+      calc.querySelector('input[name=ck][value=crane]').checked = true; calc.querySelector('input[name=cl][value=piece]').checked = true; calc.querySelector('input[name=cd][value=near]').checked = true;
+      ['exDis', 'exWrap', 'exApp'].forEach(function (id) { document.getElementById(id).checked = false; });
+      nDis = DEF.dis; nApp = DEF.app; document.getElementById('nDis').textContent = ar(nDis); document.getElementById('nApp').textContent = ar(nApp);
+      prevVals = {}; setFloorC(DEF.floor);
+      document.getElementById('cs1').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
+    });
     paintTower(); compute();
-    var mini=document.getElementById('calcMini'), ctlVis=false, rcVis=false;
-    function mUpd(){ mini.classList.toggle('show', ctlVis && !rcVis); }
-    new IntersectionObserver(function(es){ ctlVis=es[0].isIntersecting; mUpd(); },{rootMargin:'-20% 0px -20% 0px'}).observe(calc.querySelector('.calc-ctl'));
-    new IntersectionObserver(function(es){ rcVis=es[0].isIntersecting; mUpd(); }).observe(document.getElementById('rcAnchor'));
     document.getElementById('rcNo').textContent = '#' + String(new Date().getDate()).padStart(2, '0') + String(Math.floor(Math.random() * 90 + 10));
+
+    /* sticky stepper: active step + progress */
+    var fsets = stepLinks.map(function (a) { return document.getElementById(a.dataset.s); }), fill = document.getElementById('csFill'), lastAct = -1;
+    function stepSpy() {
+      var lim = innerHeight * .45, act = 0;
+      fsets.forEach(function (fs, i) { if (fs.getBoundingClientRect().top < lim) act = i; });
+      if (act !== lastAct) { lastAct = act; stepLinks.forEach(function (a, i) { a.classList.toggle('act', i === act); a.classList.toggle('done', i < act); if (i === act) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); }); fill.style.transform = 'scaleX(' + (act / (fsets.length - 1)) + ')'; }
+    }
+    var spT = false; addEventListener('scroll', function () { if (spT) return; spT = true; requestAnimationFrame(function () { spT = false; stepSpy(); }); }, { passive: true }); stepSpy();
+    stepLinks.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var t = document.getElementById(a.dataset.s); var y = t.getBoundingClientRect().top + scrollY - 190; scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' }); }); });
+
+    var mini = document.getElementById('calcMini'), ctlVis = false, rcVis = false;
+    function mUpd() { mini.classList.toggle('show', ctlVis && !rcVis); }
+    new IntersectionObserver(function (es) { ctlVis = es[0].isIntersecting; mUpd(); }, { rootMargin: '-20% 0px -20% 0px' }).observe(calc.querySelector('.calc-ctl'));
+    new IntersectionObserver(function (es) { rcVis = es[0].isIntersecting; mUpd(); }).observe(document.getElementById('rcAnchor'));
   }
   var lbx=document.getElementById('lb'), li=document.getElementById('lbImg'), lc=document.getElementById('lbCap');
   document.querySelectorAll('.g-item').forEach(function(b){ b.addEventListener('click',function(){ var im=b.querySelector('img'); li.src=im.src; li.alt=im.alt; lc.textContent=b.dataset.cap; if(lbx.showModal) lbx.showModal(); }); });
