@@ -809,6 +809,121 @@ footer .clogo{height:58px}
 .num-row:hover i{background:#fff;color:var(--ink)}
 .fin-card .btn{margin-top:4px;width:100%}
 @media (max-width:767px){.fin-card{padding:20px}.num-row b{font-size:20px}.num-row.main b{font-size:24px}.fc-head b{font-size:17px}}
+
+/* ===== price calculator ===== */
+.calc-sec{background:#fff;overflow:hidden}
+.calc-sec::before{content:"";position:absolute;inset:auto -10% -40% auto;width:620px;height:620px;border-radius:50%;background:var(--y-soft);opacity:.6;pointer-events:none}
+.calc{position:relative;display:grid;grid-template-columns:1.35fr .9fr;gap:36px;align-items:start}
+.calc-ctl{display:grid;gap:22px}
+.cg{border:0;margin:0;padding:24px;border-radius:26px;background:var(--paper);min-width:0}
+.cg legend{float:right;width:100%;display:flex;align-items:center;gap:10px;font:800 17px var(--disp);margin-bottom:16px;padding:0}
+.cg legend+*{clear:both}
+.cg[disabled]{opacity:.42;filter:grayscale(.6)}
+.cg[disabled] legend::after{content:"مش محتاج مع النوع ده";margin-inline-start:auto;font:600 12.5px var(--body);color:var(--steel)}
+.cg-row{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px}
+.cg-col{display:grid;gap:22px;align-content:start}
+/* kind cards */
+.kind{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kc{position:relative;cursor:pointer}
+.kc input{position:absolute;opacity:0}
+.kc-in{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px;border-radius:20px;background:#fff;border:2px solid var(--line);transition:border-color .25s,background .25s,color .25s,transform .3s var(--ease),box-shadow .3s var(--ease)}
+.kc-in svg{width:34px;height:34px;color:var(--y);margin-bottom:8px;transition:color .25s}
+.kc-in b{font:800 17px var(--disp)}
+.kc-in small{font-size:13px;color:var(--steel)}
+.kc:hover .kc-in{border-color:var(--y)}
+.kc input:checked+.kc-in{background:var(--y);border-color:var(--y);color:#fff;transform:translateY(-4px);box-shadow:0 10px 0 var(--ink)}
+.kc input:checked+.kc-in svg,.kc input:checked+.kc-in small{color:#E6EDFF}
+.kc input:focus-visible+.kc-in{outline:3px solid var(--ink);outline-offset:3px}
+/* floor tower */
+.tower-wrap{display:flex;gap:18px;align-items:flex-end}
+.tower{display:flex;flex-direction:column-reverse;gap:3px;padding:10px 10px 0;background:var(--ink);border-radius:14px 14px 0 0;position:relative;flex:none;width:118px}
+.tower::before{content:"";position:absolute;top:-10px;inset-inline:16px;height:10px;background:#1A2949;border-radius:4px 4px 0 0}
+.tower button{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;height:18px;padding:3px 5px;border:0;border-radius:4px;background:#1A2949;cursor:pointer;position:relative;transition:background .2s}
+.tower button i{background:#2B3F6B;border-radius:2px;transition:background .2s}
+.tower button.lit{background:#203872}
+.tower button.lit i{background:#9DBBFF}
+.tower button.cur{background:var(--y)}
+.tower button.cur i{background:#fff}
+.tower button:hover{background:#2A4A99}
+.tower button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.tower button span{position:absolute;inset-inline-end:calc(100% + 8px);top:50%;transform:translateY(-50%);font:700 11px var(--disp);color:var(--steel);opacity:0;transition:opacity .2s}
+.tower button.cur span,.tower button:hover span{opacity:1;color:var(--y)}
+.tower .gnd{height:22px;background:#0B1326;border-radius:0;display:block}
+.tower-read small{display:block;color:var(--steel);font-size:13px;font-weight:700}
+.tower-read b{display:block;font:900 30px/1.3 var(--disp);color:var(--y)}
+.tower-read .hint{display:block;font-size:12.5px;color:var(--steel);margin-top:6px}
+/* pills */
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{cursor:pointer;position:relative}
+.pills input{position:absolute;opacity:0}
+.pills span{display:inline-block;padding:10px 16px;border-radius:999px;background:#fff;border:2px solid var(--line);font:700 14.5px var(--disp);transition:all .2s}
+.pills label:hover span{border-color:var(--y)}
+.pills input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.pills input:focus-visible+span{outline:3px solid var(--y);outline-offset:2px}
+/* extras */
+.extras{display:grid;gap:10px}
+.ex{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:18px;background:#fff;border:2px solid var(--line);transition:border-color .25s,background .25s}
+.ex.on{border-color:var(--y);background:#F4F7FF}
+.ex-tg{display:flex;align-items:center;gap:14px;cursor:pointer;flex:1}
+.ex-tg input{position:absolute;opacity:0}
+.sw{flex:none;width:48px;height:28px;border-radius:99px;background:#CBD3E0;position:relative;transition:background .25s}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:inset-inline-start .3s var(--ease)}
+.ex-tg input:checked+.sw{background:var(--y)}
+.ex-tg input:checked+.sw::after{inset-inline-start:23px}
+.ex-tg input:focus-visible+.sw{outline:3px solid var(--ink);outline-offset:2px}
+.ex-tg b{display:block;font:800 16px var(--disp)}
+.ex-tg small{display:block;font-size:13px;color:var(--steel)}
+.cnt{display:flex;align-items:center;gap:4px;background:var(--paper);border-radius:999px;padding:4px;opacity:.35;pointer-events:none;transition:opacity .25s}
+.ex.on .cnt{opacity:1;pointer-events:auto}
+.cnt button{width:34px;height:34px;border-radius:50%;border:0;background:#fff;font:800 18px var(--disp);cursor:pointer;color:var(--ink)}
+.cnt button:hover{background:var(--y);color:#fff}
+.cnt output{min-width:26px;text-align:center;font:800 16px var(--disp)}
+/* receipt */
+.receipt-wrap{position:sticky;top:110px;filter:drop-shadow(0 30px 40px rgba(16,27,51,.22))}
+.receipt{position:relative;background:#fff;border-radius:26px 26px 0 0;padding:26px 26px 34px;
+  -webkit-mask:radial-gradient(12px at 50% 100%,#0000 98%,#000) 50% 100%/24px 100% repeat-x;
+          mask:radial-gradient(12px at 50% 100%,#0000 98%,#000) 50% 100%/24px 100% repeat-x;padding-bottom:48px}
+.receipt::before{content:"";position:absolute;top:0;inset-inline:0;height:8px;border-radius:26px 26px 0 0;background:repeating-linear-gradient(-45deg,var(--y) 0 12px,var(--ink) 12px 24px)}
+.rc-head{display:flex;align-items:center;gap:12px;padding:10px 0 18px;border-bottom:2px dashed var(--line)}
+.rc-logo{width:54px;height:54px;border-radius:14px;background:#F2F5FB;padding:4px;flex:none}
+.rc-head b{display:block;font:900 20px var(--disp)}
+.rc-head small{display:block;color:var(--steel);font-size:13px}
+.rc-no{margin-inline-start:auto;font:700 13px var(--disp);color:var(--steel);direction:ltr}
+.rc-lines{list-style:none;padding:0;margin:14px 0 0}
+.rc-lines li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;font-size:15px;animation:rcin .45s var(--ease)}
+.rc-lines li span{color:var(--steel)}
+.rc-lines li b{font:800 15px var(--disp);white-space:nowrap}
+.rc-lines li span::after{content:"";display:inline-block;width:0}
+@keyframes rcin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.rc-total{margin-top:12px;padding:18px;border-radius:18px;background:var(--ink);color:#fff}
+.rc-total small{display:block;color:#B5C2D8;font-weight:700;font-size:13px}
+.rc-amt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:4px}
+.rc-amt b{font:900 clamp(30px,3vw,40px)/1.1 var(--disp);color:#fff;font-variant-numeric:tabular-nums}
+.rc-amt span{color:var(--yl);font:800 24px var(--disp)}
+.rc-amt em{font-style:normal;color:var(--yl);font:700 15px var(--disp)}
+.rc-note{margin:14px 0 0;font-size:13px;color:var(--steel);line-height:1.8}
+.receipt .btn{width:100%;margin-top:16px}
+@media (max-width:1100px){.calc{grid-template-columns:1fr}.receipt-wrap{position:static;max-width:560px}}
+@media (max-width:767px){
+  .cg{padding:18px;border-radius:22px}
+  .kind{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .kc-in{padding:12px 10px}.kc-in svg{width:26px;height:26px;margin-bottom:4px}.kc-in b{font-size:14px}.kc-in small{display:none}
+  .cg-row{grid-template-columns:1fr}
+  .tower{width:104px}
+  .receipt{padding:22px 20px 46px}
+}
+.cg-row{grid-template-columns:1fr 1fr}
+.tower-read b{font-size:24px;white-space:nowrap}
+.tower-read .hint{max-width:14ch}
+@media (max-width:767px){.cg-row{grid-template-columns:1fr}.tower-read b{font-size:26px}}
+.calc-mini{display:none}
+@media (max-width:1100px){
+  .calc-mini{display:flex;position:fixed;inset-inline:12px;bottom:74px;z-index:65;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:16px;background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 12px 30px -10px rgba(5,12,30,.6);transform:translate3d(0,140%,0);transition:transform .4s var(--ease)}
+  .calc-mini.show{transform:none}
+  .calc-mini b{font:900 18px var(--disp);color:var(--yl)}
+  .calc-mini em{font-style:normal;font:700 13px var(--disp);background:var(--y);padding:6px 12px;border-radius:999px}
+}
+@media (min-width:768px) and (max-width:1100px){.calc-mini{bottom:20px}}
 </style>
 </head>
 <body>
@@ -827,7 +942,7 @@ footer .clogo{height:58px}
   <div class="wrap">
     <a class="logo" href="#hero"><svg class="clogo" viewBox="0 0 279.9 84.1" role="img" aria-label="ونش العمدة لرفع ونقل الأثاث"><use href="#clogo" width="279.9" height="84.1"/></svg></a>
     <nav class="nav" aria-label="القائمة الرئيسية">
-      <a href="#services">الخدمات</a><a href="#equipment">الأوناش</a><a href="#steps">خطوات الحجز</a><a href="#work">شغلنا</a><a href="#quote">اطلب سعر</a><a href="#areas">المناطق</a><a href="#faq">أسئلة</a>
+      <a href="#services">الخدمات</a><a href="#equipment">الأوناش</a><a href="#steps">خطوات الحجز</a><a href="#work">شغلنا</a><a href="#calc">احسب السعر</a><a href="#quote">اطلب سعر</a><a href="#areas">المناطق</a><a href="#faq">أسئلة</a>
     </nav>
     <a class="btn b-ink top-call" href="tel:+201005459221"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="tel">01005459221</span></a>
     <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
@@ -835,7 +950,7 @@ footer .clogo{height:58px}
 </header>
 <div class="mnav" id="mnav" hidden>
   <nav aria-label="قائمة الموبايل">
-    <a href="#services">الخدمات</a><a href="#work">شغلنا</a><a href="#equipment">أنواع الأوناش</a><a href="#steps">خطوات الحجز</a><a href="#quote">اطلب سعر</a><a href="#areas">المناطق</a><a href="#faq">أسئلة شائعة</a>
+    <a href="#services">الخدمات</a><a href="#work">شغلنا</a><a href="#equipment">أنواع الأوناش</a><a href="#steps">خطوات الحجز</a><a href="#calc">احسب السعر</a><a href="#quote">اطلب سعر</a><a href="#areas">المناطق</a><a href="#faq">أسئلة شائعة</a>
   </nav>
   <div class="mnav-cta">
     <a class="btn b-y" href="tel:+201005459221"><svg aria-hidden="true"><use href="#i-phone"/></svg>اتصل <span class="tel">01005459221</span></a>
@@ -1125,6 +1240,81 @@ footer .clogo{height:58px}
 </section>
 
 <!-- ================= QUOTE BUILDER ================= -->
+<section class="sec calc-sec" id="calc" aria-labelledby="calc-h">
+  <div class="wrap">
+    <div class="head"><h2 id="calc-h" class="reveal">احسب تكلفة نقلتك تقريبًا</h2><p>اختار نوع الطلب والدور والحمولة، والفاتورة التقديرية هتتحسب قدامك على طول. السعر النهائي بيتأكد بعد مراجعة تفاصيل الموقع.</p></div>
+    <div class="calc">
+      <div class="calc-ctl">
+        <fieldset class="cg">
+          <legend><span class="lg-n">١</span>نوع الطلب</legend>
+          <div class="kind" role="radiogroup" aria-label="نوع الطلب">
+            <label class="kc"><input type="radio" name="ck" value="crane" checked><span class="kc-in"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24h20M7 24V10l14-6v4M7 10l14 4"/><rect x="18" y="14" width="6" height="4"/></svg><b>ونش بس</b><small>رفع أو تنزيل</small></span></label>
+            <label class="kc"><input type="radio" name="ck" value="move"><span class="kc-in"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h15v11H2zM17 13h5l4 4v3h-9"/><circle cx="7" cy="21.5" r="2.2"/><circle cx="21" cy="21.5" r="2.2"/></svg><b>نقل بالعربية</b><small>من عنوان لعنوان</small></span></label>
+            <label class="kc"><input type="radio" name="ck" value="both"><span class="kc-in"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h8v8H4zM16 4h8v8h-8zM4 16h8v8H4zM16 16h8v8h-8z"/></svg><b>ونش ونقل</b><small>النقلة كاملة</small></span></label>
+          </div>
+        </fieldset>
+
+        <div class="cg-row">
+          <fieldset class="cg cg-floor" id="cgFloor">
+            <legend><span class="lg-n">٢</span>الدور</legend>
+            <div class="tower-wrap">
+              <div class="tower" id="tower" role="radiogroup" aria-label="اختار الدور"></div>
+              <div class="tower-read"><small>الدور المختار</small><b id="floorOut">الخامس</b><span class="hint">دوس على الدور في المبنى</span></div>
+            </div>
+          </fieldset>
+          <div class="cg-col">
+            <fieldset class="cg">
+              <legend><span class="lg-n">٣</span>حجم الحمولة</legend>
+              <div class="pills" id="loadPills">
+                <label><input type="radio" name="cl" value="piece" checked><span>قطعة واحدة</span></label>
+                <label><input type="radio" name="cl" value="room"><span>أوضة</span></label>
+                <label><input type="radio" name="cl" value="small"><span>شقة صغيرة</span></label>
+                <label><input type="radio" name="cl" value="large"><span>شقة كبيرة</span></label>
+                <label><input type="radio" name="cl" value="office"><span>مكتب</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="cg" id="cgDist">
+              <legend><span class="lg-n">٤</span>المسافة</legend>
+              <div class="pills">
+                <label><input type="radio" name="cd" value="near" checked><span>نفس المنطقة</span></label>
+                <label><input type="radio" name="cd" value="city"><span>جوه القاهرة والجيزة</span></label>
+                <label><input type="radio" name="cd" value="gov"><span>محافظة تانية</span></label>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        <fieldset class="cg">
+          <legend><span class="lg-n">٥</span>خدمات إضافية</legend>
+          <div class="extras">
+            <div class="ex" data-ex="dis"><label class="ex-tg"><input type="checkbox" id="exDis"><span class="sw" aria-hidden="true"></span><span><b>فك وتركيب</b><small>دواليب وسراير</small></span></label><div class="cnt" aria-label="عدد القطع"><button type="button" data-d="-1" aria-label="أقل">−</button><output id="nDis">٢</output><button type="button" data-d="1" aria-label="أكتر">+</button></div></div>
+            <div class="ex" data-ex="wrap"><label class="ex-tg"><input type="checkbox" id="exWrap"><span class="sw" aria-hidden="true"></span><span><b>تغليف</b><small>حسب حجم الحمولة</small></span></label></div>
+            <div class="ex" data-ex="app"><label class="ex-tg"><input type="checkbox" id="exApp"><span class="sw" aria-hidden="true"></span><span><b>أجهزة كبيرة</b><small>تلاجة، غسالة</small></span></label><div class="cnt" aria-label="عدد الأجهزة"><button type="button" data-d="-1" aria-label="أقل">−</button><output id="nApp">١</output><button type="button" data-d="1" aria-label="أكتر">+</button></div></div>
+          </div>
+        </fieldset>
+      </div>
+
+      <a class="calc-mini" id="calcMini" href="#rcAnchor" aria-hidden="true" tabindex="-1"><span>التقدير: <b id="miniAmt">—</b> جنيه</span><em>شوف الفاتورة</em></a>
+      <aside class="receipt-wrap" id="rcAnchor">
+        <div class="receipt" aria-live="polite">
+          <div class="rc-head">
+            <svg class="rc-logo" viewBox="193 12 99 99" aria-hidden="true"><use href="#clogo" x="10.0" y="18.9" width="279.9" height="84.1"/></svg>
+            <div><b>فاتورة تقديرية</b><small>ونش العمدة</small></div>
+            <span class="rc-no" id="rcNo">#0001</span>
+          </div>
+          <ul class="rc-lines" id="rcLines"></ul>
+          <div class="rc-total">
+            <small>التكلفة التقريبية</small>
+            <div class="rc-amt"><b id="rcMin">0</b><span>–</span><b id="rcMax">0</b><em>جنيه</em></div>
+          </div>
+          <p class="rc-note">سعر تقديري للاسترشاد. السعر النهائي بيتأكد بعد مراجعة الصور أو المعاينة.</p>
+          <a class="btn b-wa" id="rcSend" href="https://wa.me/201005459221" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>ابعت التقدير واحجز</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
 <section class="sec paper" id="quote" aria-labelledby="q-h"><div class="deco" aria-hidden="true"><span class="d-ring"></span><span class="d-plus"></span><span class="d-dots"></span></div>
   <div class="wrap">
     <div class="head"><h2 id="q-h" class="reveal">جهّز طلبك في دقيقة</h2><p>السعر بيتحدد حسب الدور وكمية العفش ومقاساته وظروف الوصول والمسافة. اختار اللي محتاجه، والرسالة هتتكتب لوحدها وتتبعت على واتساب.</p></div>
@@ -1502,6 +1692,99 @@ footer .clogo{height:58px}
       c.addEventListener('pointermove',function(e){ var b=c.getBoundingClientRect(); px=(e.clientX-b.left)/b.width-.5; py=(e.clientY-b.top)/b.height-.5; if(q) return; q=true; requestAnimationFrame(function(){ q=false; c.style.transform='perspective(900px) rotateY('+(px*8).toFixed(2)+'deg) rotateX('+(-py*8).toFixed(2)+'deg) translateY(-6px)'; }); });
       c.addEventListener('pointerleave',function(){ c.style.transform=''; });
     });
+  }
+  /* ===== price calculator ===== */
+  /* الأسعار دي مبدئية للتجربة — غيّرها بأسعار العمدة الحقيقية (بالجنيه) */
+  var PRICES = {
+    crane:   { base: 600, perFloor: 60, freeFloors: 2 },        // ونش: سعر أساسي + زيادة لكل دور فوق الدور التاني
+    loadX:   { piece: 0.6, room: 1, small: 1.6, large: 2.2, office: 2.4 }, // معامل الحمولة
+    truck:   { near: 700, city: 1100, gov: 3500 },              // عربية النقل حسب المسافة (لحمولة أوضة)
+    workers: { piece: 150, room: 300, small: 500, large: 800, office: 900 }, // عمالة تحميل وتفريغ
+    dis:     150,                                               // فك وتركيب لكل قطعة
+    wrap:    { piece: 80, room: 250, small: 500, large: 850, office: 900 },
+    app:     120,                                               // لكل جهاز كبير
+    spread:  0.15                                               // نطاق السعر ± 15%
+  };
+  var calc = document.getElementById('calc');
+  if (calc) {
+    var tower = document.getElementById('tower'), floorOut = document.getElementById('floorOut');
+    var FL = ['الأرضي','الأول','التاني','التالت','الرابع','الخامس','السادس','السابع','التامن','التاسع','العاشر','الحادي عشر','التاني عشر','التالت عشر','الرابع عشر'];
+    var cFloor = 5, nDis = 2, nApp = 1;
+    var gnd = document.createElement('span'); gnd.className = 'gnd'; tower.appendChild(gnd);
+    var fbtns = [];
+    for (var f = 0; f < FL.length; f++) {
+      var bt = document.createElement('button'); bt.type = 'button'; bt.setAttribute('role', 'radio');
+      bt.setAttribute('aria-label', 'الدور ' + FL[f]); bt.dataset.f = f;
+      bt.innerHTML = '<i></i><i></i><i></i><span>' + ar(f) + '</span>';
+      tower.appendChild(bt); fbtns.push(bt);
+    }
+    function paintTower() {
+      fbtns.forEach(function (b, i) { b.classList.toggle('lit', i < cFloor); b.classList.toggle('cur', i === cFloor); b.setAttribute('aria-checked', i === cFloor); b.tabIndex = i === cFloor ? 0 : -1; });
+      floorOut.textContent = cFloor === 0 ? 'الأرضي' : 'الدور ' + FL[cFloor];
+    }
+    tower.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cFloor = +b.dataset.f; paintTower(); compute(); });
+    tower.addEventListener('keydown', function (e) {
+      var d = (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? 1 : (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? -1 : 0;
+      if (!d) return; e.preventDefault(); cFloor = Math.max(0, Math.min(FL.length - 1, cFloor + d)); paintTower(); fbtns[cFloor].focus(); compute();
+    });
+    function val(n) { var el = calc.querySelector('input[name=' + n + ']:checked'); return el ? el.value : ''; }
+    var exMap = { dis: 'exDis', wrap: 'exWrap', app: 'exApp' };
+    calc.querySelectorAll('.cnt button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var ex = b.closest('.ex').dataset.ex, d = +b.dataset.d;
+        if (ex === 'dis') { nDis = Math.max(1, Math.min(20, nDis + d)); document.getElementById('nDis').textContent = ar(nDis); }
+        if (ex === 'app') { nApp = Math.max(1, Math.min(10, nApp + d)); document.getElementById('nApp').textContent = ar(nApp); }
+        compute();
+      });
+    });
+    var lines = document.getElementById('rcLines'), oMin = document.getElementById('rcMin'), oMax = document.getElementById('rcMax'), send = document.getElementById('rcSend');
+    var shown = { min: 0, max: 0 }, anim = null;
+    function fmt(n) { return ar(Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')).replace(/,/g, '٬'); }
+    function roll(min, max) {
+      if (RM) { oMin.textContent = fmt(min); oMax.textContent = fmt(max); shown = { min: min, max: max }; return; }
+      var from = { min: shown.min, max: shown.max }, t0 = null; cancelAnimationFrame(anim);
+      anim = requestAnimationFrame(function step(ts) {
+        if (!t0) t0 = ts; var p = Math.min((ts - t0) / 600, 1), e = 1 - Math.pow(1 - p, 3);
+        shown.min = from.min + (min - from.min) * e; shown.max = from.max + (max - from.max) * e;
+        oMin.textContent = fmt(shown.min); oMax.textContent = fmt(shown.max);
+        if (p < 1) anim = requestAnimationFrame(step);
+      });
+    }
+    var LOADN = { piece: 'قطعة واحدة', room: 'أوضة', small: 'شقة صغيرة', large: 'شقة كبيرة', office: 'مكتب' };
+    var DISTN = { near: 'نفس المنطقة', city: 'جوه القاهرة والجيزة', gov: 'محافظة تانية' };
+    var lastKey = '';
+    function compute() {
+      var kind = val('ck'), load = val('cl'), dist = val('cd'), items = [], total = 0;
+      var useCrane = kind !== 'move', useTruck = kind !== 'crane';
+      document.getElementById('cgFloor').disabled = !useCrane;
+      document.getElementById('cgDist').disabled = !useTruck;
+      ['dis', 'wrap', 'app'].forEach(function (k) { var on = document.getElementById(exMap[k]).checked; calc.querySelector('.ex[data-ex=' + k + ']').classList.toggle('on', on); });
+      var lx = PRICES.loadX[load];
+      if (useCrane) {
+        var cr = (PRICES.crane.base + Math.max(0, cFloor - PRICES.crane.freeFloors) * PRICES.crane.perFloor) * Math.max(lx, 0.8);
+        items.push(['ونش للدور ' + (cFloor === 0 ? 'الأرضي' : FL[cFloor]), cr]); total += cr;
+      }
+      if (useTruck) { var tr = PRICES.truck[dist] * Math.max(lx, 0.7); items.push(['عربية نقل (' + DISTN[dist] + ')', tr]); total += tr; }
+      var wk = PRICES.workers[load]; items.push(['عمالة تحميل وتفريغ (' + LOADN[load] + ')', wk]); total += wk;
+      if (document.getElementById('exDis').checked) { var d = nDis * PRICES.dis; items.push(['فك وتركيب ' + ar(nDis) + ' قطع', d]); total += d; }
+      if (document.getElementById('exWrap').checked) { var w = PRICES.wrap[load]; items.push(['تغليف', w]); total += w; }
+      if (document.getElementById('exApp').checked) { var a = nApp * PRICES.app; items.push(['أجهزة كبيرة ×' + ar(nApp), a]); total += a; }
+      var key = items.map(function (x) { return x[0]; }).join('|');
+      var html = items.map(function (x) { return '<li><span>' + x[0] + '</span><b>' + fmt(Math.round(x[1] / 10) * 10) + ' ج</b></li>'; }).join('');
+      if (key !== lastKey) { lines.innerHTML = html; lastKey = key; } else { lines.querySelectorAll('li b').forEach(function (b, i) { b.textContent = fmt(Math.round(items[i][1] / 10) * 10) + ' ج'; }); }
+      var mn = Math.round(total * (1 - PRICES.spread) / 50) * 50, mx = Math.round(total * (1 + PRICES.spread) / 50) * 50;
+      roll(mn, mx); var mA=document.getElementById('miniAmt'); if(mA) mA.textContent=fmt(mn)+' – '+fmt(mx);
+      var msg = ['مرحباً، عملت تقدير سعر على موقع ونش العمدة وعايز أحجز:'].concat(items.map(function (x) { return '• ' + x[0]; }));
+      msg.push('التقدير: ' + mn + ' - ' + mx + ' جنيه');
+      send.href = 'https://wa.me/201005459221?text=' + encodeURIComponent(msg.join('\n'));
+    }
+    calc.addEventListener('change', compute);
+    paintTower(); compute();
+    var mini=document.getElementById('calcMini'), ctlVis=false, rcVis=false;
+    function mUpd(){ mini.classList.toggle('show', ctlVis && !rcVis); }
+    new IntersectionObserver(function(es){ ctlVis=es[0].isIntersecting; mUpd(); },{rootMargin:'-20% 0px -20% 0px'}).observe(calc.querySelector('.calc-ctl'));
+    new IntersectionObserver(function(es){ rcVis=es[0].isIntersecting; mUpd(); }).observe(document.getElementById('rcAnchor'));
+    document.getElementById('rcNo').textContent = '#' + String(new Date().getDate()).padStart(2, '0') + String(Math.floor(Math.random() * 90 + 10));
   }
   var lbx=document.getElementById('lb'), li=document.getElementById('lbImg'), lc=document.getElementById('lbCap');
   document.querySelectorAll('.g-item').forEach(function(b){ b.addEventListener('click',function(){ var im=b.querySelector('img'); li.src=im.src; li.alt=im.alt; lc.textContent=b.dataset.cap; if(lbx.showModal) lbx.showModal(); }); });
