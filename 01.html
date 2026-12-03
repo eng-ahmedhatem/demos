@@ -1254,6 +1254,24 @@ h3{font-size:19px}
   .hp-foot{bottom:24px}.hp-real{display:none}
 }
 @media (prefers-reduced-motion:reduce){.hp-media,.hp-media img,.hero-photo h1 .ln>span,.hp-lead,.hp-actions,.hp-foot{animation:none!important}}
+
+/* ===== v22: reference structure extras ===== */
+.hp-price{margin:18px 0 0;font-size:14.5px;color:#C9D6F2;animation:fadeup .9s 1s var(--ease) both}
+.hp-price b{font:800 17px var(--disp);color:#fff;margin-inline:2px}
+.hp-price span{display:block;font-size:13px;color:#93A6C8;margin-top:2px}
+.pr-anchor{display:grid;grid-template-columns:auto 1fr;gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:36px;background:#fff}
+.pr-main{background:var(--ink);color:#fff;padding:26px 34px;display:flex;flex-direction:column;justify-content:center;min-width:220px;position:relative}
+.pr-main::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:var(--y)}
+.pr-main small{font-size:13.5px;color:#AFC0DE}
+.pr-main b{font:900 52px/1.1 var(--disp);color:#fff;margin-top:4px}
+.pr-main span{font:700 15px var(--disp);color:#8AB0FF}
+.pr-factors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.pr-factors li{padding:24px 26px;border-inline-start:1px solid var(--line);display:flex;flex-direction:column;gap:6px;justify-content:center}
+.pr-factors li:first-child{border-inline-start:0}
+.pr-factors b{font:800 16px var(--disp);color:var(--ink)}
+.pr-factors span{font-size:14px;color:var(--steel);line-height:1.8}
+@media (max-width:900px){.pr-anchor{grid-template-columns:1fr}.pr-main{flex-direction:row;align-items:baseline;gap:10px;padding:20px 24px}.pr-main b{font-size:40px}.pr-factors{grid-template-columns:1fr}.pr-factors li{border-inline-start:0;border-top:1px solid var(--line);padding:16px 22px}}
+#why .head{margin-bottom:22px}
 </style>
 </head>
 <body>
@@ -1272,7 +1290,7 @@ h3{font-size:19px}
   <div class="wrap">
     <a class="logo" href="#hero"><svg class="clogo" viewBox="0 0 279.9 84.1" role="img" aria-label="ونش العمدة لرفع ونقل الأثاث"><use href="#clogo" width="279.9" height="84.1"/></svg></a>
     <nav class="nav" aria-label="القائمة الرئيسية">
-      <a href="#services">الخدمات</a><a href="#equipment">الأوناش</a><a href="#work">شغلنا</a><a href="#calc">احسب السعر</a><a href="#areas">المناطق</a>
+      <a href="#services">الخدمات</a><a href="#equipment">الأوناش</a><a href="#calc">السعر</a><a href="#why">ليه العمدة</a><a href="#steps">خطوات الحجز</a><a href="#areas">المناطق</a><a href="#faq">أسئلة</a>
     </nav>
     <a class="btn b-ink top-call" href="tel:+201005459221"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="tel">01005459221</span></a>
     <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
@@ -1302,6 +1320,7 @@ h3{font-size:19px}
         <a class="btn b-y" href="https://wa.me/201005459221" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اطلب عرض سعر</a>
         <a class="btn hp-ghost" href="tel:+201005459221"><svg aria-hidden="true"><use href="#i-phone"/></svg>اتصل <span class="tel">01005459221</span></a>
       </div>
+      <p class="hp-price">الونش يبدأ من <b>900 جنيه</b> <span>والسعر النهائي بيتأكد بعد ما نعرف التفاصيل</span></p>
     </div>
     <div class="hp-foot">
       <a class="hp-cue" href="#services"><span class="hp-mouse" aria-hidden="true"><i></i></span>شوف خدماتنا</a>
@@ -1326,26 +1345,7 @@ h3{font-size:19px}
 </section>
 
 <!-- ================= ABOUT ================= -->
-<section class="sec" aria-labelledby="about-h">
-  <div class="wrap">
-    <h2 id="about-h" class="sr">عن ونش العمدة</h2>
-    <p class="statement" id="statement">نقل شقة كاملة غير رفع كنبة لدور عالي. علشان كده بنبدأ بـ<span data-hl>احتياجك أنت</span>: القطع، والخدمات، وطريقة دخول الأثاث وخروجه من المبنى، وبعدين نحدد ميعاد التنفيذ.</p>
-    <div class="about-row">
-      <div class="about-wrap"><div class="about-img"><img data-parallax="0.12" src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث.webp" width="1264" height="842" alt="ونش العمدة أثناء رفع أثاث لمبنى سكني" loading="lazy" decoding="async"></div><div class="fcard fc1" aria-hidden="true"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span><b>معاينة قبل التنفيذ</b><small>للمبنى ومسار الرفع</small></span></div>
-      <div class="fcard fc2" aria-hidden="true"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span><b>اتفاق واضح</b><small>على نطاق الشغل والسعر</small></span></div></div>
-      <div>
-        <p>لو بتقارن بين شركات نقل الأثاث، اختار على أساس وضوح الخدمة وطريقة التعامل مع حاجتك. مع العمدة بتتفق على نطاق الشغل كامل قبل الحجز، من غير مفاجآت يوم النقل.</p>
-        <div class="chips">
-          <span class="chip-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>نقيّم الوصول للمبنى</span>
-          <span class="chip-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>نحدد القطع اللي محتاجة فك</span>
-          <span class="chip-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>نجهّز التغليف المناسب</span>
-          <span class="chip-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>نتفق على نطاق الخدمة</span>
-        </div>
-        <a class="btn b-line" style="margin-top:28px" href="https://sharktrans.com/عن-العمدة-ونش/">تعرّف على ونش العمدة<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ================= SERVICES ================= -->
 <section class="hscroll paper" id="services" aria-labelledby="svc-h">
@@ -1413,17 +1413,7 @@ h3{font-size:19px}
   </div>
 </section>
 
-<section class="band" aria-labelledby="band-h">
-  <div class="band-bg"><img data-parallax="0.18" src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث.webp" width="1264" height="842" alt="" loading="lazy" decoding="async"></div>
-  <div class="wrap">
-    <h2 id="band-h" class="reveal">ارفع عفشك مع <b>العمدة</b> وبس</h2>
-    <p>من قطعة واحدة لدور عالي لحد نقل شقة كاملة. كلّمنا، ونرتّب الونش والعربية والعمالة في الميعاد اللي يناسبك.</p>
-    <div class="acts">
-      <a class="btn b-y" href="https://wa.me/201005459221" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اطلب سعر على واتساب</a>
-      <a class="btn b-line" href="tel:+201005459221"><svg aria-hidden="true"><use href="#i-phone"/></svg>اتصل <span class="tel">01005459221</span></a>
-    </div>
-  </div>
-</section>
+
 
 <!-- ================= EQUIPMENT ================= -->
 <section class="sec" id="equipment" aria-labelledby="eq-h">
@@ -1457,61 +1447,26 @@ h3{font-size:19px}
 </section>
 
 <!-- ================= STEPS ================= -->
-<section class="sec dark" id="steps" aria-labelledby="st-h">
-  <div class="wrap steps-wrap">
-    <div class="steps-side">
-      <h2 id="st-h" class="reveal">من أول مكالمة ليوم النقل</h2>
-      <p>أربع خطوات بس. جهّز البيانات دي علشان نفهم طلبك بسرعة ونراجع احتياجات النقل معاك.</p>
-      <a class="btn b-y" style="margin-top:28px" href="#quote">جهّز طلبك دلوقتي</a>
-      <figure class="st-photo"><img src="https://unsplash.com/photos/qGhv6eXFwFM/download?w=900" alt="عمارة سكنية عالية في القاهرة" loading="lazy" decoding="async" width="900" height="1332"><figcaption><b>أي دور، أي عمارة</b><span>بنعاين المدخل والواجهة قبل ما نحدد الوسيلة</span></figcaption></figure>
-    </div>
-    <div class="steps" id="stepsBox">
-      <div class="cable" aria-hidden="true"><i></i></div>
-      <svg class="hook" viewBox="0 0 40 60" aria-hidden="true"><rect x="12" y="0" width="16" height="18" rx="3" fill="#8AB0FF"/><path d="M20 18v14a10 10 0 1 1-10 10" fill="none" stroke="#8AB0FF" stroke-width="5" stroke-linecap="round"/></svg>
-      <article class="step"><div class="st-top"><span class="n">١</span><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg></span></div><h3>شارك تفاصيل النقل</h3><p>منطقة الاستلام والتسليم، والدور في كل مبنى، والميعاد، وقائمة مختصرة بالعفش.</p></article>
-      <article class="step"><div class="st-top"><span class="n">٢</span><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></div><h3>وضّح ظروف الموقع</h3><p>صور القطع الكبيرة والمداخل والشارع، ووجود أسانسير أو قيود على الوقوف ومواعيد دخول المبنى.</p></article>
-      <article class="step"><div class="st-top"><span class="n">٣</span><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span></div><h3>راجع عرض السعر</h3><p>الخدمات والعمالة والتجهيزات المشمولة وشروط الحجز، قبل ما تأكد الميعاد.</p></article>
-      <article class="step"><div class="st-top"><span class="n">٤</span><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8.5 15l2.5 2.5 4.5-4.5"/></svg></span></div><h3>جهّز ليوم الانتقال</h3><p>فضّي المداخل ومكان الوقوف، وحدد شخص يستلم ويسلّم ويتابع توزيع القطع في المكان الجديد.</p></article>
-    </div>
-  </div>
-</section>
 
-<section class="sec paper" id="work" aria-labelledby="wk-h">
-  <div class="wrap">
-    <div class="head"><h2 id="wk-h" class="reveal">من شغلنا</h2><p>صور من نقلات وأوناش العمدة. دوس على أي صورة علشان تكبّرها.</p></div>
-    <div class="gal">
-      <button class="g-item g1" data-cap="ونش رفع عفش لدور عالي"><img src="https://sharktrans.com/wp-content/uploads/2026/06/ونش-رفع-عفش-ونش-العمدة-لرفع-الاثاث.webp" alt="ونش رفع عفش لدور عالي" loading="lazy" decoding="async"><span>ونش رفع عفش لدور عالي</span></button>
-      <button class="g-item g2" data-cap="تجهيز وفك الأثاث"><img src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث-ونش-رفع-عفش.webp" alt="تجهيز وفك الأثاث" loading="lazy" decoding="async"><span>تجهيز وفك الأثاث</span></button>
-      <button class="g-item g3" data-cap="معدات الرفع في الموقع"><img src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث.webp" alt="معدات الرفع في الموقع" loading="lazy" decoding="async"><span>معدات الرفع في الموقع</span></button>
-      <button class="g-item g6" data-cap="عربية نقل الأثاث"><img src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث-ونش-رفع-اثاث.webp" alt="عربية نقل الأثاث" loading="lazy" decoding="async"><span>عربية نقل الأثاث</span></button>
-    </div>
-  </div>
-</section>
+
+
 <dialog class="lb" id="lb" aria-label="عرض الصورة"><button type="button" aria-label="إغلاق" id="lbX">×</button><img id="lbImg" src="" alt=""><p id="lbCap"></p></dialog>
 
 <!-- ================= CARE ================= -->
-<section class="sec" aria-labelledby="care-h">
-  <div class="wrap care">
-    <div class="duo"><div class="fcard fc3" aria-hidden="true"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>حماية حاجتك</b><small>تغليف حسب كل خامة</small></span></div>
-      <figure><img data-parallax="0.08" src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث-ونش-رفع-عفش.webp" width="500" height="750" alt="فك وتجهيز الأثاث قبل النقل" loading="lazy" decoding="async"></figure>
-      <figure><img data-parallax="0.14" src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث-ونش-رفع-اثاث.webp" width="500" height="750" alt="عربية نقل الأثاث" loading="lazy" decoding="async"></figure>
-    </div>
-    <div class="stick">
-      <h2 id="care-h" class="reveal">العناية بتبدأ قبل التحميل</h2>
-      <p style="color:var(--steel);margin-top:18px">شوية تجهيز بسيط قبل يوم النقل بيوفّر وقت كتير ويحمي حاجتك.</p>
-      <div class="tips">
-        <div class="tip"><span class="tp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>صوّر قبل الفك</h3><p>صوّر ترتيب الأجزاء، وحط المسامير والإكسسوارات في أكياس مكتوب عليها اسم القطعة.</p></div></div>
-        <div class="tip"><span class="tp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z"/></svg></span><div><h3>تغليف يناسب الخامة</h3><p>افصل الزجاج المتحرك والحاجات الصغيرة، ووضّح الأسطح اللي بتتخدش بسهولة.</p></div></div>
-        <div class="tip"><span class="tp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 12 20l-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><h3>اكتب اسم الأوضة على كل كرتونة</h3><p>حدد أماكن القطع الكبيرة قبل ما توصل، وخلّي المستندات والحاجات الغالية معاك.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ================= QUOTE BUILDER ================= -->
 <section class="sec calc-sec" id="calc" aria-labelledby="calc-h">
   <div class="wrap">
-    <div class="head"><h2 id="calc-h" class="reveal">احسب تكلفة نقلتك تقريبًا</h2><p>٥ اختيارات بسيطة، والفاتورة التقديرية بتتحسب قدامك مع كل اختيار. السعر النهائي بيتأكد بعد مراجعة تفاصيل الموقع.</p></div>
+    <div class="head"><h2 id="calc-h" class="reveal">السعر من أول سطر، واحسب نقلتك تقريبًا</h2><p>٥ اختيارات بسيطة، والفاتورة التقديرية بتتحسب قدامك مع كل اختيار. السعر النهائي بيتأكد بعد مراجعة تفاصيل الموقع.</p></div>
+    <div class="pr-anchor reveal">
+      <div class="pr-main"><small>الونش بيبدأ من</small><b>900</b><span>جنيه</span></div>
+      <ul class="pr-factors">
+        <li><b>الدور ومسار الرفع</b><span>كل ما الدور أعلى أو الوقوف أصعب، التجهيز بيزيد</span></li>
+        <li><b>الحمولة والعمالة</b><span>عدد القطع ووزنها بيحدد عدد العمال ووقت الشغل</span></li>
+        <li><b>الفك والتغليف والمسافة</b><span>خدمات إضافية بتتحسب بوضوح قبل الحجز</span></li>
+      </ul>
+    </div>
     <div class="calc">
       <div class="calc-main">
         <nav class="csteps" id="csteps" aria-label="خطوات الحاسبة">
@@ -1660,6 +1615,83 @@ h3{font-size:19px}
 </section>
 
 <!-- ================= AREAS ================= -->
+<section class="sec" id="why" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="head"><h2 id="about-h" class="reveal">ليه ونش العمدة؟</h2></div>
+    <p class="statement" id="statement">نقل شقة كاملة غير رفع كنبة لدور عالي. علشان كده بنبدأ بـ<span data-hl>احتياجك أنت</span>: القطع، والخدمات، وطريقة دخول الأثاث وخروجه من المبنى، وبعدين نحدد ميعاد التنفيذ.</p>
+    <div class="about-row">
+      <div class="about-wrap"><div class="about-img"><img data-parallax="0.12" src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث.webp" width="1264" height="842" alt="ونش العمدة أثناء رفع أثاث لمبنى سكني" loading="lazy" decoding="async"></div><div class="fcard fc1" aria-hidden="true"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span><b>معاينة قبل التنفيذ</b><small>للمبنى ومسار الرفع</small></span></div>
+      <div class="fcard fc2" aria-hidden="true"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span><b>اتفاق واضح</b><small>على نطاق الشغل والسعر</small></span></div></div>
+      <div>
+        <p>لو بتقارن بين شركات نقل الأثاث، اختار على أساس وضوح الخدمة وطريقة التعامل مع حاجتك. مع العمدة بتتفق على نطاق الشغل كامل قبل الحجز، من غير مفاجآت يوم النقل.</p>
+        <div class="chips">
+          <span class="chip-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>نقيّم الوصول للمبنى</span>
+          <span class="chip-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>نحدد القطع اللي محتاجة فك</span>
+          <span class="chip-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>نجهّز التغليف المناسب</span>
+          <span class="chip-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>نتفق على نطاق الخدمة</span>
+        </div>
+        <a class="btn b-line" style="margin-top:28px" href="https://sharktrans.com/عن-العمدة-ونش/">تعرّف على ونش العمدة<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec paper" aria-labelledby="care-h">
+  <div class="wrap care">
+    <div class="duo"><div class="fcard fc3" aria-hidden="true"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>حماية حاجتك</b><small>تغليف حسب كل خامة</small></span></div>
+      <figure><img data-parallax="0.08" src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث-ونش-رفع-عفش.webp" width="500" height="750" alt="فك وتجهيز الأثاث قبل النقل" loading="lazy" decoding="async"></figure>
+      <figure><img data-parallax="0.14" src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث-ونش-رفع-اثاث.webp" width="500" height="750" alt="عربية نقل الأثاث" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="stick">
+      <h2 id="care-h" class="reveal">العناية بتبدأ قبل التحميل</h2>
+      <p style="color:var(--steel);margin-top:18px">شوية تجهيز بسيط قبل يوم النقل بيوفّر وقت كتير ويحمي حاجتك.</p>
+      <div class="tips">
+        <div class="tip"><span class="tp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>صوّر قبل الفك</h3><p>صوّر ترتيب الأجزاء، وحط المسامير والإكسسوارات في أكياس مكتوب عليها اسم القطعة.</p></div></div>
+        <div class="tip"><span class="tp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z"/></svg></span><div><h3>تغليف يناسب الخامة</h3><p>افصل الزجاج المتحرك والحاجات الصغيرة، ووضّح الأسطح اللي بتتخدش بسهولة.</p></div></div>
+        <div class="tip"><span class="tp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 12 20l-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><h3>اكتب اسم الأوضة على كل كرتونة</h3><p>حدد أماكن القطع الكبيرة قبل ما توصل، وخلّي المستندات والحاجات الغالية معاك.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec dark" id="steps" aria-labelledby="st-h">
+  <div class="wrap steps-wrap">
+    <div class="steps-side">
+      <h2 id="st-h" class="reveal">من أول مكالمة ليوم النقل</h2>
+      <p>أربع خطوات بس. جهّز البيانات دي علشان نفهم طلبك بسرعة ونراجع احتياجات النقل معاك.</p>
+      <a class="btn b-y" style="margin-top:28px" href="#quote">جهّز طلبك دلوقتي</a>
+      <figure class="st-photo"><img src="https://unsplash.com/photos/qGhv6eXFwFM/download?w=900" alt="عمارة سكنية عالية في القاهرة" loading="lazy" decoding="async" width="900" height="1332"><figcaption><b>أي دور، أي عمارة</b><span>بنعاين المدخل والواجهة قبل ما نحدد الوسيلة</span></figcaption></figure>
+    </div>
+    <div class="steps" id="stepsBox">
+      <div class="cable" aria-hidden="true"><i></i></div>
+      <svg class="hook" viewBox="0 0 40 60" aria-hidden="true"><rect x="12" y="0" width="16" height="18" rx="3" fill="#8AB0FF"/><path d="M20 18v14a10 10 0 1 1-10 10" fill="none" stroke="#8AB0FF" stroke-width="5" stroke-linecap="round"/></svg>
+      <article class="step"><div class="st-top"><span class="n">١</span><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg></span></div><h3>شارك تفاصيل النقل</h3><p>منطقة الاستلام والتسليم، والدور في كل مبنى، والميعاد، وقائمة مختصرة بالعفش.</p></article>
+      <article class="step"><div class="st-top"><span class="n">٢</span><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></div><h3>وضّح ظروف الموقع</h3><p>صور القطع الكبيرة والمداخل والشارع، ووجود أسانسير أو قيود على الوقوف ومواعيد دخول المبنى.</p></article>
+      <article class="step"><div class="st-top"><span class="n">٣</span><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span></div><h3>راجع عرض السعر</h3><p>الخدمات والعمالة والتجهيزات المشمولة وشروط الحجز، قبل ما تأكد الميعاد.</p></article>
+      <article class="step"><div class="st-top"><span class="n">٤</span><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8.5 15l2.5 2.5 4.5-4.5"/></svg></span></div><h3>جهّز ليوم الانتقال</h3><p>فضّي المداخل ومكان الوقوف، وحدد شخص يستلم ويسلّم ويتابع توزيع القطع في المكان الجديد.</p></article>
+    </div>
+  </div>
+</section>
+<section class="sec paper" id="work" aria-labelledby="wk-h">
+  <div class="wrap">
+    <div class="head"><h2 id="wk-h" class="reveal">من شغلنا</h2><p>صور من نقلات وأوناش العمدة. دوس على أي صورة علشان تكبّرها.</p></div>
+    <div class="gal">
+      <button class="g-item g1" data-cap="ونش رفع عفش لدور عالي"><img src="https://sharktrans.com/wp-content/uploads/2026/06/ونش-رفع-عفش-ونش-العمدة-لرفع-الاثاث.webp" alt="ونش رفع عفش لدور عالي" loading="lazy" decoding="async"><span>ونش رفع عفش لدور عالي</span></button>
+      <button class="g-item g2" data-cap="تجهيز وفك الأثاث"><img src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث-ونش-رفع-عفش.webp" alt="تجهيز وفك الأثاث" loading="lazy" decoding="async"><span>تجهيز وفك الأثاث</span></button>
+      <button class="g-item g3" data-cap="معدات الرفع في الموقع"><img src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث.webp" alt="معدات الرفع في الموقع" loading="lazy" decoding="async"><span>معدات الرفع في الموقع</span></button>
+      <button class="g-item g6" data-cap="عربية نقل الأثاث"><img src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث-ونش-رفع-اثاث.webp" alt="عربية نقل الأثاث" loading="lazy" decoding="async"><span>عربية نقل الأثاث</span></button>
+    </div>
+  </div>
+</section>
+<section class="band" aria-labelledby="band-h">
+  <div class="band-bg"><img data-parallax="0.18" src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث.webp" width="1264" height="842" alt="" loading="lazy" decoding="async"></div>
+  <div class="wrap">
+    <h2 id="band-h" class="reveal">ارفع عفشك مع <b>العمدة</b> وبس</h2>
+    <p>من قطعة واحدة لدور عالي لحد نقل شقة كاملة. كلّمنا، ونرتّب الونش والعربية والعمالة في الميعاد اللي يناسبك.</p>
+    <div class="acts">
+      <a class="btn b-y" href="https://wa.me/201005459221" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اطلب سعر على واتساب</a>
+      <a class="btn b-line" href="tel:+201005459221"><svg aria-hidden="true"><use href="#i-phone"/></svg>اتصل <span class="tel">01005459221</span></a>
+    </div>
+  </div>
+</section>
 <section class="sec areas-sec" id="areas" aria-labelledby="ar-h">
   <div class="wrap">
     <div class="head"><h2 id="ar-h" class="reveal">بنوصل لحد عندك</h2><p>بنغطي القاهرة والجيزة. اختار منطقتك لتفاصيل خدمة الونش والنقل فيها، والتوفر بيتأكد حسب العنوان والميعاد وظروف الموقع.</p></div>
@@ -1901,7 +1933,7 @@ h3{font-size:19px}
   /* ===== price calculator ===== */
   /* الأسعار دي مبدئية للتجربة — غيّرها بأسعار العمدة الحقيقية (بالجنيه) */
   var PRICES = {
-    crane:   { base: 600, perFloor: 60, freeFloors: 2 },        // ونش: سعر أساسي + زيادة لكل دور فوق الدور التاني
+    crane:   { base: 900, perFloor: 60, freeFloors: 2 },        // ونش: سعر أساسي + زيادة لكل دور فوق الدور التاني
     loadX:   { piece: 0.6, room: 1, small: 1.6, large: 2.2, office: 2.4 }, // معامل الحمولة
     truck:   { near: 700, city: 1100, gov: 3500 },              // عربية النقل حسب المسافة (لحمولة أوضة)
     workers: { piece: 150, room: 300, small: 500, large: 800, office: 900 }, // عمالة تحميل وتفريغ
