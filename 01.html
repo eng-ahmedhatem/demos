@@ -1032,6 +1032,76 @@ footer .clogo{height:58px}
   .tower button.cur span{color:#fff}
   .tower button i{height:12px}
 }
+
+/* ===================== v17: realistic, photographic ===================== */
+/* headings: calmer, more refined */
+h2{font-weight:800;font-size:clamp(28px,3vw,42px);line-height:1.4}
+.head p{font-size:17px;line-height:1.95}
+.hero h1,.band h2,.final h2{letter-spacing:0}
+
+/* photo hero */
+.hero.hero-photo{background:#0B1326;min-height:max(680px,100svh);display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.hp-media{position:absolute;inset:0;z-index:0;overflow:hidden;background:linear-gradient(150deg,#1A2949,#0B1326 60%,#0F2F86)}
+.hp-media img{width:100%;height:100%;object-fit:cover;object-position:30% 45%;transform:scale(1.08);animation:hpzoom 16s ease-out forwards}
+@keyframes hpzoom{to{transform:scale(1)}}
+.hp-media::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(to left,rgba(8,14,30,.94) 0%,rgba(8,14,30,.78) 34%,rgba(8,14,30,.25) 68%,rgba(8,14,30,.1) 100%),
+  linear-gradient(to top,rgba(8,14,30,.92) 0%,rgba(8,14,30,0) 38%),
+  linear-gradient(to bottom,rgba(8,14,30,.55) 0%,rgba(8,14,30,0) 22%)}
+.hp-in{position:relative;z-index:1;padding:150px 0 0;width:var(--wrap)}
+.hp-copy{max-width:640px}
+.hp-kicker{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font:700 14px var(--disp);color:#E6EDFF;margin-bottom:22px}
+.hp-kicker i{width:9px;height:9px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 4px rgba(61,220,132,.2)}
+.hero-photo h1{font:800 clamp(34px,4.4vw,60px)/1.3 var(--disp);color:#fff}
+.hero-photo h1 span{display:block;margin-top:10px;font-size:.5em;font-weight:600;line-height:1.6;color:#C9D6F2}
+.hp-lead{font-size:18px;line-height:1.95;color:#D5DEEF;margin-top:20px;max-width:52ch}
+.hp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
+.hero-photo .btn{box-shadow:none}
+.hero-photo .btn:hover{box-shadow:none}
+.hp-ghost{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.hp-ghost:hover{background:#fff;color:var(--ink)}
+.hp-link{color:#C9D6F2;font:700 15px var(--disp);text-decoration:underline;text-underline-offset:6px;text-decoration-color:rgba(201,214,242,.4);padding:8px 6px}
+.hp-link:hover{color:#fff}
+.hp-trust{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.14)}
+.hp-trust li{display:flex;align-items:center;gap:14px;padding:26px 22px 34px;border-inline-start:1px solid rgba(255,255,255,.1)}
+.hp-trust li:first-child{border-inline-start:0;padding-inline-start:0}
+.hp-trust svg{flex:none;width:44px;height:44px;padding:10px;border-radius:13px;background:rgba(20,73,204,.35);color:#B9CCFF}
+.hp-trust b{display:block;font:800 16px/1.4 var(--disp);color:#fff}
+.hp-trust small{display:block;font-size:13.5px;color:#AFC0DE}
+.hp-scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;width:28px;height:44px;border-radius:16px;border:2px solid rgba(255,255,255,.5);display:none}
+.hp-scroll span{position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:hps 1.8s ease-in-out infinite}
+@keyframes hps{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+.hero.off .hp-media img,.hero.off .hp-scroll span{animation-play-state:paused}
+/* header over photo */
+.top:not(.solid) .nav{background:rgba(255,255,255,.1);backdrop-filter:none}
+/* perks ribbon is redundant with hero trust row */
+.perks{display:none}
+@media (min-width:1101px) and (min-height:820px){.hp-scroll{display:block}.hp-trust{margin-bottom:36px}}
+@media (max-width:1100px){
+  .hero.hero-photo{min-height:0}
+  .hp-in{padding-top:130px}
+  .hp-media::after{background:linear-gradient(to top,rgba(8,14,30,.96) 0%,rgba(8,14,30,.82) 45%,rgba(8,14,30,.45) 100%)}
+  .hp-trust{grid-template-columns:1fr 1fr;margin-top:48px}
+  .hp-trust li:nth-child(3){border-inline-start:0;padding-inline-start:0}
+  .hp-trust li:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.1)}
+}
+@media (max-width:767px){
+  .hp-in{padding-top:112px}
+  .hp-media img{object-position:35% 40%}
+  .hero-photo h1{font-size:32px}
+  .hero-photo h1 span{font-size:17px}
+  .hp-lead{font-size:16px}
+  .hp-actions .btn{flex:1 1 100%}
+  .hp-link{width:100%;text-align:center}
+  .hp-trust li{padding:18px 10px 20px;gap:10px}
+  .hp-trust svg{width:38px;height:38px;padding:8px}
+  .hp-trust b{font-size:14px}.hp-trust small{font-size:12px}
+}
+@media (max-width:360px){.hero-photo h1{font-size:28px}.hp-trust{grid-template-columns:1fr}.hp-trust li{border-inline-start:0!important;padding-inline-start:0!important;border-bottom:1px solid rgba(255,255,255,.1)}}
+@media (prefers-reduced-motion:reduce){.hp-media img{animation:none;transform:none}}
+.hp-copy{max-width:720px}
+.hp-scroll{display:none!important}
+.hp-trust{margin-bottom:0!important}
 </style>
 </head>
 <body>
@@ -1068,85 +1138,29 @@ footer .clogo{height:58px}
 
 <main id="main">
 <!-- ================= HERO ================= -->
-<section class="hero" id="hero" aria-labelledby="h1">
-  <div class="hero-copy">
-    <div class="hero-in split-in">
-      <span class="kicker">ونش العمدة في القاهرة والجيزة</span>
-      <h1 id="h1"><span class="small">ونش رفع عفش ونقل أثاث</span><span class="big">عفشك يطلع <em>لأي دور</em></span></h1>
-      <p class="lead">السلم ضيق والكنبة مش هتعدّي؟ الونش بيرفعها من برّه لحد البلكونة. وكمان بننقل الشقة كلها بالفك والتركيب والتغليف.</p>
-      <div class="picker">
-        <label for="floorRange">اختار دورك</label>
-        <input id="floorRange" type="range" min="2" max="12" value="7" aria-valuetext="الدور السابع">
-        <span class="live" id="floorLive" aria-hidden="true">الدور ٧</span>
+<section class="hero hero-photo" id="hero" aria-labelledby="h1">
+  <div class="hp-media">
+    <img src="https://sharktrans.com/wp-content/uploads/2026/06/ونش-رفع-عفش-ونش-العمدة-لرفع-الاثاث.webp" srcset="https://sharktrans.com/wp-content/uploads/2026/06/ونش-رفع-عفش-ونش-العمدة-لرفع-الاثاث-768x434.webp 768w, https://sharktrans.com/wp-content/uploads/2026/06/ونش-رفع-عفش-ونش-العمدة-لرفع-الاثاث-1024x578.webp 1024w, https://sharktrans.com/wp-content/uploads/2026/06/ونش-رفع-عفش-ونش-العمدة-لرفع-الاثاث.webp 1080w" sizes="100vw" width="1080" height="610" alt="ونش العمدة بيرفع أثاث لدور عالي في عمارة سكنية" fetchpriority="high" decoding="async">
+  </div>
+  <div class="wrap hp-in">
+    <div class="hp-copy split-in">
+      <span class="hp-kicker"><i aria-hidden="true"></i>متاحين في القاهرة والجيزة</span>
+      <h1 id="h1">ونش رفع عفش ونقل أثاث<span>لأي دور، من غير ما تشيل هم السلم</span></h1>
+      <p class="hp-lead">ونش العمدة بيرفع وينزّل قطعك من برّه المبنى لما السلم أو المدخل ما يسمحش، وبينقل الشقة كلها بالفك والتركيب والتغليف.</p>
+      <div class="hp-actions">
+        <a class="btn b-y" href="https://wa.me/201005459221" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اطلب عرض سعر</a>
+        <a class="btn hp-ghost" href="tel:+201005459221"><svg aria-hidden="true"><use href="#i-phone"/></svg>اتصل <span class="tel">01005459221</span></a>
+        <a class="hp-link" href="#calc">أو احسب التكلفة تقريبًا</a>
       </div>
-      <div class="hero-actions">
-        <a class="btn b-ink" id="floorCta" href="https://wa.me/201005459221" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>اطلب ونش للدور ٧</span></a>
-        <a class="btn b-line" href="tel:+201005459221"><svg aria-hidden="true"><use href="#i-phone"/></svg>اتصل <span class="tel">01005459221</span></a>
-      </div>
-      <p class="load-line" aria-hidden="true">الونش بيرفع دلوقتي <b id="hudItem">كنبة</b> <b id="hudFloor">الدور ٠</b></p>
     </div>
+    <ul class="hp-trust" aria-label="مميزات الخدمة">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M6 21V8l9-4v3M6 8l9 3"/></svg><span><b>رفع بالونش</b><small>للأدوار العالية</small></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span><b>فك وتركيب</b><small>دواليب وغرف نوم</small></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg><span><b>تغليف آمن</b><small>حسب كل خامة</small></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span><b>سعر واضح</b><small>قبل الحجز</small></span></li>
+    </ul>
   </div>
-  <div class="hero-clouds" aria-hidden="true"><span class="cl c1"></span><span class="cl c2"></span></div>
-  <div class="floaters" aria-hidden="true">
-    <span class="fchip f1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V8l9-4v3M6 8l9 3"/></svg></i>رفع من برّه المبنى</span>
-    <span class="fchip f2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></i>فك وتركيب</span>
-    <span class="fchip f3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></i>تغليف حسب الخامة</span>
-  </div>
-  <div class="hero-scene">
-    <svg id="scene" viewBox="0 0 1440 640" preserveAspectRatio="xMinYMax slice" role="img" aria-label="ونش بيرفع قطع أثاث لحد الدور اللي بتختاره">
-      <defs>
-        <pattern id="rungs" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="8" y="-10" width="3" height="40" fill="#101B33"/></pattern>
-        <pattern id="haz" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="16" fill="#101B33"/><rect x="8" width="8" height="16" fill="#FFFFFF"/></pattern>
-      </defs>
-      <circle cx="1120" cy="250" r="150" fill="#FFFFFF" opacity=".10"/>
-      <g id="sky1" fill="#2458D6">
-        <rect x="430" y="300" width="90" height="340"/><rect x="540" y="250" width="70" height="390"/><rect x="760" y="330" width="120" height="310"/><rect x="900" y="280" width="80" height="360"/><rect x="1000" y="340" width="140" height="300"/><rect x="1160" y="260" width="90" height="380"/><rect x="1270" y="320" width="180" height="320"/><rect x="0" y="330" width="40" height="310"/>
-      </g>
-      <g id="sky2" fill="#0F3DB0">
-        <rect x="470" y="430" width="100" height="210"/><rect x="820" y="450" width="90" height="190"/><rect x="960" y="420" width="70" height="220"/><rect x="1080" y="470" width="110" height="170"/><rect x="1230" y="430" width="90" height="210"/><rect x="1340" y="470" width="100" height="170"/>
-        <g fill="#9DBBFF"><rect x="486" y="450" width="10" height="14"/><rect x="520" y="480" width="10" height="14"/><rect x="840" y="470" width="10" height="14"/><rect x="976" y="440" width="10" height="14"/><rect x="1100" y="490" width="10" height="14"/><rect x="1250" y="450" width="10" height="14"/><rect x="1360" y="490" width="10" height="14"/></g>
-      </g>
-      <rect x="0" y="620" width="1440" height="20" fill="#101B33"/>
-      <g transform="translate(40 120)">
-        <rect x="40" y="52" width="264" height="450" fill="#101B33"/>
-        <rect x="30" y="42" width="284" height="14" rx="2" fill="#1A2949"/>
-        <rect x="70" y="20" width="40" height="24" fill="#1A2949"/><rect x="200" y="28" width="12" height="16" fill="#1A2949"/>
-        <g id="windows"></g>
-        <rect x="140" y="458" width="60" height="44" fill="#060B16"/><rect x="140" y="452" width="60" height="6" fill="#8AB0FF"/>
-        <g id="balcony"><rect x="222" y="-4" width="86" height="5" fill="#24365E"/><rect x="222" y="-20" width="86" height="2" fill="#24365E"/><path d="M228 -18v14M244 -18v14M260 -18v14M276 -18v14M292 -18v14M306 -18v14" stroke="#24365E" stroke-width="2"/>
-          <g transform="translate(236 -4)"><circle cx="0" cy="-30" r="5" fill="#F2C9A0"/><rect x="-6" y="-25" width="12" height="17" rx="3" fill="#FF6A00"/><rect x="-5" y="-9" width="4" height="9" fill="#101B33"/><rect x="1" y="-9" width="4" height="9" fill="#101B33"/><rect x="-7" y="-36" width="14" height="4" rx="2" fill="#FFF"/><rect class="arm" x="5" y="-34" width="3" height="11" rx="1.5" fill="#F2C9A0"/></g>
-        </g>
-        <g id="ladder">
-          <rect id="flyRungs" x="0" y="-8" width="300" height="16" fill="url(#rungs)"/>
-          <rect id="flyR1" x="0" y="-10" width="300" height="4" rx="2" fill="#101B33"/>
-          <rect id="flyR2" x="0" y="6" width="300" height="4" rx="2" fill="#101B33"/>
-          <rect x="0" y="-13" width="150" height="26" rx="4" fill="none" stroke="#24365E" stroke-width="5"/>
-          <circle cx="0" cy="0" r="12" fill="#FF6A00"/><circle cx="0" cy="0" r="5" fill="#101B33"/>
-        </g>
-        <g id="truck">
-          <path d="M368 486v14M540 486v14" stroke="#46566B" stroke-width="5"/><rect x="358" y="498" width="22" height="5" fill="#46566B"/><rect x="530" y="498" width="22" height="5" fill="#46566B"/>
-          <rect x="350" y="450" width="186" height="38" rx="5" fill="#101B33"/>
-          <rect x="350" y="476" width="186" height="10" fill="url(#haz)"/>
-          <path d="M536 456h28c6 0 9 3 12 8l12 16v8h-52z" fill="#24365E"/>
-          <path d="M546 462h18l10 14h-28z" fill="#9FC4FF" opacity=".9"/>
-          <rect class="beacon" x="550" y="447" width="12" height="7" rx="2" fill="#FF6A00"/>
-          <g fill="#060B16"><circle cx="388" cy="496" r="15"/><circle cx="420" cy="496" r="15"/><circle cx="556" cy="496" r="15"/></g>
-          <g fill="#9AA6B8"><circle cx="388" cy="496" r="6"/><circle cx="420" cy="496" r="6"/><circle cx="556" cy="496" r="6"/></g>
-          <rect x="414" y="436" width="36" height="16" rx="4" fill="#24365E"/>
-        </g>
-        <g id="platform">
-          <rect x="-36" y="0" width="72" height="8" rx="2" fill="#FF6A00"/>
-          <path d="M-36 0v-8M36 0v-8M-36 -8h72" stroke="#FF6A00" stroke-width="2.5" fill="none" opacity=".8"/>
-          <g id="cargo">
-            <g data-name="كنبة"><rect x="-28" y="-20" width="56" height="20" rx="6" fill="#fff"/><rect x="-34" y="-28" width="12" height="28" rx="5" fill="#FF7A2E"/><rect x="22" y="-28" width="12" height="28" rx="5" fill="#FF7A2E"/><rect x="-22" y="-36" width="44" height="18" rx="5" fill="#FF7A2E"/></g>
-            <g data-name="تلاجة"><rect x="-14" y="-54" width="28" height="54" rx="4" fill="#fff"/><path d="M-14 -36h28" stroke="#9AA6B8" stroke-width="2"/><rect x="8" y="-50" width="2.5" height="10" fill="#9AA6B8"/><rect x="8" y="-30" width="2.5" height="14" fill="#9AA6B8"/></g>
-            <g data-name="كراتين"><rect x="-30" y="-24" width="30" height="24" fill="#C98E52"/><rect x="2" y="-20" width="26" height="20" fill="#B27A42"/><rect x="-22" y="-44" width="26" height="20" fill="#D9A066"/><path d="M-30 -14h30" stroke="#8A5A2B" stroke-width="2"/></g>
-            <g data-name="دولاب"><rect x="-22" y="-50" width="44" height="50" rx="3" fill="#7A4E2E"/><path d="M0 -48v46" stroke="#4E3019" stroke-width="2"/><circle cx="-4" cy="-26" r="2" fill="#FFFFFF"/><circle cx="4" cy="-26" r="2" fill="#FFFFFF"/></g>
-          </g>
-        </g>
-      </g>
-    </svg>
-  </div>
+  <a class="hp-scroll" href="#services" aria-label="انزل للخدمات"><span></span></a>
 </section>
 
 <div class="hz" aria-hidden="true"></div>
@@ -1253,7 +1267,7 @@ footer .clogo{height:58px}
 </section>
 
 <section class="band" aria-labelledby="band-h">
-  <div class="band-bg"><img data-parallax="0.18" src="https://sharktrans.com/wp-content/uploads/2026/06/ونش-رفع-عفش-ونش-العمدة-لرفع-الاثاث.webp" width="1080" height="610" alt="" loading="lazy" decoding="async"></div>
+  <div class="band-bg"><img data-parallax="0.18" src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث.webp" width="1264" height="842" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <h2 id="band-h" class="reveal">ارفع عفشك مع <b>العمدة</b> وبس</h2>
     <p>من قطعة واحدة لدور عالي لحد نقل شقة كاملة. كلّمنا، ونرتّب الونش والعربية والعمالة في الميعاد اللي يناسبك.</p>
@@ -1313,7 +1327,7 @@ footer .clogo{height:58px}
   </div>
 </section>
 
-<section class="sec paper" id="work" aria-labelledby="wk-h"><div class="deco" aria-hidden="true"><span class="d-ring"></span><span class="d-plus"></span><span class="d-dots"></span></div>
+<section class="sec paper" id="work" aria-labelledby="wk-h">
   <div class="wrap">
     <div class="head"><h2 id="wk-h" class="reveal">من شغلنا</h2><p>صور من نقلات وأوناش العمدة. دوس على أي صورة علشان تكبّرها.</p></div>
     <div class="gal">
@@ -1444,7 +1458,7 @@ footer .clogo{height:58px}
   </div>
 </section>
 
-<section class="sec paper" id="quote" aria-labelledby="q-h"><div class="deco" aria-hidden="true"><span class="d-ring"></span><span class="d-plus"></span><span class="d-dots"></span></div>
+<section class="sec paper" id="quote" aria-labelledby="q-h">
   <div class="wrap">
     <div class="head"><h2 id="q-h" class="reveal">جهّز طلبك في دقيقة</h2><p>السعر بيتحدد حسب الدور وكمية العفش ومقاساته وظروف الوصول والمسافة. اختار اللي محتاجه، والرسالة هتتكتب لوحدها وتتبعت على واتساب.</p></div>
     <div class="qb">
@@ -1526,7 +1540,7 @@ footer .clogo{height:58px}
 </section>
 
 <!-- ================= FAQ ================= -->
-<section class="sec paper" id="faq" aria-labelledby="fq-h"><div class="deco" aria-hidden="true"><span class="d-ring"></span><span class="d-plus"></span><span class="d-dots"></span></div>
+<section class="sec paper" id="faq" aria-labelledby="fq-h">
   <div class="wrap faq-grid">
     <div class="stick"><h2 id="fq-h" class="reveal">أسئلة قبل الحجز</h2><p style="color:var(--steel);margin-top:16px">إجابات سريعة عن حجز الونش وتجهيز العفش.</p>
       <div class="ask">
@@ -1548,11 +1562,7 @@ footer .clogo{height:58px}
 </section>
 
 <!-- ================= FINAL ================= -->
-<section class="final" style="position:relative" aria-labelledby="fin-h"><div class="deco deco-final" aria-hidden="true">
-  <svg class="fl-box b1" viewBox="0 0 64 64"><path d="M32 6 58 19v26L32 58 6 45V19z" fill="#fff" opacity=".14"/><path d="M6 19l26 13 26-13M32 32v26" stroke="#fff" stroke-width="2.5" fill="none" opacity=".5"/></svg>
-  <svg class="fl-box b2" viewBox="0 0 64 64"><path d="M32 6 58 19v26L32 58 6 45V19z" fill="#fff" opacity=".14"/><path d="M6 19l26 13 26-13M32 32v26" stroke="#fff" stroke-width="2.5" fill="none" opacity=".5"/></svg>
-  <svg class="fl-box b3" viewBox="0 0 64 64"><path d="M32 6 58 19v26L32 58 6 45V19z" fill="#fff" opacity=".14"/><path d="M6 19l26 13 26-13M32 32v26" stroke="#fff" stroke-width="2.5" fill="none" opacity=".5"/></svg>
-</div>
+<section class="final" style="position:relative" aria-labelledby="fin-h">
   <div class="wrap fin-grid">
     <div class="fin-copy">
       <h2 id="fin-h">جاهز تنقل؟</h2>
@@ -1602,94 +1612,9 @@ footer .clogo{height:58px}
   function hdr(){ top.classList.toggle('solid', scrollY > 40); }
   hdr();
 
-  /* ---------- crane scene ---------- */
-  var GROUND=500, FH=34, PIV={x:432,y:446}, TIPX=306;
-  var win = document.getElementById('windows');
-  var winByFloor = {};
-  for(var f=1; f<=12; f++){
-    winByFloor[f]=[];
-    [64,148,232].forEach(function(x,i){
-      var r=document.createElementNS(NS,'rect');
-      var lit = Math.random() < .45;
-      r.setAttribute('x',x); r.setAttribute('y',GROUND-(f+1)*FH+8);
-      r.setAttribute('width',44); r.setAttribute('height',20); r.setAttribute('rx',2);
-      r.setAttribute('fill', lit ? '#CFE0FF' : '#24365E');
-      r.setAttribute('opacity', lit ? .85 : 1);
-      r.dataset.base = r.getAttribute('fill');
-      win.appendChild(r); winByFloor[f].push(r);
-    });
-  }
-  var ladder=document.getElementById('ladder'), flyR=[document.getElementById('flyRungs'),document.getElementById('flyR1'),document.getElementById('flyR2')];
-  var plat=document.getElementById('platform'), balcony=document.getElementById('balcony');
-  var items=[].slice.call(document.querySelectorAll('#cargo > g'));
-  var hudF=document.getElementById('hudFloor'), hudI=document.getElementById('hudItem');
-  var range=document.getElementById('floorRange'), cta=document.getElementById('floorCta');
-
-  var floor=+range.value;
-  function target(n){ var dx=TIPX-PIV.x, dy=(GROUND-n*FH-4)-PIV.y; return {L:Math.hypot(dx,dy), a:Math.atan2(dy,dx)}; }
-  var cur=target(floor), tgt=target(floor);
-
-  function setFloor(n){
-    floor=n; tgt=target(n);
-    balcony.setAttribute('transform','translate(0 '+(GROUND-n*FH)+')');
-    for(var k in winByFloor){ var w=winByFloor[k][2]; w.setAttribute('fill', +k===n ? '#FF6A00' : w.dataset.base); if(+k===n) w.setAttribute('opacity',1); }
-    var pct=(n-range.min)/(range.max-range.min)*100;
-    range.style.setProperty('--fill', pct+'%');
-    range.setAttribute('aria-valuetext','الدور '+ORD[n]);
-    cta.querySelector('span').textContent='اطلب ونش للدور '+ar(n); document.getElementById('floorLive').textContent='الدور '+ar(n);
-    cta.href='https://wa.me/201005459221?text='+encodeURIComponent('مرحباً، عايز ونش رفع عفش للدور '+ORD[n]+'.');
-  }
-  range.addEventListener('input', function(){ setFloor(+range.value); });
-  setFloor(floor);
-  ladder.setAttribute('transform','translate('+PIV.x+' '+PIV.y+') rotate('+(cur.a*180/Math.PI)+')'); flyR.forEach(function(r){ r.setAttribute('width', cur.L); });
-
-  var idx=0; items.forEach(function(g,i){ g.style.opacity = i===0?1:0; });
-  hudI.textContent=items[0].dataset.name;
-  var CYCLE=[700,2600,800,1700], TOT=CYCLE.reduce(function(a,b){return a+b;}), t0=null, lastCycle=-1;
-  function eio(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
-
-  var heroVis=true, running=false, pausedAt=0, lastFl=-1;
-  function frame(ts){
-    if(!heroVis||document.hidden){ running=false; pausedAt=ts; return; }
-    if(t0===null) t0=ts;
-    if(Math.abs(tgt.L-cur.L)>.05||Math.abs(tgt.a-cur.a)>.0005){
-      cur.L += (tgt.L-cur.L)*.08; cur.a += (tgt.a-cur.a)*.08;
-      ladder.setAttribute('transform','translate('+PIV.x+' '+PIV.y+') rotate('+(cur.a*180/Math.PI).toFixed(2)+')');
-      var Lw=cur.L.toFixed(1); flyR.forEach(function(r){ r.setAttribute('width', Lw); });
-    }
-
-    var e=(ts-t0), c=Math.floor(e/TOT), p=e%TOT, t, item=items[idx], op=1, slide=0;
-    if(c!==lastCycle){ lastCycle=c; idx=c%items.length; item=items[idx]; items.forEach(function(g){g.style.opacity=0;}); hudI.textContent=item.dataset.name; }
-    if(p<CYCLE[0]){ t=.14; op=p/CYCLE[0]; }
-    else if((p-=CYCLE[0])<CYCLE[1]){ t=.14+(.98-.14)*eio(p/CYCLE[1]); }
-    else if((p-=CYCLE[1])<CYCLE[2]){ t=.98; var q=p/CYCLE[2]; slide=-60*eio(q); op=1-q; }
-    else { p-=CYCLE[2]; t=.98-(.98-.14)*eio(p/CYCLE[3]); op=0; }
-    var x=PIV.x+Math.cos(cur.a)*cur.L*t, y=PIV.y+Math.sin(cur.a)*cur.L*t;
-    plat.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')');
-    item.style.opacity=op; item.setAttribute('transform','translate('+slide+' 0)');
-    var fl=Math.max(0,Math.min(floor,Math.round((GROUND-4-y)/FH)));
-    if(fl!==lastFl){ lastFl=fl; hudF.textContent='الدور '+ar(fl); }
-    requestAnimationFrame(frame);
-  }
-  function startCrane(){ if(running||RM) return; running=true; requestAnimationFrame(function(ts){ if(t0!==null&&pausedAt) t0+=ts-pausedAt; frame(ts); }); }
+  /* ---------- hero visibility (pause hero motion, show floating WhatsApp) ---------- */
   var heroEl=document.getElementById('hero'), fab=document.getElementById('fab');
-  new IntersectionObserver(function(es){ heroVis=es[0].isIntersecting; heroEl.classList.toggle('off',!heroVis); fab.classList.toggle('show',!heroVis); if(heroVis) startCrane(); }).observe(heroEl);
-  document.addEventListener('visibilitychange',function(){ if(!document.hidden && heroVis) startCrane(); });
-  if(RM){
-    var tg=target(floor), xx=PIV.x+Math.cos(tg.a)*tg.L*.98, yy=PIV.y+Math.sin(tg.a)*tg.L*.98;
-    ladder.setAttribute('transform','translate('+PIV.x+' '+PIV.y+') rotate('+tg.a*180/Math.PI+')');
-    flyR.forEach(function(r){ r.setAttribute('width', tg.L); });
-    plat.setAttribute('transform','translate('+xx+' '+yy+')'); hudF.textContent=ar(floor);
-    range.addEventListener('input', function(){ var g=target(floor); ladder.setAttribute('transform','translate('+PIV.x+' '+PIV.y+') rotate('+g.a*180/Math.PI+')'); flyR.forEach(function(r){r.setAttribute('width',g.L);}); plat.setAttribute('transform','translate('+(PIV.x+Math.cos(g.a)*g.L*.98)+' '+(PIV.y+Math.sin(g.a)*g.L*.98)+')'); hudF.textContent=ar(floor); });
-  } else startCrane();
-
-  // parallax on pointer
-  var scene=document.getElementById('scene'), s1=document.getElementById('sky1'), s2=document.getElementById('sky2');
-  var pmQ=false, pmX=0;
-  if(!RM && matchMedia('(hover:hover)').matches) document.getElementById('hero').addEventListener('pointermove', function(ev){
-    pmX=ev.clientX/innerWidth-.5; if(pmQ) return; pmQ=true;
-    requestAnimationFrame(function(){ pmQ=false; s1.setAttribute('transform','translate('+(pmX*-14).toFixed(1)+' 0)'); s2.setAttribute('transform','translate('+(pmX*-30).toFixed(1)+' 0)'); });
-  });
+  new IntersectionObserver(function(es){ var v=es[0].isIntersecting; heroEl.classList.toggle('off',!v); fab.classList.toggle('show',!v); }).observe(heroEl);
 
   /* ---------- marquee driven by scroll ---------- */
   var mq=document.getElementById('mq'), mqX=0, lastY=scrollY, vel=1, mqHalf=0, mqVis=false, mqRun=false;
