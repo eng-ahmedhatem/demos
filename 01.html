@@ -1393,6 +1393,16 @@ h3{font-size:19px}
 @media (max-width:1100px){.calc-sec.wiz .csteps{display:none}}
 @media (prefers-reduced-motion:reduce){.calc-sec.wiz .cg.cur{animation:none}}
 @media (max-width:900px){.pr-factors{grid-template-columns:repeat(3,1fr)}.pr-factors li{border-top:0;border-inline-start:1px solid var(--line);padding:12px 10px;text-align:center}.pr-factors li:first-child{border-inline-start:0}.pr-factors b{font-size:13px;line-height:1.5}.pr-factors span{display:none}.pr-main{padding:14px 20px;justify-content:center}}
+
+/* ===== v27: address step inside calculator ===== */
+.addr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.af{display:grid;gap:6px}
+.af span{font:700 13.5px var(--disp);color:var(--steel)}
+.af .inp{min-height:50px;border-radius:12px;background:#fff;font-size:15px}
+.af .inp:focus{outline:none;border-color:var(--y);box-shadow:0 0 0 4px rgba(20,73,204,.12)}
+.af-d{grid-column:1/-1;max-width:calc(50% - 6px)}
+.af-note{margin:12px 0 0;font-size:13.5px;color:var(--steel)}
+@media (max-width:600px){.addr{grid-template-columns:1fr}.af-d{max-width:none}}
 </style>
 </head>
 <body>
@@ -1420,7 +1430,7 @@ h3{font-size:19px}
 </header>
 <div class="mnav" id="mnav" hidden>
   <nav aria-label="قائمة الموبايل">
-    <a href="#services">الخدمات</a><a href="#work">شغلنا</a><a href="#equipment">أنواع الأوناش</a><a href="#steps">خطوات الحجز</a><a href="#calc">احسب السعر</a><a href="#quote">اطلب سعر</a><a href="#areas">المناطق</a><a href="#faq">أسئلة شائعة</a>
+    <a href="#services">الخدمات</a><a href="#work">شغلنا</a><a href="#equipment">أنواع الأوناش</a><a href="#steps">خطوات الحجز</a><a href="#calc">احسب السعر</a><a href="#calc">اطلب سعر</a><a href="#areas">المناطق</a><a href="#faq">أسئلة شائعة</a>
   </nav>
   <div class="mnav-cta">
     <a class="btn b-y" href="tel:+201005459221"><svg aria-hidden="true"><use href="#i-phone"/></svg>اتصل <span class="tel">01005459221</span></a>
@@ -1596,7 +1606,7 @@ h3{font-size:19px}
           <a href="#cs2" data-s="cs2"><i>٢</i><span>الدور</span></a>
           <a href="#cs3" data-s="cs3"><i>٣</i><span>الحمولة</span></a>
           <a href="#cs4" data-s="cs4"><i>٤</i><span>المسافة</span></a>
-          <a href="#cs5" data-s="cs5"><i>٥</i><span>إضافات</span></a>
+          <a href="#cs5" data-s="cs5"><i>٥</i><span>إضافات</span></a><a href="#cs6" data-s="cs6"><i>٦</i><span>العنوان</span></a>
           <b class="cs-bar" aria-hidden="true"><b id="csFill"></b></b>
         </nav>
         <div class="calc-ctl">
@@ -1656,6 +1666,15 @@ h3{font-size:19px}
               <div class="ex" data-ex="app"><label class="ex-tg"><input type="checkbox" id="exApp"><span class="sw" aria-hidden="true"></span><span><b>أجهزة كبيرة</b><small>تلاجة، غسالة، بوتاجاز</small></span></label><div class="cnt" aria-label="عدد الأجهزة"><button type="button" data-d="-1" aria-label="أجهزة أقل">−</button><output id="nApp">١</output><button type="button" data-d="1" aria-label="أجهزة أكتر">+</button></div></div>
             </div>
           </fieldset>
+          <fieldset class="cg" id="cs6">
+            <legend><span class="lg-n">٦</span>العنوان والميعاد<span class="cg-val" id="v6">اختياري</span></legend>
+            <div class="addr">
+              <label class="af"><span>من</span><input class="inp" id="cFrom" placeholder="منطقة الاستلام، مثلًا: مدينة نصر" autocomplete="address-level2"></label>
+              <label class="af"><span>إلى</span><input class="inp" id="cTo" placeholder="منطقة التسليم، مثلًا: التجمع" autocomplete="off"></label>
+              <label class="af af-d"><span>الميعاد</span><input class="inp" id="cDate" type="date"></label>
+            </div>
+            <p class="af-note">البيانات دي بتتضاف لرسالة الواتساب مع الفاتورة، علشان نأكدلك الميعاد على طول.</p>
+          </fieldset>
           <div class="cwiz" id="cwiz">
             <button type="button" class="cw-prev" id="cwPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>السابق</button>
             <span class="cw-dots" id="cwDots" aria-live="polite"></span>
@@ -1687,59 +1706,7 @@ h3{font-size:19px}
   </div>
 </section>
 
-<section class="sec paper" id="quote" aria-labelledby="q-h">
-  <div class="wrap">
-    <div class="head"><h2 id="q-h" class="reveal">جهّز طلبك في دقيقة</h2><p>السعر بيتحدد حسب الدور وكمية العفش ومقاساته وظروف الوصول والمسافة. اختار اللي محتاجه، والرسالة هتتكتب لوحدها وتتبعت على واتساب.</p></div>
-    <div class="qb">
-      <form class="qb-form" id="qbForm" onsubmit="return false">
-        <fieldset><legend><span class="lg-n">١</span>العنوانين</legend>
-          <div class="row2">
-            <div><label class="sr" for="qFrom">منطقة الاستلام</label><input class="inp" id="qFrom" placeholder="منطقة الاستلام، مثلًا: مدينة نصر" autocomplete="off"></div>
-            <div><label class="sr" for="qTo">منطقة التسليم</label><input class="inp" id="qTo" placeholder="منطقة التسليم، مثلًا: التجمع" autocomplete="off"></div>
-          </div>
-        </fieldset>
-        <fieldset><legend><span class="lg-n">٢</span>الدور</legend>
-          <div class="row2">
-            <div><label class="sr" for="qF1">دور الاستلام</label><select class="inp" id="qF1"><option value="">دور الاستلام</option></select></div>
-            <div><label class="sr" for="qF2">دور التسليم</label><select class="inp" id="qF2"><option value="">دور التسليم</option></select></div>
-          </div>
-        </fieldset>
-        <fieldset><legend><span class="lg-n">٣</span>الخدمات المطلوبة</legend>
-          <div class="tog" id="qSvc">
-            <input type="checkbox" id="s1" value="ونش رفع" checked><label for="s1">ونش رفع</label>
-            <input type="checkbox" id="s2" value="عربية نقل"><label for="s2">عربية نقل</label>
-            <input type="checkbox" id="s3" value="فك وتركيب"><label for="s3">فك وتركيب</label>
-            <input type="checkbox" id="s4" value="تغليف"><label for="s4">تغليف</label>
-            <input type="checkbox" id="s5" value="أجهزة وقطع كبيرة"><label for="s5">أجهزة وقطع كبيرة</label>
-          </div>
-        </fieldset>
-        <fieldset style="margin:0"><legend><span class="lg-n">٤</span>الحمولة والميعاد</legend>
-          <div class="row2">
-            <div><label class="sr" for="qLoad">الحمولة</label><select class="inp" id="qLoad"><option value="">حجم الحمولة</option><option>قطعة واحدة</option><option>كام قطعة</option><option>أوضة كاملة</option><option>شقة كاملة</option><option>مكتب</option></select></div>
-            <div><label class="sr" for="qDate">الميعاد</label><input class="inp" id="qDate" type="date"></div>
-          </div>
-        </fieldset>
-      </form>
-      <aside class="qb-side">
-        <div class="bubble-box">
-          <h3>رسالتك جاهزة</h3>
-          <p>ده اللي هيتبعت لنا على واتساب. تقدر تعدّل عليه قبل ما تبعت.</p>
-          <div class="phone">
-            <div class="ph-top"><span class="ph-av" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M60 6 112 44v58a12 12 0 0 1-12 12H20a12 12 0 0 1-12-12V44z" fill="#1449CC"/><g transform="translate(26 104) rotate(-54)" stroke="#fff"><path d="M2 -7H62M2 7H62" stroke-width="8" stroke-linecap="round"/></g></svg></span><span><b>ونش العمدة</b><small class="tel">01005459221</small></span></div>
-            <div class="ph-chat"><div class="bubble" id="qPreview" aria-live="polite"></div></div>
-          </div>
-          <a class="btn b-wa" id="qSend" href="https://wa.me/201005459221" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>ابعت الطلب على واتساب</a>
-          <div class="factors">
-            <div class="factor"><b>ونش بس ولا نقل كامل؟</b><span>عدد المواقع، وهل فيه عربية بين العنوانين.</span></div>
-            <div class="factor"><b>العمالة</b><span>هل مشمولة، وإيه دورها في التحميل والاستلام.</span></div>
-            <div class="factor"><b>الفك والتغليف</b><span>داخلين في العرض ولا بند منفصل.</span></div>
-            <div class="factor"><b>الانتظار والتغييرات</b><span>إمتى ممكن السعر المتفق عليه يتعدّل.</span></div>
-          </div>
-        </div>
-      </aside>
-    </div>
-  </div>
-</section>
+
 
 <!-- ================= AREAS ================= -->
 <section class="sec" id="why" aria-labelledby="about-h">
@@ -1784,7 +1751,7 @@ h3{font-size:19px}
     <div class="steps-side">
       <h2 id="st-h" class="reveal">من أول مكالمة ليوم النقل</h2>
       <p>أربع خطوات بس. جهّز البيانات دي علشان نفهم طلبك بسرعة ونراجع احتياجات النقل معاك.</p>
-      <a class="btn b-y" style="margin-top:28px" href="#quote">جهّز طلبك دلوقتي</a>
+      <a class="btn b-y" style="margin-top:28px" href="#calc">جهّز طلبك دلوقتي</a>
       <figure class="st-photo"><img src="https://unsplash.com/photos/qGhv6eXFwFM/download?w=900" alt="عمارة سكنية عالية في القاهرة" loading="lazy" decoding="async" width="900" height="1332"><figcaption><b>أي دور، أي عمارة</b><span>بنعاين المدخل والواجهة قبل ما نحدد الوسيلة</span></figcaption></figure>
     </div>
     <div class="steps" id="stepsBox">
@@ -2013,22 +1980,6 @@ h3{font-size:19px}
   }
   tabs.forEach(function(t,i){ t.addEventListener('click',function(){sel(t);}); t.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ var n=tabs[(i+1)%tabs.length]; sel(n); n.focus(); } }); });
 
-  /* ---------- quote builder ---------- */
-  ['qF1','qF2'].forEach(function(id){ var s=document.getElementById(id); for(var i=0;i<=12;i++){ var o=document.createElement('option'); o.value=i===0?'الأرضي':'الدور '+ORD[i]; o.textContent=o.value; s.appendChild(o);} });
-  var qf=document.getElementById('qbForm'), pv=document.getElementById('qPreview'), send=document.getElementById('qSend');
-  function v(id){ return document.getElementById(id).value.trim(); }
-  function build(){
-    var svc=[].slice.call(document.querySelectorAll('#qSvc input:checked')).map(function(i){return i.value;});
-    var L=['مرحباً، عايز عرض سعر من ونش العمدة.'];
-    L.push('من: '+(v('qFrom')||'...')+(v('qF1')?' ('+v('qF1')+')':''));
-    L.push('إلى: '+(v('qTo')||'...')+(v('qF2')?' ('+v('qF2')+')':''));
-    L.push('الخدمات: '+(svc.length?svc.join('، '):'...'));
-    if(v('qLoad')) L.push('الحمولة: '+v('qLoad'));
-    if(v('qDate')) L.push('الميعاد: '+v('qDate'));
-    var msg=L.join('\n'); pv.textContent=msg;
-    send.href='https://wa.me/201005459221?text='+encodeURIComponent(msg);
-  }
-  qf.addEventListener('input',build); qf.addEventListener('change',build); build();
   /* progress + scroll spy */
   var pr=document.getElementById('prog'), links=[].slice.call(document.querySelectorAll('.nav a'));
   var secs=links.map(function(a){ var h=a.getAttribute('href')||''; h=h.slice(h.indexOf('#')); return h.length>1?document.getElementById(h.slice(1)):null; });
@@ -2162,9 +2113,12 @@ h3{font-size:19px}
       var mA = document.getElementById('miniAmt'); if (mA) mA.textContent = fmt(mn) + ' – ' + fmt(mx);
       var msg = ['مرحباً، عملت تقدير سعر على موقع ونش العمدة وعايز أحجز:'].concat(items.map(function (x) { return '• ' + x[1]; }));
       msg.push('التقدير: ' + mn + ' - ' + mx + ' جنيه');
+      var cF = document.getElementById('cFrom').value.trim(), cT = document.getElementById('cTo').value.trim(), cD = document.getElementById('cDate').value;
+      if (cF) msg.push('من: ' + cF); if (cT) msg.push('إلى: ' + cT); if (cD) msg.push('الميعاد: ' + cD);
+      document.getElementById('v6').textContent = (cF || cT || cD) ? [cF, cT].filter(Boolean).join(' ← ') + (cD ? (cF || cT ? '، ' : '') + cD : '') : 'اختياري';
       send.href = 'https://wa.me/201005459221?text=' + encodeURIComponent(msg.join('\n'));
     }
-    calc.addEventListener('change', compute);
+    calc.addEventListener('change', compute); ['cFrom','cTo'].forEach(function(id){ document.getElementById(id).addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); this.blur(); } }); });
     document.getElementById('rcReset').addEventListener('click', function () {
       calc.querySelector('input[name=ck][value=crane]').checked = true; calc.querySelector('input[name=cl][value=piece]').checked = true; calc.querySelector('input[name=cd][value=near]').checked = true;
       ['exDis', 'exWrap', 'exApp'].forEach(function (id) { document.getElementById(id).checked = false; });
@@ -2184,7 +2138,7 @@ h3{font-size:19px}
     }
     var spT = false; addEventListener('scroll', function () { if (spT) return; spT = true; requestAnimationFrame(function () { spT = false; stepSpy(); }); }, { passive: true }); stepSpy();
     /* wizard: one question at a time */
-    var cur = 0, AR2 = ['١','٢','٣','٤','٥'], cwPrev = document.getElementById('cwPrev'), cwNext = document.getElementById('cwNext'), cwDots = document.getElementById('cwDots');
+    var cur = 0, AR2 = ['١','٢','٣','٤','٥','٦'], cwPrev = document.getElementById('cwPrev'), cwNext = document.getElementById('cwNext'), cwDots = document.getElementById('cwDots');
     calc.classList.add('wiz');
     function usable(i){ return !fsets[i].disabled; }
     function go(i, focus) {
