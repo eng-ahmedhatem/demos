@@ -1361,6 +1361,38 @@ h3{font-size:19px}
 }
 @media (max-width:380px){.fl-mini small{display:none}}
 @media (prefers-reduced-motion:reduce){.flt-n b,.flt-t{transition:none;transform:none;opacity:1}.flt.arr .flt-n{animation:none}}
+
+/* ===== v26: compact pricing (wizard calculator) ===== */
+.calc-sec.wiz .cg{display:none!important}
+.calc-sec.wiz .cg.cur{display:block!important;animation:cgin .45s var(--ease)}
+@keyframes cgin{from{opacity:0;transform:translateX(-14px)}}
+.calc-sec.wiz .calc-ctl{min-height:0}
+.calc-sec.wiz .csteps{position:relative;top:auto;margin-bottom:14px}
+.csteps a{padding:8px 8px;font-size:13.5px}
+.cg{padding:22px 22px 18px;border-radius:20px}
+.cg legend{font-size:16px;margin-bottom:14px}
+.cwiz{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.cw-prev{display:inline-flex;align-items:center;gap:6px;border:0;background:none;cursor:pointer;font:700 14.5px var(--disp);color:var(--ink);padding:10px 6px}
+.cw-prev svg,.cw-next svg{width:18px;height:18px}
+.cw-prev:disabled{opacity:.3;cursor:default}
+.cw-next{min-height:44px;padding:9px 20px}
+.cw-dots{display:flex;align-items:center;gap:6px}
+.cw-dots i{width:8px;height:8px;border-radius:4px;background:var(--line);transition:width .3s var(--ease),background .3s}
+.cw-dots i.dn{background:var(--yl)}
+.cw-dots i.on{width:22px;background:var(--y)}
+.cw-dots i.sk{opacity:.35}
+.cw-dots em{font:700 12.5px var(--disp);font-style:normal;color:var(--steel);margin-inline-start:6px}
+.receipt-wrap.pulse .receipt{animation:rpulse .8s var(--ease)}
+@keyframes rpulse{30%{transform:translateY(-6px);box-shadow:0 0 0 4px rgba(20,73,204,.35)}}
+.pr-anchor{margin-bottom:24px;border-radius:18px}
+.pr-main{padding:18px 26px;min-width:180px}
+.pr-main b{font-size:40px}
+.pr-factors li{padding:16px 20px}
+.pr-factors b{font-size:15px}.pr-factors span{font-size:13.5px;line-height:1.7}
+.calc-sec .head{margin-bottom:24px}
+@media (max-width:1100px){.calc-sec.wiz .csteps{display:none}}
+@media (prefers-reduced-motion:reduce){.calc-sec.wiz .cg.cur{animation:none}}
+@media (max-width:900px){.pr-factors{grid-template-columns:repeat(3,1fr)}.pr-factors li{border-top:0;border-inline-start:1px solid var(--line);padding:12px 10px;text-align:center}.pr-factors li:first-child{border-inline-start:0}.pr-factors b{font-size:13px;line-height:1.5}.pr-factors span{display:none}.pr-main{padding:14px 20px;justify-content:center}}
 </style>
 </head>
 <body>
@@ -1624,6 +1656,11 @@ h3{font-size:19px}
               <div class="ex" data-ex="app"><label class="ex-tg"><input type="checkbox" id="exApp"><span class="sw" aria-hidden="true"></span><span><b>أجهزة كبيرة</b><small>تلاجة، غسالة، بوتاجاز</small></span></label><div class="cnt" aria-label="عدد الأجهزة"><button type="button" data-d="-1" aria-label="أجهزة أقل">−</button><output id="nApp">١</output><button type="button" data-d="1" aria-label="أجهزة أكتر">+</button></div></div>
             </div>
           </fieldset>
+          <div class="cwiz" id="cwiz">
+            <button type="button" class="cw-prev" id="cwPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>السابق</button>
+            <span class="cw-dots" id="cwDots" aria-live="polite"></span>
+            <button type="button" class="btn b-y cw-next" id="cwNext">التالي<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
         </div>
       </div>
 
@@ -2103,7 +2140,7 @@ h3{font-size:19px}
       var extrasOn = [];
       ['dis', 'wrap', 'app'].forEach(function (k) { var on = document.getElementById(exMap[k]).checked; calc.querySelector('.ex[data-ex=' + k + ']').classList.toggle('on', on); });
       var lx = PRICES.loadX[load];
-      if (useCrane) { var cr = (PRICES.crane.base + Math.max(0, cFloor - PRICES.crane.freeFloors) * PRICES.crane.perFloor) * Math.max(lx, 0.8); items.push(['crane', 'ونش للدور ' + (cFloor ? FL[cFloor] : 'الأرضي'), cr]); total += cr; }
+      if (useCrane) { var cr = (PRICES.crane.base + Math.max(0, cFloor - PRICES.crane.freeFloors) * PRICES.crane.perFloor) * Math.max(lx, 1); items.push(['crane', 'ونش للدور ' + (cFloor ? FL[cFloor] : 'الأرضي'), cr]); total += cr; }
       if (useTruck) { var tr = PRICES.truck[dist] * Math.max(lx, 0.7); items.push(['truck', 'عربية نقل، ' + DISTN[dist], tr]); total += tr; }
       var wk = PRICES.workers[load]; items.push(['work', 'عمالة تحميل وتفريغ', wk]); total += wk;
       if (document.getElementById('exDis').checked) { var d = nDis * PRICES.dis; items.push(['dis', 'فك وتركيب ' + ar(nDis) + ' قطع', d]); total += d; extrasOn.push('فك وتركيب'); }
@@ -2133,20 +2170,39 @@ h3{font-size:19px}
       ['exDis', 'exWrap', 'exApp'].forEach(function (id) { document.getElementById(id).checked = false; });
       nDis = DEF.dis; nApp = DEF.app; document.getElementById('nDis').textContent = ar(nDis); document.getElementById('nApp').textContent = ar(nApp);
       prevVals = {}; setFloorC(DEF.floor);
-      document.getElementById('cs1').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
+      go(0, true);
     });
     paintTower(); compute();
     document.getElementById('rcNo').textContent = '#' + String(new Date().getDate()).padStart(2, '0') + String(Math.floor(Math.random() * 90 + 10));
 
     /* sticky stepper: active step + progress */
     var fsets = stepLinks.map(function (a) { return document.getElementById(a.dataset.s); }), fill = document.getElementById('csFill'), lastAct = -1;
-    function stepSpy() {
+    function stepSpy() { return;
       var lim = innerHeight * .45, act = 0;
       fsets.forEach(function (fs, i) { if (fs.getBoundingClientRect().top < lim) act = i; });
       if (act !== lastAct) { lastAct = act; stepLinks.forEach(function (a, i) { a.classList.toggle('act', i === act); a.classList.toggle('done', i < act); if (i === act) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); }); fill.style.transform = 'scaleX(' + (act / (fsets.length - 1)) + ')'; }
     }
     var spT = false; addEventListener('scroll', function () { if (spT) return; spT = true; requestAnimationFrame(function () { spT = false; stepSpy(); }); }, { passive: true }); stepSpy();
-    stepLinks.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var t = document.getElementById(a.dataset.s); var y = t.getBoundingClientRect().top + scrollY - 190; scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' }); }); });
+    /* wizard: one question at a time */
+    var cur = 0, AR2 = ['١','٢','٣','٤','٥'], cwPrev = document.getElementById('cwPrev'), cwNext = document.getElementById('cwNext'), cwDots = document.getElementById('cwDots');
+    calc.classList.add('wiz');
+    function usable(i){ return !fsets[i].disabled; }
+    function go(i, focus) {
+      cur = i;
+      fsets.forEach(function (fs, k) { fs.classList.toggle('cur', k === i); });
+      stepLinks.forEach(function (a, k) { a.classList.toggle('act', k === i); a.classList.toggle('done', k < i); if (k === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+      fill.style.transform = 'scaleX(' + (i / (fsets.length - 1)) + ')';
+      cwPrev.disabled = i === 0;
+      var last = true; for (var k = i + 1; k < fsets.length; k++) if (usable(k)) { last = false; break; }
+      cwNext.firstChild.nodeValue = last ? 'شوف الفاتورة' : 'التالي';
+      cwDots.innerHTML = fsets.map(function (fs, k) { return '<i class="' + (k === i ? 'on' : k < i ? 'dn' : '') + (usable(k) ? '' : ' sk') + '"></i>'; }).join('') + '<em>' + AR2[i] + ' من ' + AR2[fsets.length - 1] + '</em>';
+      if (focus) { var f = fsets[i].querySelector('input:not([disabled]),button'); if (f) f.focus({ preventScroll: true }); }
+    }
+    function step(d) { var i = cur + d; while (i >= 0 && i < fsets.length && !usable(i)) i += d; if (i < 0) return; if (i >= fsets.length) { var r = document.getElementById('rcAnchor') || document.querySelector('.receipt'); if (r) { if (innerWidth < 1101) r.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); r.closest('.receipt-wrap').classList.remove('pulse'); void r.offsetWidth; r.closest('.receipt-wrap').classList.add('pulse'); } return; } go(i, true); }
+    cwPrev.addEventListener('click', function () { step(-1); }); cwNext.addEventListener('click', function () { step(1); });
+    stepLinks.forEach(function (a, k) { a.addEventListener('click', function (e) { e.preventDefault(); if (usable(k)) go(k, true); }); });
+    calc.addEventListener('change', function () { go(cur); });
+    go(0);
 
     var mini = document.getElementById('calcMini'), ctlVis = false, rcVis = false;
     function mUpd() { mini.classList.toggle('show', ctlVis && !rcVis); }
