@@ -1752,7 +1752,7 @@ img{transition:opacity .6s ease}
   qf.addEventListener('input',build); qf.addEventListener('change',build); build();
   /* progress + scroll spy */
   var pr=document.getElementById('prog'), links=[].slice.call(document.querySelectorAll('.nav a'));
-  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var secs=links.map(function(a){ var h=a.getAttribute('href')||''; h=h.slice(h.indexOf('#')); return h.length>1?document.getElementById(h.slice(1)):null; });
   var docH=0, lastCur=-2;
   function spy(){
     if(!docH) docH=document.documentElement.scrollHeight-innerHeight;
