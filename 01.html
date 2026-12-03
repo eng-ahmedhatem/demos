@@ -1272,6 +1272,38 @@ h3{font-size:19px}
 .pr-factors span{font-size:14px;color:var(--steel);line-height:1.8}
 @media (max-width:900px){.pr-anchor{grid-template-columns:1fr}.pr-main{flex-direction:row;align-items:baseline;gap:10px;padding:20px 24px}.pr-main b{font-size:40px}.pr-factors{grid-template-columns:1fr}.pr-factors li{border-inline-start:0;border-top:1px solid var(--line);padding:16px 22px}}
 #why .head{margin-bottom:22px}
+
+/* ===== v23: areas, real photo + clean directory ===== */
+.ar2{background:#fff}
+.ar2-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start}
+.ar2-photo{order:2;position:sticky;top:96px;margin:0;border-radius:26px;overflow:hidden;aspect-ratio:4/4.6;background:#1A2949;box-shadow:0 30px 60px -34px rgba(16,27,51,.6)}
+.ar2-photo img{width:100%;height:100%;object-fit:cover}
+.ar2-photo figcaption{position:absolute;inset:auto 0 0;padding:90px 26px 24px;background:linear-gradient(to top,rgba(8,14,30,.9),rgba(8,14,30,0));color:#fff}
+.ar2-photo b{display:block;font:800 26px/1.3 var(--disp)}
+.ar2-photo span{display:block;font-size:14px;color:#C9D6F2;margin-top:6px;max-width:34ch}
+.ar2-body .head{margin-bottom:22px}
+.ar2-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--paper);border:1px solid var(--line);margin-bottom:18px}
+.ar2-tabs button{border:0;background:none;cursor:pointer;padding:9px 16px;border-radius:10px;font:700 14.5px var(--disp);color:var(--steel);display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.ar2-tabs button i{font-style:normal;font-size:12px;min-width:22px;height:22px;display:grid;place-items:center;border-radius:7px;background:rgba(16,27,51,.07)}
+.ar2-tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.ar2-tabs button[aria-selected="true"] i{background:rgba(255,255,255,.16)}
+.ar2-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.ar2-list li{border-bottom:1px solid var(--line)}
+.ar2-list li:nth-child(odd){border-inline-end:1px solid var(--line)}
+.ar2-list li[hidden]{display:none}
+.ar2-list a,.ar2-gov{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;text-decoration:none;color:var(--ink);position:relative;transition:background .25s,color .25s}
+.ar2-list b,.ar2-gov b{display:block;font:800 16.5px/1.4 var(--disp)}
+.ar2-list small,.ar2-gov small{display:block;font-size:13px;color:var(--steel)}
+.ar-go{width:20px;height:20px;flex:none;color:var(--y);transition:transform .3s var(--ease)}
+.ar2-list a:hover,.ar2-list a:focus-visible{background:var(--y-soft)}
+.ar2-list a:hover .ar-go,.ar2-gov:hover .ar-go{transform:translateX(-5px)}
+.ar2-more{display:flex;gap:14px;align-items:stretch;margin-top:22px;flex-wrap:wrap}
+.ar2-gov{flex:1 1 260px;border-radius:16px;background:var(--ink);color:#fff}
+.ar2-gov small{color:#AFC0DE}.ar2-gov .ar-go{color:#8AB0FF}
+.ar2-gov:hover{background:#17264A}
+.ar2-more .btn{flex:1 1 240px;min-height:auto;border-radius:16px}
+@media (max-width:1000px){.ar2-grid{grid-template-columns:1fr;gap:30px}.ar2-photo{order:0;position:relative;top:auto;aspect-ratio:16/8}.ar2-photo figcaption{padding:60px 20px 18px}.ar2-photo b{font-size:21px}}
+@media (max-width:560px){.ar2-list{grid-template-columns:1fr}.ar2-list li:nth-child(odd){border-inline-end:0}.ar2-photo{aspect-ratio:16/10}.ar2-tabs{display:flex}.ar2-tabs button{flex:1;justify-content:center;padding:9px 8px}}
 </style>
 </head>
 <body>
@@ -1692,27 +1724,26 @@ h3{font-size:19px}
     </div>
   </div>
 </section>
-<section class="sec areas-sec" id="areas" aria-labelledby="ar-h">
-  <div class="wrap">
-    <div class="head"><h2 id="ar-h" class="reveal">بنوصل لحد عندك</h2><p>بنغطي القاهرة والجيزة. اختار منطقتك لتفاصيل خدمة الونش والنقل فيها، والتوفر بيتأكد حسب العنوان والميعاد وظروف الموقع.</p></div>
-    <div class="amap-grid">
-      <figure class="amap stick">
-        <svg viewBox="0 0 600 520" style="direction:ltr" role="group" aria-label="خريطة توضيحية لمناطق الخدمة في القاهرة والجيزة">
-          <rect width="600" height="520" rx="28" fill="#101B33"/>
-          <g fill="none" stroke="#1C2C50" stroke-width="1"><path d="M0 104H600M0 208H600M0 312H600M0 416H600M120 0V520M240 0V520M360 0V520M480 0V520"/></g>
-          <text x="120" y="470" class="rg">الجيزة</text><text x="520" y="470" class="rg" text-anchor="end">القاهرة</text>
-          <ellipse cx="330" cy="270" rx="200" ry="170" fill="none" stroke="#2A3F6E" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
-          <path class="nile" d="M318 -10 C 300 80, 336 150, 300 230 S 268 360, 292 440 S 280 500, 270 540" fill="none" stroke="#2F6FE0" stroke-width="16" stroke-linecap="round" opacity=".85"/>
-          <text x="282" y="150" class="nl" transform="rotate(-80 282 150)">النيل</text>
-          <g class="pin main" data-pin="a1" data-href="https://sharktrans.com/ونش-رفع-اثاث-التجمع-الخامس" role="link" tabindex="0" aria-label="التجمع الخامس"><g transform="translate(500 330)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="484" y="335" text-anchor="end">التجمع الخامس</text></g><g class="pin main" data-pin="a2" data-href="https://sharktrans.com/ونش-رفع-الاثاث-مدينة-نصر/" role="link" tabindex="0" aria-label="مدينة نصر"><g transform="translate(410 215)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="426" y="220" text-anchor="start">مدينة نصر</text></g><g class="pin main" data-pin="a3" data-href="https://sharktrans.com/ونش-رفع-الاثاث-بالمقطم/" role="link" tabindex="0" aria-label="المقطم"><g transform="translate(385 295)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="401" y="300" text-anchor="start">المقطم</text></g><g class="pin main" data-pin="a4" data-href="https://sharktrans.com/أوناش-رفع-أثاث-بالمعادي/" role="link" tabindex="0" aria-label="المعادي"><g transform="translate(330 385)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="346" y="390" text-anchor="start">المعادي</text></g><g class="pin main" data-pin="a5" data-href="https://sharktrans.com/ونش-رفع-اثاث-بمدينتي/" role="link" tabindex="0" aria-label="مدينتي"><g transform="translate(560 265)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="544" y="270" text-anchor="end">مدينتي</text></g><g class="pin main" data-pin="a6" data-href="https://sharktrans.com/ونش-رفع-اثاث-بزهراء-المعادى/" role="link" tabindex="0" aria-label="زهراء المعادي"><g transform="translate(395 410)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="411" y="415" text-anchor="start">زهراء المعادي</text></g><g class="pin" data-pin="a7" data-href="https://sharktrans.com/أوناش-رفع-اثاث-بأكتوبر/" role="link" tabindex="0" aria-label="أكتوبر"><g transform="translate(70 250)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="86" y="255" text-anchor="start">أكتوبر</text></g><g class="pin" data-pin="a8" data-href="https://sharktrans.com/ونش-رفع-عفش-بالهرم-و-فيصل/" role="link" tabindex="0" aria-label="الهرم وفيصل"><g transform="translate(200 290)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="184" y="295" text-anchor="end">الهرم وفيصل</text></g><g class="pin" data-pin="a9" data-href="https://sharktrans.com/ونش-رفع-العفش-بالمريوطية/" role="link" tabindex="0" aria-label="المريوطية"><g transform="translate(175 345)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="159" y="350" text-anchor="end">المريوطية</text></g><g class="pin" data-pin="a10" data-href="https://sharktrans.com/أوناش-رفع-عفش-حلوان/" role="link" tabindex="0" aria-label="حلوان"><g transform="translate(320 470)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="336" y="475" text-anchor="start">حلوان</text></g><g class="pin" data-pin="a11" data-href="https://sharktrans.com/ونش-رفع-عفش-مصر-الجديدة/" role="link" tabindex="0" aria-label="مصر الجديدة"><g transform="translate(385 150)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="401" y="155" text-anchor="start">مصر الجديدة</text></g><g class="pin" data-pin="a12" data-href="https://sharktrans.com/ونش-رفع-عفش-بالعبور/" role="link" tabindex="0" aria-label="العبور"><g transform="translate(470 85)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="454" y="90" text-anchor="end">العبور</text></g>
-        </svg>
-        <figcaption>خريطة توضيحية، والأماكن تقريبية</figcaption>
-      </figure>
-      <div class="alist">
-        <div class="acards"><a class="acard" data-pin="a1" href="https://sharktrans.com/ونش-رفع-اثاث-التجمع-الخامس"><span class="apin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#101B33"/></svg></span><span class="atxt"><b>التجمع الخامس</b><small>القاهرة الجديدة</small></span><svg class="aarr" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="acard" data-pin="a2" href="https://sharktrans.com/ونش-رفع-الاثاث-مدينة-نصر/"><span class="apin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#101B33"/></svg></span><span class="atxt"><b>مدينة نصر</b><small>شرق القاهرة</small></span><svg class="aarr" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="acard" data-pin="a3" href="https://sharktrans.com/ونش-رفع-الاثاث-بالمقطم/"><span class="apin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#101B33"/></svg></span><span class="atxt"><b>المقطم</b><small>جنوب شرق القاهرة</small></span><svg class="aarr" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="acard" data-pin="a4" href="https://sharktrans.com/أوناش-رفع-أثاث-بالمعادي/"><span class="apin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#101B33"/></svg></span><span class="atxt"><b>المعادي</b><small>جنوب القاهرة</small></span><svg class="aarr" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="acard" data-pin="a5" href="https://sharktrans.com/ونش-رفع-اثاث-بمدينتي/"><span class="apin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#101B33"/></svg></span><span class="atxt"><b>مدينتي</b><small>طريق السويس</small></span><svg class="aarr" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="acard" data-pin="a6" href="https://sharktrans.com/ونش-رفع-اثاث-بزهراء-المعادى/"><span class="apin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#101B33"/></svg></span><span class="atxt"><b>زهراء المعادي</b><small>جنوب القاهرة</small></span><svg class="aarr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-        <p class="amore-t">ومناطق تانية كتير، منها:</p>
-        <div class="achips"><a class="achip" data-pin="a7" href="https://sharktrans.com/أوناش-رفع-اثاث-بأكتوبر/">أكتوبر</a><a class="achip" data-pin="a8" href="https://sharktrans.com/ونش-رفع-عفش-بالهرم-و-فيصل/">الهرم وفيصل</a><a class="achip" data-pin="a9" href="https://sharktrans.com/ونش-رفع-العفش-بالمريوطية/">المريوطية</a><a class="achip" data-pin="a10" href="https://sharktrans.com/أوناش-رفع-عفش-حلوان/">حلوان</a><a class="achip" data-pin="a11" href="https://sharktrans.com/ونش-رفع-عفش-مصر-الجديدة/">مصر الجديدة</a><a class="achip" data-pin="a12" href="https://sharktrans.com/ونش-رفع-عفش-بالعبور/">العبور</a><a class="achip gov" href="https://sharktrans.com/category/نقل-الاثاث-بالمحافظات/">النقل بين المحافظات</a></div>
-        <a class="btn b-ink acta" href="https://wa.me/201005459221?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%84%D9%88%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%20%D9%81%D9%8A%20%D9%85%D9%86%D8%B7%D9%82%D8%AA%D9%8A%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>منطقتك مش موجودة؟ اسألنا</a>
+<section class="sec ar2" id="areas" aria-labelledby="ar-h">
+  <div class="wrap ar2-grid">
+    <figure class="ar2-photo">
+      <img src="https://unsplash.com/photos/YjrakmAzAEI/download?w=1000" alt="عمارات سكنية عالية في القاهرة" loading="lazy" decoding="async" width="1000" height="874">
+      <figcaption>
+        <b>القاهرة والجيزة</b>
+        <span>بنحدد ميعاد الوصول وقت الحجز حسب العنوان وظروف الشارع</span>
+      </figcaption>
+    </figure>
+    <div class="ar2-body">
+      <div class="head"><h2 id="ar-h" class="reveal">بنوصل لحد عندك</h2><p>اختار منطقتك وشوف تفاصيل خدمة الونش والنقل فيها. لو منطقتك مش في القائمة، ابعتلنا العنوان ونأكدلك.</p></div>
+      <div class="ar2-tabs" role="tablist" aria-label="تصفية المناطق">
+        <button type="button" role="tab" aria-selected="true" data-f="all">الكل <i>12</i></button>
+        <button type="button" role="tab" aria-selected="false" data-f="c">القاهرة <i>9</i></button>
+        <button type="button" role="tab" aria-selected="false" data-f="g">الجيزة <i>3</i></button>
+      </div>
+      <ul class="ar2-list" id="arList"><li data-g="c"><a href="https://sharktrans.com/ونش-رفع-اثاث-التجمع-الخامس"><span><b>التجمع الخامس</b><small>القاهرة الجديدة</small></span><svg class="ar-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li data-g="c"><a href="https://sharktrans.com/ونش-رفع-الاثاث-مدينة-نصر/"><span><b>مدينة نصر</b><small>شرق القاهرة</small></span><svg class="ar-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li data-g="c"><a href="https://sharktrans.com/ونش-رفع-عفش-مصر-الجديدة/"><span><b>مصر الجديدة</b><small>شرق القاهرة</small></span><svg class="ar-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li data-g="c"><a href="https://sharktrans.com/أوناش-رفع-أثاث-بالمعادي/"><span><b>المعادي</b><small>جنوب القاهرة</small></span><svg class="ar-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li data-g="c"><a href="https://sharktrans.com/ونش-رفع-اثاث-بزهراء-المعادى/"><span><b>زهراء المعادي</b><small>جنوب القاهرة</small></span><svg class="ar-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li data-g="c"><a href="https://sharktrans.com/ونش-رفع-الاثاث-بالمقطم/"><span><b>المقطم</b><small>جنوب شرق القاهرة</small></span><svg class="ar-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li data-g="c"><a href="https://sharktrans.com/ونش-رفع-اثاث-بمدينتي/"><span><b>مدينتي</b><small>طريق السويس</small></span><svg class="ar-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li data-g="c"><a href="https://sharktrans.com/ونش-رفع-عفش-بالعبور/"><span><b>العبور</b><small>طريق الإسماعيلية</small></span><svg class="ar-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li data-g="c"><a href="https://sharktrans.com/أوناش-رفع-عفش-حلوان/"><span><b>حلوان</b><small>جنوب القاهرة</small></span><svg class="ar-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li data-g="g"><a href="https://sharktrans.com/أوناش-رفع-اثاث-بأكتوبر/"><span><b>أكتوبر</b><small>الجيزة</small></span><svg class="ar-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li data-g="g"><a href="https://sharktrans.com/ونش-رفع-عفش-بالهرم-و-فيصل/"><span><b>الهرم وفيصل</b><small>الجيزة</small></span><svg class="ar-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li data-g="g"><a href="https://sharktrans.com/ونش-رفع-العفش-بالمريوطية/"><span><b>المريوطية</b><small>الجيزة</small></span><svg class="ar-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+      <div class="ar2-more">
+        <a class="ar2-gov" href="https://sharktrans.com/category/نقل-الاثاث-بالمحافظات/"><span><b>النقل بين المحافظات</b><small>من القاهرة والجيزة لأي محافظة</small></span><svg class="ar-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn b-wa" href="https://wa.me/201005459221?text=منطقتي مش في القائمة، العنوان: " target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>منطقتك مش موجودة؟ ابعتها</a>
       </div>
     </div>
   </div>
@@ -2070,6 +2101,11 @@ h3{font-size:19px}
   (function(){ var f=document.getElementById('hpBook'); if(!f) return; var go=document.getElementById('hbGo');
     function b(){ var t=f.querySelector('input[name=hbT]:checked').value; var m='مرحباً، عايز '+t+'.\nالمنطقة: '+document.getElementById('hbA').value+'\nالدور: '+document.getElementById('hbF').value; go.href='https://wa.me/201005459221?text='+encodeURIComponent(m); }
     f.addEventListener('change',b); f.addEventListener('submit',function(e){e.preventDefault();}); b(); })();
+  /* areas filter */
+  (function(){ var tabs=document.querySelectorAll('.ar2-tabs button'), items=document.querySelectorAll('#arList li');
+    tabs.forEach(function(t){ t.addEventListener('click',function(){ var f=t.dataset.f;
+      tabs.forEach(function(x){ x.setAttribute('aria-selected',x===t?'true':'false'); });
+      items.forEach(function(li){ li.hidden=!(f==='all'||li.dataset.g===f); }); }); }); })();
   var lbx=document.getElementById('lb'), li=document.getElementById('lbImg'), lc=document.getElementById('lbCap');
   document.querySelectorAll('.g-item').forEach(function(b){ b.addEventListener('click',function(){ var im=b.querySelector('img'); li.src=im.src; li.alt=im.alt; lc.textContent=b.dataset.cap; if(lbx.showModal) lbx.showModal(); }); });
   document.getElementById('lbX').addEventListener('click',function(){ lbx.close(); });
