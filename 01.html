@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<script>document.documentElement.className+=" js"</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ونش العمدة | ونش رفع عفش ونقل أثاث بالقاهرة والجيزة</title>
@@ -129,7 +130,8 @@ section{scroll-margin-top:90px}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
 .head p{max-width:46ch;color:var(--steel);font-size:18px}
 .dark .head p{color:#B5C2D8}
-.reveal{opacity:0;transform:translateY(50px) skewY(2deg);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+html:not(.js) .reveal{opacity:1!important;transform:none!important}
+.js .reveal{opacity:0;transform:translateY(50px) skewY(2deg);transition:opacity .9s var(--ease),transform 1s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 
 /* about: word reveal */
@@ -1117,6 +1119,24 @@ img{transition:opacity .6s ease}
 .is-loading{animation:shimmer 1.4s linear infinite;background-image:linear-gradient(100deg,#1A2949 30%,#24365E 50%,#1A2949 70%)!important;background-size:200% 100%!important}
 @keyframes shimmer{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.is-loading{animation:none}img{transition:none}}
+
+/* v19 */
+.eq-art{background:#0B1326;aspect-ratio:4/3;border-radius:28px;box-shadow:0 30px 60px -30px rgba(16,27,51,.55)}
+.eq-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:eqin .7s var(--ease)}
+.eq-art img[hidden]{display:none}
+.eq-art::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(to top,rgba(11,19,38,.75),transparent);pointer-events:none}
+.eq-tag{position:absolute;z-index:2;bottom:20px;inset-inline-start:20px;background:#fff;color:var(--ink);font:800 15px var(--disp);padding:10px 16px;border-radius:12px;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+@keyframes eqin{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.st-photo{position:relative;margin:36px 0 0;border-radius:24px;overflow:hidden;aspect-ratio:4/3.4;max-width:460px;background:#1A2949}
+.st-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.st-photo figcaption{position:absolute;inset:auto 0 0;padding:60px 22px 20px;background:linear-gradient(to top,rgba(11,19,38,.92),transparent);color:#fff}
+.st-photo b{display:block;font:800 18px var(--disp)}
+.st-photo span{display:block;font-size:14px;color:#C9D6F2;margin-top:4px}
+@media (max-height:860px) and (min-width:1101px){.st-photo{aspect-ratio:16/10}}
+@media (max-width:1100px){.st-photo{max-width:none;aspect-ratio:16/9}}
+.gal{grid-template-columns:1.5fr 1fr 1fr;grid-auto-rows:260px}
+.gal .g1{grid-column:1;grid-row:1/3}.gal .g2{grid-column:2;grid-row:1/3}.gal .g3{grid-column:3;grid-row:1}.gal .g6{grid-column:3;grid-row:2}
+@media (max-width:767px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:190px}.gal .g1{grid-column:1/3;grid-row:auto}.gal .g2{grid-column:1;grid-row:span 2}.gal .g3{grid-column:2;grid-row:auto}.gal .g6{grid-column:2;grid-row:auto}}
 </style>
 </head>
 <body>
@@ -1302,9 +1322,10 @@ img{transition:opacity .6s ease}
       <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">ونش كهربائي</button>
     </div>
     <div class="eq">
-      <div class="eq-art stick" aria-hidden="true">
-        <svg id="art1" viewBox="0 0 400 320"><rect x="20" y="40" width="130" height="260" fill="#101B33"/><g fill="#8AB0FF" opacity=".9"><rect x="40" y="62" width="30" height="24"/><rect x="100" y="62" width="30" height="24"/><rect x="40" y="110" width="30" height="24"/><rect x="100" y="110" width="30" height="24"/></g><path d="M300 262 L160 70" stroke="#101B33" stroke-width="16" stroke-linecap="round"/><path d="M300 262 L230 166" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="220" y="250" width="160" height="34" rx="6" fill="#101B33"/><circle cx="250" cy="292" r="14" fill="#101B33" stroke="#8AB0FF" stroke-width="4"/><circle cx="350" cy="292" r="14" fill="#101B33" stroke="#8AB0FF" stroke-width="4"/><rect x="150" y="60" width="34" height="18" rx="3" fill="#fff"/></svg>
-        <svg id="art2" viewBox="0 0 400 320" hidden><rect x="60" y="20" width="170" height="290" fill="#101B33"/><g fill="#8AB0FF" opacity=".9"><rect x="82" y="44" width="36" height="28"/><rect x="170" y="44" width="36" height="28"/><rect x="82" y="100" width="36" height="28"/><rect x="170" y="100" width="36" height="28"/></g><path d="M250 30 V300" stroke="#101B33" stroke-width="12"/><path d="M276 30 V300" stroke="#101B33" stroke-width="12"/><path d="M250 50h26M250 90h26M250 130h26M250 170h26M250 210h26M250 250h26" stroke="#101B33" stroke-width="6"/><rect x="236" y="120" width="56" height="30" rx="4" fill="#fff"/><rect x="290" y="270" width="70" height="40" rx="6" fill="#101B33"/><path d="M300 290h50" stroke="#8AB0FF" stroke-width="5"/></svg>
+      <div class="eq-art stick">
+        <img id="art1" src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث.webp" alt="ونش هيدروليكي على عربية قدام عمارة" loading="lazy" decoding="async" width="1264" height="842">
+        <img id="art2" src="https://sharktrans.com/wp-content/uploads/2026/06/ونش-رفع-عفش-ونش-العمدة-لرفع-الاثاث.webp" alt="ونش سلم كهربائي مركّب على واجهة عمارة" loading="lazy" decoding="async" width="1080" height="610" hidden>
+        <span class="eq-tag" id="eqTag">هيدروليكي على عربية</span>
       </div>
       <div>
         <div class="eq-panel" role="tabpanel" id="p1" aria-labelledby="t1">
@@ -1330,6 +1351,7 @@ img{transition:opacity .6s ease}
       <h2 id="st-h" class="reveal">من أول مكالمة ليوم النقل</h2>
       <p>أربع خطوات بس. جهّز البيانات دي علشان نفهم طلبك بسرعة ونراجع احتياجات النقل معاك.</p>
       <a class="btn b-y" style="margin-top:28px" href="#quote">جهّز طلبك دلوقتي</a>
+      <figure class="st-photo"><img src="https://unsplash.com/photos/qGhv6eXFwFM/download?w=900" alt="عمارة سكنية عالية في القاهرة" loading="lazy" decoding="async" width="900" height="1332"><figcaption><b>أي دور، أي عمارة</b><span>بنعاين المدخل والواجهة قبل ما نحدد الوسيلة</span></figcaption></figure>
     </div>
     <div class="steps" id="stepsBox">
       <div class="cable" aria-hidden="true"><i></i></div>
@@ -1349,8 +1371,6 @@ img{transition:opacity .6s ease}
       <button class="g-item g1" data-cap="ونش رفع عفش لدور عالي"><img src="https://sharktrans.com/wp-content/uploads/2026/06/ونش-رفع-عفش-ونش-العمدة-لرفع-الاثاث.webp" alt="ونش رفع عفش لدور عالي" loading="lazy" decoding="async"><span>ونش رفع عفش لدور عالي</span></button>
       <button class="g-item g2" data-cap="تجهيز وفك الأثاث"><img src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث-ونش-رفع-عفش.webp" alt="تجهيز وفك الأثاث" loading="lazy" decoding="async"><span>تجهيز وفك الأثاث</span></button>
       <button class="g-item g3" data-cap="معدات الرفع في الموقع"><img src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث.webp" alt="معدات الرفع في الموقع" loading="lazy" decoding="async"><span>معدات الرفع في الموقع</span></button>
-      <button class="g-item g4" data-cap="الونش جاهز للتشغيل"><img src="https://sharktrans.com/wp-content/uploads/2021/03/WhatsApp-Image-2021-03-09-at-2.25.35-PM-1.jpeg" alt="الونش جاهز للتشغيل" loading="lazy" decoding="async"><span>الونش جاهز للتشغيل</span></button>
-      <button class="g-item g5" data-cap="تحميل المنقولات"><img src="https://sharktrans.com/wp-content/uploads/2021/03/957ebf02-d5c1-4646-97f3-0acff5797a9b.jpg" alt="تحميل المنقولات" loading="lazy" decoding="async"><span>تحميل المنقولات</span></button>
       <button class="g-item g6" data-cap="عربية نقل الأثاث"><img src="https://sharktrans.com/wp-content/uploads/2026/05/ونش-العمدة-لرفع-الاثاث-ونش-رفع-اثاث.webp" alt="عربية نقل الأثاث" loading="lazy" decoding="async"><span>عربية نقل الأثاث</span></button>
     </div>
   </div>
@@ -1540,7 +1560,7 @@ img{transition:opacity .6s ease}
           <ellipse cx="330" cy="270" rx="200" ry="170" fill="none" stroke="#2A3F6E" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
           <path class="nile" d="M318 -10 C 300 80, 336 150, 300 230 S 268 360, 292 440 S 280 500, 270 540" fill="none" stroke="#2F6FE0" stroke-width="16" stroke-linecap="round" opacity=".85"/>
           <text x="282" y="150" class="nl" transform="rotate(-80 282 150)">النيل</text>
-          <a class="pin main" data-pin="a1" href="https://sharktrans.com/ونش-رفع-اثاث-التجمع-الخامس" aria-label="التجمع الخامس"><g transform="translate(500 330)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="484" y="335" text-anchor="end">التجمع الخامس</text></a><a class="pin main" data-pin="a2" href="https://sharktrans.com/ونش-رفع-الاثاث-مدينة-نصر/" aria-label="مدينة نصر"><g transform="translate(410 215)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="426" y="220" text-anchor="start">مدينة نصر</text></a><a class="pin main" data-pin="a3" href="https://sharktrans.com/ونش-رفع-الاثاث-بالمقطم/" aria-label="المقطم"><g transform="translate(385 295)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="401" y="300" text-anchor="start">المقطم</text></a><a class="pin main" data-pin="a4" href="https://sharktrans.com/أوناش-رفع-أثاث-بالمعادي/" aria-label="المعادي"><g transform="translate(330 385)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="346" y="390" text-anchor="start">المعادي</text></a><a class="pin main" data-pin="a5" href="https://sharktrans.com/ونش-رفع-اثاث-بمدينتي/" aria-label="مدينتي"><g transform="translate(560 265)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="544" y="270" text-anchor="end">مدينتي</text></a><a class="pin main" data-pin="a6" href="https://sharktrans.com/ونش-رفع-اثاث-بزهراء-المعادى/" aria-label="زهراء المعادي"><g transform="translate(395 410)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="411" y="415" text-anchor="start">زهراء المعادي</text></a><a class="pin" data-pin="a7" href="https://sharktrans.com/أوناش-رفع-اثاث-بأكتوبر/" aria-label="أكتوبر"><g transform="translate(70 250)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="86" y="255" text-anchor="start">أكتوبر</text></a><a class="pin" data-pin="a8" href="https://sharktrans.com/ونش-رفع-عفش-بالهرم-و-فيصل/" aria-label="الهرم وفيصل"><g transform="translate(200 290)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="184" y="295" text-anchor="end">الهرم وفيصل</text></a><a class="pin" data-pin="a9" href="https://sharktrans.com/ونش-رفع-العفش-بالمريوطية/" aria-label="المريوطية"><g transform="translate(175 345)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="159" y="350" text-anchor="end">المريوطية</text></a><a class="pin" data-pin="a10" href="https://sharktrans.com/أوناش-رفع-عفش-حلوان/" aria-label="حلوان"><g transform="translate(320 470)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="336" y="475" text-anchor="start">حلوان</text></a><a class="pin" data-pin="a11" href="https://sharktrans.com/ونش-رفع-عفش-مصر-الجديدة/" aria-label="مصر الجديدة"><g transform="translate(385 150)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="401" y="155" text-anchor="start">مصر الجديدة</text></a><a class="pin" data-pin="a12" href="https://sharktrans.com/ونش-رفع-عفش-بالعبور/" aria-label="العبور"><g transform="translate(470 85)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="454" y="90" text-anchor="end">العبور</text></a>
+          <g class="pin main" data-pin="a1" data-href="https://sharktrans.com/ونش-رفع-اثاث-التجمع-الخامس" role="link" tabindex="0" aria-label="التجمع الخامس"><g transform="translate(500 330)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="484" y="335" text-anchor="end">التجمع الخامس</text></g><g class="pin main" data-pin="a2" data-href="https://sharktrans.com/ونش-رفع-الاثاث-مدينة-نصر/" role="link" tabindex="0" aria-label="مدينة نصر"><g transform="translate(410 215)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="426" y="220" text-anchor="start">مدينة نصر</text></g><g class="pin main" data-pin="a3" data-href="https://sharktrans.com/ونش-رفع-الاثاث-بالمقطم/" role="link" tabindex="0" aria-label="المقطم"><g transform="translate(385 295)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="401" y="300" text-anchor="start">المقطم</text></g><g class="pin main" data-pin="a4" data-href="https://sharktrans.com/أوناش-رفع-أثاث-بالمعادي/" role="link" tabindex="0" aria-label="المعادي"><g transform="translate(330 385)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="346" y="390" text-anchor="start">المعادي</text></g><g class="pin main" data-pin="a5" data-href="https://sharktrans.com/ونش-رفع-اثاث-بمدينتي/" role="link" tabindex="0" aria-label="مدينتي"><g transform="translate(560 265)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="544" y="270" text-anchor="end">مدينتي</text></g><g class="pin main" data-pin="a6" data-href="https://sharktrans.com/ونش-رفع-اثاث-بزهراء-المعادى/" role="link" tabindex="0" aria-label="زهراء المعادي"><g transform="translate(395 410)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="411" y="415" text-anchor="start">زهراء المعادي</text></g><g class="pin" data-pin="a7" data-href="https://sharktrans.com/أوناش-رفع-اثاث-بأكتوبر/" role="link" tabindex="0" aria-label="أكتوبر"><g transform="translate(70 250)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="86" y="255" text-anchor="start">أكتوبر</text></g><g class="pin" data-pin="a8" data-href="https://sharktrans.com/ونش-رفع-عفش-بالهرم-و-فيصل/" role="link" tabindex="0" aria-label="الهرم وفيصل"><g transform="translate(200 290)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="184" y="295" text-anchor="end">الهرم وفيصل</text></g><g class="pin" data-pin="a9" data-href="https://sharktrans.com/ونش-رفع-العفش-بالمريوطية/" role="link" tabindex="0" aria-label="المريوطية"><g transform="translate(175 345)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="159" y="350" text-anchor="end">المريوطية</text></g><g class="pin" data-pin="a10" data-href="https://sharktrans.com/أوناش-رفع-عفش-حلوان/" role="link" tabindex="0" aria-label="حلوان"><g transform="translate(320 470)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="336" y="475" text-anchor="start">حلوان</text></g><g class="pin" data-pin="a11" data-href="https://sharktrans.com/ونش-رفع-عفش-مصر-الجديدة/" role="link" tabindex="0" aria-label="مصر الجديدة"><g transform="translate(385 150)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="401" y="155" text-anchor="start">مصر الجديدة</text></g><g class="pin" data-pin="a12" data-href="https://sharktrans.com/ونش-رفع-عفش-بالعبور/" role="link" tabindex="0" aria-label="العبور"><g transform="translate(470 85)"><circle class="pr" r="16"/><circle class="pd" r="7"/></g><text x="454" y="90" text-anchor="end">العبور</text></g>
         </svg>
         <figcaption>خريطة توضيحية، والأماكن تقريبية</figcaption>
       </figure>
@@ -1710,7 +1730,7 @@ img{transition:opacity .6s ease}
   /* ---------- tabs ---------- */
   var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
   function sel(t){
-    tabs.forEach(function(b,i){ var on=b===t; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1; document.getElementById(b.getAttribute('aria-controls')).hidden=!on; document.getElementById('art'+(i+1)).hidden=!on; });
+    tabs.forEach(function(b,i){ var on=b===t; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1; document.getElementById(b.getAttribute('aria-controls')).hidden=!on; document.getElementById('art'+(i+1)).hidden=!on; }); var tg=document.getElementById('eqTag'); if(tg) tg.textContent=t.id==='t1'?'هيدروليكي على عربية':'سلم كهربائي على الواجهة';
   }
   tabs.forEach(function(t,i){ t.addEventListener('click',function(){sel(t);}); t.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ var n=tabs[(i+1)%tabs.length]; sel(n); n.focus(); } }); });
 
@@ -1749,7 +1769,7 @@ img{transition:opacity .6s ease}
   mn.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ setMenu(false); }); });
   addEventListener('keydown',function(e){ if(e.key==='Escape' && document.body.classList.contains('menu-open')){ setMenu(false); bg.focus(); } });
   /* areas: link cards/chips with map pins */
-  var pinEls={}; document.querySelectorAll('.pin').forEach(function(p){ pinEls[p.dataset.pin]=p; });
+  var pinEls={}; document.querySelectorAll('.pin').forEach(function(p){ pinEls[p.dataset.pin]=p; function go(){ if(p.dataset.href) location.href=p.dataset.href; } p.addEventListener('click',go); p.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); });
   var linked=document.querySelectorAll('.acard[data-pin],.achip[data-pin]');
   function hl(id,on){ if(pinEls[id]) pinEls[id].classList.toggle('on',on); linked.forEach(function(el){ if(el.dataset.pin===id) el.classList.toggle('on',on); }); }
   linked.forEach(function(el){ ['mouseenter','focus'].forEach(function(ev){ el.addEventListener(ev,function(){ hl(el.dataset.pin,true); }); }); ['mouseleave','blur'].forEach(function(ev){ el.addEventListener(ev,function(){ hl(el.dataset.pin,false); }); }); });
