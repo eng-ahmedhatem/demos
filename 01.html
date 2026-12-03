@@ -1334,6 +1334,33 @@ h3{font-size:19px}
 .fin-photo .fin-tags li{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
 .final.fin-photo{padding:130px 0 140px}
 @media (max-width:767px){.final.fin-photo{padding:80px 0 90px}.fin-bg::after{background:linear-gradient(to top,rgba(8,14,30,.95),rgba(8,14,30,.7))}}
+
+/* ===== v25: floor badges on section headings + mobile floor display ===== */
+.flt{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;font:700 13px var(--disp);color:var(--steel)}
+.flt-n{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#0B1326;overflow:hidden;box-shadow:inset 0 0 0 2px #0B1326,inset 0 0 0 3px #22345C}
+.flt-n b{font:800 17px/1 var(--disp);color:#fff;text-shadow:0 0 10px rgba(138,176,255,.6);transform:translateY(120%);transition:transform .7s cubic-bezier(.3,1.4,.5,1) .15s}
+.flt-n::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(138,176,255,.0);transition:box-shadow .6s .7s}
+.flt-t{position:relative;padding-inline-start:12px;opacity:0;transform:translateX(8px);transition:opacity .5s .55s,transform .5s .55s var(--ease)}
+.flt-t::before{content:"";position:absolute;inset-inline-start:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--y)}
+.flt.arr .flt-n b{transform:none}
+.flt.arr .flt-t{opacity:1;transform:none}
+.flt.arr .flt-n{animation:ding .9s .75s ease-out}
+@keyframes ding{0%{box-shadow:inset 0 0 0 2px #0B1326,inset 0 0 0 3px #22345C,0 0 0 0 rgba(20,73,204,.55)}100%{box-shadow:inset 0 0 0 2px #0B1326,inset 0 0 0 3px #22345C,0 0 0 12px rgba(20,73,204,0)}}
+.dark .flt,.band .flt,.fin-photo .flt{color:#AFC0DE}
+.dark .flt-n,.band .flt-n,.fin-photo .flt-n{box-shadow:inset 0 0 0 2px #0B1326,inset 0 0 0 3px #3A5287}
+.head .flt{justify-self:start}
+.fl-mini{display:none}
+@media (max-width:1280px){
+  .fl-mini{display:inline-flex;align-items:center;gap:7px;margin-inline-start:auto;margin-inline-end:10px;padding:6px 10px 6px 12px;border-radius:12px;background:#0B1326;color:#8AB0FF;opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .35s var(--ease);pointer-events:none}
+  .fl-mini.show{opacity:1;transform:none}
+  .fl-mini svg{width:9px;height:9px;transition:transform .3s}
+  .fl-mini svg.dn{transform:rotate(180deg)}
+  .fl-mini b{font:800 17px/1 var(--disp);color:#fff;min-width:12px;text-align:center}
+  .fl-mini b.tick{animation:fltick .45s var(--ease)}
+  .fl-mini small{font:700 12px var(--disp);color:#AFC0DE;white-space:nowrap}
+}
+@media (max-width:380px){.fl-mini small{display:none}}
+@media (prefers-reduced-motion:reduce){.flt-n b,.flt-t{transition:none;transform:none;opacity:1}.flt.arr .flt-n{animation:none}}
 </style>
 </head>
 <body>
@@ -1355,6 +1382,7 @@ h3{font-size:19px}
       <a href="#services">الخدمات</a><a href="#equipment">الأوناش</a><a href="#calc">السعر</a><a href="#why">ليه العمدة</a><a href="#steps">خطوات الحجز</a><a href="#areas">المناطق</a><a href="#faq">أسئلة</a>
     </nav>
     <a class="btn b-ink top-call" href="tel:+201005459221"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="tel">01005459221</span></a>
+    <span class="fl-mini" id="flMini" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 2 10 8H2z" fill="currentColor"/></svg><b>G</b><small>الأرضي</small></span>
     <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -2144,14 +2172,22 @@ h3{font-size:19px}
   /* elevator floor meter: each section is a floor */
   (function(){ var fl=document.getElementById('floor'); if(!fl) return;
     var map=[['hero','الأرضي'],['services','الخدمات'],['equipment','الأوناش'],['calc','السعر'],['why','ليه العمدة'],['steps','خطوات الحجز'],['work','شغلنا'],['areas','المناطق'],['faq','أسئلة']];
-    var secs=[],rail=document.getElementById('flRail'),num=document.getElementById('flNum'),nm=document.getElementById('flName'),ar=fl.querySelector('.fl-arr');
+    var secs=[],rail=document.getElementById('flRail'),num=document.getElementById('flNum'),nm=document.getElementById('flName'),arw=fl.querySelector('.fl-arr');
     map.forEach(function(m,i){ var el=document.getElementById(m[0]); if(!el) return; var li=document.createElement('li'); var a=document.createElement('a'); a.href='#'+m[0]; a.textContent=m[1]; a.setAttribute('data-n',i===0?'G':i); a.setAttribute('data-t',m[1]); li.appendChild(a); rail.insertBefore(li,rail.firstChild); secs.push({el:el,li:li,n:i===0?'G':String(i),name:m[1]}); });
+    var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+    function ar(n){ return String(n).replace(/[0-9]/g,function(d){return AR[d];}); }
+    var mini=document.getElementById('flMini'), mb=mini&&mini.querySelector('b'), ms=mini&&mini.querySelector('small'), msv=mini&&mini.querySelector('svg');
+    var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('arr'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -12% 0px'}):null;
+    secs.forEach(function(o,i){ if(i===0) return; var h=o.el.querySelector('h2'); if(!h) return;
+      var t=document.createElement('span'); t.className='flt'; t.setAttribute('aria-hidden','true');
+      t.innerHTML='<span class="flt-n"><b>'+ar(i)+'</b></span><span class="flt-t">الدور '+['','الأول','التاني','التالت','الرابع','الخامس','السادس','السابع','التامن','التاسع'][i]+'</span>';
+      h.parentNode.insertBefore(t,h); if(io) io.observe(t); else t.classList.add('arr'); });
     var tops=[],cur=-1,lastY=scrollY;
     function meas(){ tops=secs.map(function(o){ return o.el.getBoundingClientRect().top+scrollY; }); }
     function upd(){ var y=scrollY+innerHeight*.4,k=0; for(var i=0;i<tops.length;i++) if(tops[i]<=y) k=i;
-      fl.classList.toggle('show',scrollY>innerHeight*.6); ar.classList.toggle('dn',scrollY<lastY); lastY=scrollY;
+      var sh=scrollY>innerHeight*.6, dn=scrollY<lastY; fl.classList.toggle('show',sh); arw.classList.toggle('dn',dn); if(mini){ mini.classList.toggle('show',sh); msv.classList.toggle('dn',dn); } lastY=scrollY;
       if(k===cur) return; if(cur>=0) secs[cur].li.classList.remove('on'); secs[k].li.classList.add('on'); cur=k;
-      num.textContent=secs[k].n; nm.textContent=secs[k].name; num.classList.remove('tick'); void num.offsetWidth; num.classList.add('tick'); }
+      num.textContent=secs[k].n; nm.textContent=secs[k].name; if(mini){ mb.textContent=secs[k].n; ms.textContent=secs[k].name; mb.classList.remove('tick'); void mb.offsetWidth; mb.classList.add('tick'); } num.classList.remove('tick'); void num.offsetWidth; num.classList.add('tick'); }
     var t=false; addEventListener('scroll',function(){ if(!t){ t=true; requestAnimationFrame(function(){ t=false; upd(); }); } },{passive:true});
     addEventListener('resize',function(){ meas(); upd(); }); addEventListener('load',function(){ meas(); upd(); }); meas(); upd(); setTimeout(meas,1500);
   })();
