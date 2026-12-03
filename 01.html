@@ -1429,6 +1429,14 @@ h3{font-size:19px}
   .vs-k{font-size:13px}.vs-a,.vs-b{font-size:12.5px;gap:5px}
   .vs svg{width:13px;height:13px}
 }
+
+/* ===== v29: sticky calculator columns (desktop) ===== */
+@media (min-width:1101px){
+  .calc-sec.wiz .calc{align-items:start}
+  .calc-sec.wiz .calc-main{position:sticky;top:104px;z-index:2}
+  .calc-sec.wiz .receipt-wrap{top:104px}
+  .calc-sec.wiz .calc-main.stuck .csteps{box-shadow:0 18px 34px -18px rgba(16,27,51,.45),inset 0 0 0 1px var(--line)}
+}
 </style>
 </head>
 <body>
@@ -2225,6 +2233,10 @@ h3{font-size:19px}
     var t=false; addEventListener('scroll',function(){ if(!t){ t=true; requestAnimationFrame(function(){ t=false; upd(); }); } },{passive:true});
     addEventListener('resize',function(){ meas(); upd(); }); addEventListener('load',function(){ meas(); upd(); }); meas(); upd(); setTimeout(meas,1500);
   })();
+  /* calculator: mark the question column while it is pinned */
+  (function(){ var cm=document.querySelector('.calc-sec .calc-main'); if(!cm||!('IntersectionObserver' in window)) return;
+    var sen=document.createElement('div'); sen.style.cssText='position:absolute;top:0;height:1px;width:1px;pointer-events:none'; cm.parentNode.insertBefore(sen,cm);
+    new IntersectionObserver(function(es){ cm.classList.toggle('stuck', !es[0].isIntersecting && es[0].boundingClientRect.top<0); },{rootMargin:'-105px 0px 0px 0px'}).observe(sen); })();
   var lbx=document.getElementById('lb'), li=document.getElementById('lbImg'), lc=document.getElementById('lbCap');
   document.querySelectorAll('.g-item').forEach(function(b){ b.addEventListener('click',function(){ var im=b.querySelector('img'); li.src=im.src; li.alt=im.alt; lc.textContent=b.dataset.cap; if(lbx.showModal) lbx.showModal(); }); });
   document.getElementById('lbX').addEventListener('click',function(){ lbx.close(); });
