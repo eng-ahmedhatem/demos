@@ -1403,6 +1403,32 @@ h3{font-size:19px}
 .af-d{grid-column:1/-1;max-width:calc(50% - 6px)}
 .af-note{margin:12px 0 0;font-size:13.5px;color:var(--steel)}
 @media (max-width:600px){.addr{grid-template-columns:1fr}.af-d{max-width:none}}
+
+/* ===== v28: stairs vs crane comparison ===== */
+.vs{margin-top:22px;display:grid;position:relative;isolation:isolate}
+.vs::before{content:"";position:absolute;z-index:-1;top:-8px;bottom:-8px;left:0;width:calc((100% - 120px)/2);border-radius:18px;background:var(--ink);box-shadow:0 24px 40px -24px rgba(16,27,51,.6)}
+.vs-row{display:grid;grid-template-columns:120px 1fr 1fr;align-items:center;border-bottom:1px solid var(--line)}
+.vs-row:last-child{border-bottom:0}
+.vs-row>*{padding:13px 14px}
+.vs-k{font:800 14.5px var(--disp);color:var(--ink);padding-inline-start:0}
+.vs-a{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--steel);line-height:1.7}
+.vs-b{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#E6EDFF;line-height:1.7;font-weight:700}
+.vs-row:not(.vs-h) .vs-b{border-bottom:1px solid rgba(255,255,255,.08)}
+.vs-row:last-child .vs-b{border-bottom:0}
+.vs svg{width:16px;height:16px;flex:none;margin-top:4px}
+.vs-a svg{color:#C0392B;opacity:.75}
+.vs-b svg{color:#8AB0FF}
+.vs-h>*{font:800 15px var(--disp);padding-block:6px 12px}
+.vs-h .vs-a{color:var(--steel)}
+.vs-h .vs-b{color:#fff}
+.vs-h .vs-b::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 4px rgba(61,220,132,.2);margin:7px 0 0}
+@media (max-width:600px){
+  .vs::before{width:calc((100% - 86px)/2)}
+  .vs-row{grid-template-columns:86px 1fr 1fr}
+  .vs-row>*{padding:11px 8px}
+  .vs-k{font-size:13px}.vs-a,.vs-b{font-size:12.5px;gap:5px}
+  .vs svg{width:13px;height:13px}
+}
 </style>
 </head>
 <body>
@@ -1718,11 +1744,9 @@ h3{font-size:19px}
       <div class="fcard fc2" aria-hidden="true"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span><b>اتفاق واضح</b><small>على نطاق الشغل والسعر</small></span></div></div>
       <div>
         <p>لو بتقارن بين شركات نقل الأثاث، اختار على أساس وضوح الخدمة وطريقة التعامل مع حاجتك. مع العمدة بتتفق على نطاق الشغل كامل قبل الحجز، من غير مفاجآت يوم النقل.</p>
-        <div class="chips">
-          <span class="chip-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>نقيّم الوصول للمبنى</span>
-          <span class="chip-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>نحدد القطع اللي محتاجة فك</span>
-          <span class="chip-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>نجهّز التغليف المناسب</span>
-          <span class="chip-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>نتفق على نطاق الخدمة</span>
+        <div class="vs" role="table" aria-label="مقارنة بين نقل العفش بالسلم وبالونش">
+          <div class="vs-row vs-h" role="row"><span></span><span class="vs-a">بالسلم</span><span class="vs-b">بالونش</span></div>
+          <div class="vs-row"><b class="vs-k">القطع الكبيرة</b><span class="vs-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>لازم تعدّي من السلم والباب</span><span class="vs-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>بتطلع من البلكونة أو الشباك</span></div><div class="vs-row"><b class="vs-k">السلم والحيطان</b><span class="vs-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>احتمال خبط وخدوش وارد</span><span class="vs-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>مفيش احتكاك بالسلم</span></div><div class="vs-row"><b class="vs-k">الأدوار العالية</b><span class="vs-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>المجهود والوقت بيزيدوا مع كل دور</span><span class="vs-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>نفس الطريقة تقريبًا لأي دور</span></div><div class="vs-row"><b class="vs-k">جيرانك</b><span class="vs-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>زحمة على السلم وقت الشغل</span><span class="vs-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>الشغل كله برّه المبنى</span></div>
         </div>
         <a class="btn b-line" style="margin-top:28px" href="https://sharktrans.com/عن-العمدة-ونش/">تعرّف على ونش العمدة<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
