@@ -1212,6 +1212,47 @@ h3{font-size:19px}
   .hero-photo h1{font-size:29px}
 }
 .hero-photo h1{text-wrap:balance}
+
+/* ===== v21: calm, cinematic hero ===== */
+.hero.hero-photo{min-height:max(640px,100svh)}
+.hp-media img{animation:hpreveal 1.4s cubic-bezier(.2,.7,.2,1) both;transform:scale(1.04);will-change:transform}
+@keyframes hpreveal{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:none}}
+.hp-media{animation:hpzin 1.8s cubic-bezier(.2,.7,.2,1)}
+@keyframes hpzin{from{transform:scale(1.1)}}
+.hp-media::after{background:
+  linear-gradient(to left,rgba(7,12,26,.92) 0%,rgba(7,12,26,.7) 30%,rgba(7,12,26,.15) 62%,rgba(7,12,26,0) 100%),
+  linear-gradient(to top,rgba(7,12,26,.85) 0%,rgba(7,12,26,0) 30%),
+  linear-gradient(to bottom,rgba(7,12,26,.55) 0%,rgba(7,12,26,0) 18%)}
+.hp-in{padding:0;min-height:max(640px,100svh);display:flex;flex-direction:column;justify-content:center;will-change:transform,opacity}
+.hp-copy{max-width:620px;padding-top:70px}
+.hero-photo h1{font:800 clamp(36px,4.3vw,62px)/1.25 var(--disp);letter-spacing:-.005em}
+.hero-photo h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hero-photo h1 .ln>span{display:block;animation:lnup 1s cubic-bezier(.2,.8,.2,1) both}
+.hero-photo h1 .ln:nth-child(1)>span{animation-delay:.35s}
+.hero-photo h1 .ln:nth-child(2)>span{animation-delay:.5s;color:#8AB0FF}
+@keyframes lnup{from{transform:translateY(105%)}to{transform:none}}
+.hp-lead{font-size:17px;color:#D5DEEF;margin-top:20px;max-width:44ch;animation:fadeup .9s .75s var(--ease) both}
+.hp-actions{margin-top:30px;animation:fadeup .9s .9s var(--ease) both}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hp-foot{position:absolute;inset:auto 0 30px;width:var(--wrap);margin-inline:auto;display:flex;justify-content:space-between;align-items:center;animation:fadeup .9s 1.2s var(--ease) both}
+.hp-cue{display:inline-flex;align-items:center;gap:12px;color:#C9D6F2;font:700 14px var(--disp);text-decoration:none}
+.hp-cue:hover{color:#fff}
+.hp-mouse{width:22px;height:34px;border:2px solid rgba(255,255,255,.55);border-radius:12px;position:relative}
+.hp-mouse i{position:absolute;top:6px;left:50%;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:hps 1.8s ease-in-out infinite}
+.hp-real{display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 14px;border-radius:999px;background:rgba(7,12,26,.55);border:1px solid rgba(255,255,255,.14);font-size:13px;color:#C9D6F2}
+.hp-real svg{width:16px;height:16px;color:#8AB0FF}
+.hero.off .hp-mouse i{animation-play-state:paused}
+.hp-trust,.hp-book,.hp-kicker,.hp-scroll{display:none!important}
+@media (max-width:1100px){.hp-media::after{background:linear-gradient(to top,rgba(7,12,26,.95) 0%,rgba(7,12,26,.7) 50%,rgba(7,12,26,.3) 100%)}}
+@media (max-width:767px){
+  .hero.hero-photo,.hp-in{min-height:max(600px,92svh)}
+  .hp-in{justify-content:flex-end;padding-bottom:96px}
+  .hp-copy{padding-top:0}
+  .hero-photo h1{font-size:34px}
+  .hp-lead{font-size:15.5px}
+  .hp-foot{bottom:24px}.hp-real{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hp-media,.hp-media img,.hero-photo h1 .ln>span,.hp-lead,.hp-actions,.hp-foot{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1230,7 +1271,7 @@ h3{font-size:19px}
   <div class="wrap">
     <a class="logo" href="#hero"><svg class="clogo" viewBox="0 0 279.9 84.1" role="img" aria-label="ونش العمدة لرفع ونقل الأثاث"><use href="#clogo" width="279.9" height="84.1"/></svg></a>
     <nav class="nav" aria-label="القائمة الرئيسية">
-      <a href="#services">الخدمات</a><a href="#equipment">الأوناش</a><a href="#steps">خطوات الحجز</a><a href="#work">شغلنا</a><a href="#calc">احسب السعر</a><a href="#quote">اطلب سعر</a><a href="#areas">المناطق</a><a href="#faq">أسئلة</a>
+      <a href="#services">الخدمات</a><a href="#equipment">الأوناش</a><a href="#work">شغلنا</a><a href="#calc">احسب السعر</a><a href="#areas">المناطق</a>
     </nav>
     <a class="btn b-ink top-call" href="tel:+201005459221"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="tel">01005459221</span></a>
     <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
@@ -1253,37 +1294,19 @@ h3{font-size:19px}
     <img src="https://sharktrans.com/wp-content/uploads/2026/06/ونش-رفع-عفش-ونش-العمدة-لرفع-الاثاث.webp" srcset="https://sharktrans.com/wp-content/uploads/2026/06/ونش-رفع-عفش-ونش-العمدة-لرفع-الاثاث-768x434.webp 768w, https://sharktrans.com/wp-content/uploads/2026/06/ونش-رفع-عفش-ونش-العمدة-لرفع-الاثاث-1024x578.webp 1024w, https://sharktrans.com/wp-content/uploads/2026/06/ونش-رفع-عفش-ونش-العمدة-لرفع-الاثاث.webp 1440w" sizes="100vw" width="1440" height="813" alt="ونش العمدة بيرفع أثاث لدور عالي في عمارة سكنية" fetchpriority="high" decoding="async">
   </div>
   <div class="wrap hp-in">
-    <div class="hp-grid">
-    <div class="hp-copy split-in">
-      <span class="hp-kicker"><i aria-hidden="true"></i>متاحين في القاهرة والجيزة</span>
-      <h1 id="h1">ونش رفع عفش ونقل أثاث<span>لأي دور، من غير ما تشيل هم السلم</span></h1>
-      <p class="hp-lead">ونش العمدة بيرفع وينزّل قطعك من برّه المبنى لما السلم أو المدخل ما يسمحش، وبينقل الشقة كلها بالفك والتركيب والتغليف.</p>
+    <div class="hp-copy">
+      <h1 id="h1"><span class="ln"><span>ونش رفع عفش</span></span><span class="ln"><span>ونقل أثاث لأي دور</span></span></h1>
+      <p class="hp-lead">بنرفع وننزّل عفشك من برّه المبنى لما السلم ما يسمحش، في القاهرة والجيزة.</p>
       <div class="hp-actions">
         <a class="btn b-y" href="https://wa.me/201005459221" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اطلب عرض سعر</a>
         <a class="btn hp-ghost" href="tel:+201005459221"><svg aria-hidden="true"><use href="#i-phone"/></svg>اتصل <span class="tel">01005459221</span></a>
-        <a class="hp-link" href="#calc">أو احسب التكلفة تقريبًا</a>
       </div>
     </div>
-    <form class="hp-book" id="hpBook" aria-labelledby="hpb-h">
-      <div class="hpb-head"><h2 id="hpb-h">احجز ونش في دقيقة</h2><p>اختار البيانات وابعتها على واتساب مباشرة</p></div>
-      <div class="hpb-seg" role="radiogroup" aria-label="نوع الطلب">
-        <label><input type="radio" name="hbT" value="ونش رفع بس" checked><span>ونش بس</span></label>
-        <label><input type="radio" name="hbT" value="نقل كامل بالونش والعربية"><span>نقل كامل</span></label>
-      </div>
-      <label class="hpb-f"><span>المنطقة</span><select id="hbA"><option>التجمع الخامس</option><option>مدينة نصر</option><option>المعادي</option><option>المقطم</option><option>مدينتي</option><option>مصر الجديدة</option><option>الشيخ زايد وأكتوبر</option><option>الهرم وفيصل</option><option>حلوان</option><option>العبور</option><option>منطقة تانية</option></select></label>
-      <label class="hpb-f"><span>الدور</span><select id="hbF"><option>الأرضي</option><option>الأول</option><option>التاني</option><option>التالت</option><option>الرابع</option><option selected>الخامس</option><option>السادس</option><option>السابع</option><option>التامن</option><option>التاسع</option><option>العاشر</option><option>فوق العاشر</option></select></label>
-      <a class="btn b-wa hpb-go" id="hbGo" href="https://wa.me/201005459221" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>ابعت الطلب على واتساب</a>
-      <a class="hpb-call" href="tel:+201005459221">أو كلمنا على <b class="tel">01005459221</b></a>
-    </form>
+    <div class="hp-foot">
+      <a class="hp-cue" href="#services"><span class="hp-mouse" aria-hidden="true"><i></i></span>شوف خدماتنا</a>
+      <p class="hp-real"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#0B1326"/></svg>صورة حقيقية من شغل ونش العمدة</p>
     </div>
-    <ul class="hp-trust" aria-label="مميزات الخدمة">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M6 21V8l9-4v3M6 8l9 3"/></svg><span><b>رفع بالونش</b><small>للأدوار العالية</small></span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span><b>فك وتركيب</b><small>دواليب وغرف نوم</small></span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg><span><b>تغليف آمن</b><small>حسب كل خامة</small></span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span><b>سعر واضح</b><small>قبل الحجز</small></span></li>
-    </ul>
   </div>
-  <a class="hp-scroll" href="#services" aria-label="انزل للخدمات"><span></span></a>
 </section>
 
 <div class="hz" aria-hidden="true"></div>
@@ -1805,7 +1828,11 @@ h3{font-size:19px}
   }
   if(RM){ words.forEach(function(w){w.classList.add('on');}); steps.forEach(function(s){s.classList.add('on');}); sb.style.setProperty('--sp','100%'); }
   var tick=false;
-  function frameAll(){ tick=false; hdr(); spy(); if(!RM) onScroll(); }
+  var hpImg=document.querySelector('.hp-media img'), hpCopy=document.querySelector('.hp-in');
+  function heroFx(){ if(RM||!hpImg) return; var y=scrollY, h=innerHeight; if(y>h) return; var p=y/h;
+    hpImg.style.transform='translate3d(0,'+(y*.3).toFixed(1)+'px,0) scale('+(1.04+p*.06).toFixed(3)+')';
+    hpCopy.style.transform='translate3d(0,'+(y*-.12).toFixed(1)+'px,0)'; hpCopy.style.opacity=(1-p*1.3).toFixed(3); }
+  function frameAll(){ tick=false; hdr(); spy(); heroFx(); if(!RM) onScroll(); }
   addEventListener('scroll', function(){ if(!tick){ tick=true; requestAnimationFrame(frameAll); } }, {passive:true});
   var rsT; addEventListener('resize', function(){ clearTimeout(rsT); rsT=setTimeout(function(){ sizeHS(); measure(); frameAll(); },120); });
   addEventListener('load', function(){ sizeHS(); measure(); frameAll(); });
