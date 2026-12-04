@@ -1598,7 +1598,7 @@ details summary,.faq summary{font-size:15.5px!important}
 #services .sc-grid::before{content:"";position:absolute;top:12px;left:0;right:0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#C6D4F2 7%,#C6D4F2 93%,transparent)}
 #services .sc-grid::after{content:"";position:absolute;top:11px;left:0;width:140px;height:5px;border-radius:5px;background:linear-gradient(90deg,transparent,#1449CC,transparent);animation:railrun 5.5s linear infinite;opacity:.8}
 @keyframes railrun{from{transform:translateX(-160px)}to{transform:translateX(calc(var(--gw,1180px) + 20px))}}
-.sc{overflow:visible}
+.sc{overflow:visible;position:relative}
 .sc-ph{border-radius:17px 17px 0 0}
 .sc-ph::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(to top,rgba(11,19,38,.35),transparent);pointer-events:none}
 .sc-hook{position:absolute;left:50%;top:-44px;width:0;height:44px;pointer-events:none}
@@ -1620,7 +1620,7 @@ details summary,.faq summary{font-size:15.5px!important}
 @media (prefers-reduced-motion:reduce){.sc-hook i,.sc-hook b,#services .sc-grid::after{animation:none}}
 /* floor 7: cranes */
 #equipment .eq-tabs{position:relative;isolation:isolate;padding:5px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 24px -18px rgba(16,27,51,.4);margin-bottom:28px}
-#equipment .tab-ind{position:absolute;z-index:-1;top:5px;bottom:5px;right:0;border-radius:999px;background:var(--ink);transition:transform .45s var(--ease),width .45s var(--ease)}
+#equipment .tab-ind{position:absolute;z-index:-1;top:5px;bottom:5px;right:5px;border-radius:999px;background:var(--ink);transition:right .45s var(--ease),width .45s var(--ease)}
 #equipment .eq-tabs button{position:relative;padding:11px 22px;font-size:15px;background:none!important;transition:color .3s}
 #equipment .eq-tabs button[aria-selected=true]{color:#fff}
 #equipment .eq{gap:0;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(16,27,51,.45)}
@@ -2204,7 +2204,7 @@ details summary,.faq summary{font-size:15.5px!important}
 
   /* ---------- tabs ---------- */
   var tabs=[].slice.call(document.querySelectorAll('#equipment [role=tab]')), tind=document.querySelector('#equipment .tab-ind');
-  function moveInd(t){ if(tind&&t){ tind.style.width=t.offsetWidth+'px'; tind.style.transform='translateX('+(t.offsetLeft-t.parentNode.clientWidth+t.offsetWidth+ (t.parentNode.clientWidth - t.parentNode.scrollWidth))+'px)'; tind.style.left='auto'; tind.style.right='0'; tind.style.transform='translateX('+(t.offsetLeft+t.offsetWidth-t.parentNode.clientWidth+6)+'px)'; } }
+  function moveInd(t){ if(tind&&t){ tind.style.width=t.offsetWidth+'px'; tind.style.right=(t.parentNode.clientWidth-t.offsetLeft-t.offsetWidth)+'px'; tind.style.transform='none'; } }
   function sel(t){
     moveInd(t);
     tabs.forEach(function(b,i){ var on=b===t; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1; document.getElementById(b.getAttribute('aria-controls')).hidden=!on; document.getElementById('art'+(i+1)).hidden=!on; }); var tg=document.getElementById('eqTag'); if(tg) tg.textContent=t.id==='t1'?'هيدروليكي على عربية':'سلم كهربائي على الواجهة';
