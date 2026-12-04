@@ -1560,6 +1560,12 @@ details summary,.faq summary{font-size:15.5px!important}
 .pr-main b{font-size:36px}
 .cg legend{font-size:15.5px}
 @media (max-width:767px){h2,.steps-side h2,.areas-grid .head h2,.faq-grid h2,.care h2,.ar2 h2,.band h2{font-size:21px!important}body{font-size:15px}}
+
+.am-sw{position:absolute;z-index:500;bottom:12px;inset-inline-end:12px;display:flex;gap:3px;padding:3px;border-radius:11px;background:rgba(255,255,255,.95);box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
+.am-sw button{border:0;background:none;cursor:pointer;padding:7px 12px;border-radius:8px;font:700 12.5px var(--disp);color:var(--steel)}
+.am-sw button.on{background:var(--ink);color:#fff}
+.ar2-map:not(.is-sat) .leaflet-tile-pane{filter:saturate(.6) hue-rotate(-8deg) contrast(1.04)}
+.is-sat .leaflet-tile-pane{filter:brightness(.9) saturate(1.1)}
 </style>
 </head>
 <body>
@@ -2374,7 +2380,13 @@ details summary,.faq summary{font-size:15.5px!important}
       var L=window.L; box.classList.add('ready');
       var map=L.map(box,{zoomControl:false,scrollWheelZoom:false,attributionControl:true,dragging:!L.Browser.mobile,tap:true,zoomSnap:.25});
       L.control.zoom({position:'bottomleft',zoomInTitle:'تكبير',zoomOutTitle:'تصغير'}).addTo(map);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:17,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+      var E='https://server.arcgisonline.com/ArcGIS/rest/services/', att='&copy; Esri';
+      var base=L.tileLayer(E+'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:att}).addTo(map);
+      var sat=L.tileLayer(E+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:att});
+      var sw=document.createElement('div'); sw.className='am-sw'; sw.innerHTML='<button type="button" class="on" data-l="m">خريطة</button><button type="button" data-l="s">قمر صناعي</button>'; box.appendChild(sw);
+      L.DomEvent.disableClickPropagation(sw);
+      sw.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; [].forEach.call(sw.children,function(x){ x.classList.toggle('on',x===b); });
+        if(b.dataset.l==='s'){ map.removeLayer(base); sat.addTo(map); box.classList.add('is-sat'); } else { map.removeLayer(sat); base.addTo(map); box.classList.remove('is-sat'); } });
       L.circle([30.03,31.27],{radius:33000,color:'#1449CC',weight:1.5,dashArray:'6 8',fillColor:'#1449CC',fillOpacity:.05,interactive:false}).addTo(map);
       var rows=[].slice.call(document.querySelectorAll('#arList li')), mks=[], act=null;
       rows.forEach(function(li){
