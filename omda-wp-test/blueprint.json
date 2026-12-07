@@ -48,7 +48,7 @@
    "path": "/wordpress/omda/omda-header.json",
    "data": {
     "resource": "url",
-    "url": "https://raw.githubusercontent.com/eng-ahmedhatem/demos/main/omda-wp-test/omda-header.json"
+    "url": "https://raw.githubusercontent.com/eng-ahmedhatem/demos/f46e9df45e107c6f014befc28b535201a14cdbbb/omda-wp-test/omda-header.json"
    }
   },
   {
@@ -56,7 +56,7 @@
    "path": "/wordpress/omda/omda-home.json",
    "data": {
     "resource": "url",
-    "url": "https://raw.githubusercontent.com/eng-ahmedhatem/demos/main/omda-wp-test/omda-home.json"
+    "url": "https://raw.githubusercontent.com/eng-ahmedhatem/demos/f46e9df45e107c6f014befc28b535201a14cdbbb/omda-wp-test/omda-home.json"
    }
   },
   {
@@ -64,7 +64,7 @@
    "path": "/wordpress/omda/omda-footer.json",
    "data": {
     "resource": "url",
-    "url": "https://raw.githubusercontent.com/eng-ahmedhatem/demos/main/omda-wp-test/omda-footer.json"
+    "url": "https://raw.githubusercontent.com/eng-ahmedhatem/demos/f46e9df45e107c6f014befc28b535201a14cdbbb/omda-wp-test/omda-footer.json"
    }
   },
   {
@@ -72,7 +72,7 @@
    "path": "/wordpress/omda/setup.php",
    "data": {
     "resource": "url",
-    "url": "https://raw.githubusercontent.com/eng-ahmedhatem/demos/main/omda-wp-test/setup.php"
+    "url": "https://raw.githubusercontent.com/eng-ahmedhatem/demos/f46e9df45e107c6f014befc28b535201a14cdbbb/omda-wp-test/setup.php"
    }
   },
   {
@@ -84,7 +84,7 @@
    "path": "/wordpress/wp-content/mu-plugins/omda-reload.php",
    "data": {
     "resource": "url",
-    "url": "https://raw.githubusercontent.com/eng-ahmedhatem/demos/main/omda-wp-test/omda-reload.php"
+    "url": "https://raw.githubusercontent.com/eng-ahmedhatem/demos/f46e9df45e107c6f014befc28b535201a14cdbbb/omda-wp-test/omda-reload.php"
    }
   },
   {
