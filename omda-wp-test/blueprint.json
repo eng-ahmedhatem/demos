@@ -1,0 +1,83 @@
+{
+ "landingPage": "/",
+ "preferredVersions": {
+  "php": "8.2",
+  "wp": "latest"
+ },
+ "features": {
+  "networking": true
+ },
+ "steps": [
+  {
+   "step": "login"
+  },
+  {
+   "step": "setSiteLanguage",
+   "language": "ar"
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "elementor"
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "header-footer-elementor"
+   }
+  },
+  {
+   "step": "installTheme",
+   "themeData": {
+    "resource": "wordpress.org/themes",
+    "slug": "blocksy"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "mkdir",
+   "path": "/wordpress/omda"
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/omda/omda-header.json",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/eng-ahmedhatem/demos/main/omda-wp-test/omda-header.json"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/omda/omda-home.json",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/eng-ahmedhatem/demos/main/omda-wp-test/omda-home.json"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/omda/omda-footer.json",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/eng-ahmedhatem/demos/main/omda-wp-test/omda-footer.json"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/omda/setup.php",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/eng-ahmedhatem/demos/main/omda-wp-test/setup.php"
+   }
+  },
+  {
+   "step": "runPHP",
+   "code": "<?php require '/wordpress/omda/setup.php';"
+  }
+ ]
+}
