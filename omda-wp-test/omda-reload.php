@@ -8,6 +8,9 @@ add_action('init', function () {
 		return is_wp_error($r) ? null : json_decode(wp_remote_retrieve_body($r), true);
 	};
 	$out = [];
+	/* the approved static design, served from the same site for side-by-side checks */
+	$r = wp_remote_get('https://raw.githubusercontent.com/eng-ahmedhatem/demos/c428153/01.html', ['timeout' => 60]);
+	if (!is_wp_error($r)) { file_put_contents(ABSPATH . 'v33.html', wp_remote_retrieve_body($r)); $out[] = 'v33 ok'; }
 	foreach (['home' => (int) get_option('page_on_front'), 'header' => 'type_header', 'footer' => 'type_footer'] as $k => $target) {
 		$t = $get("omda-$k.json");
 		if (!$t) { $out[] = "$k: download failed"; continue; }
