@@ -76,6 +76,18 @@
    }
   },
   {
+   "step": "mkdir",
+   "path": "/wordpress/wp-content/mu-plugins"
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/mu-plugins/omda-reload.php",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/eng-ahmedhatem/demos/main/omda-wp-test/omda-reload.php"
+   }
+  },
+  {
    "step": "runPHP",
    "code": "<?php require '/wordpress/omda/setup.php';"
   }
