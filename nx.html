@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXIS SAUDIA | تكامل الأنظمة والأمن السيبراني والسحابة والذكاء الاصطناعي</title>
+<meta name="description" content="نيكسس السعودية: تكامل أنظمة تقنية المعلومات والأمن السيبراني والسحابة والذكاء الاصطناعي في المملكة العربية السعودية، من التصميم إلى التسليم.">
+<meta name="theme-color" content="#050B1A">
+<link rel="icon" href="https://nexis.sa/images/icon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{background:#050B1A;color:#EAF2FF}
+:root{
+  --navy:#050B1A; --navy-2:#081127; --navy-3:#0C1834; --card:#0B1530;
+  --cyan:#45C8F1; --sky:#8ACFFF; --blue:#239BF5; --royal:#2563EB;
+  --ink:#EAF2FF; --ink-2:rgba(234,242,255,.74); --muted:rgba(234,242,255,.52); --faint:rgba(234,242,255,.5);
+  --line:rgba(138,207,255,.12); --line-2:rgba(138,207,255,.22);
+  --paper:#F3F7FC; --paper-ink:#0A1530; --paper-ink-2:#45546E; --paper-line:rgba(10,21,48,.12);
+  --display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --body:"IBM Plex Sans Arabic","Readex Pro",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.65,0,.35,1);
+  --wrap:1320px; --gutter:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:18px;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video,svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--cyan);color:var(--navy)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:fixed;top:-80px;right:16px;z-index:200;background:var(--cyan);color:var(--navy);padding:10px 18px;border-radius:999px;font-weight:600}
+.skip:focus{top:14px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.grain{position:fixed;inset:0;z-index:150;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- type ---------- */
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.015em;text-wrap:balance}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-size:15px;font-weight:500;letter-spacing:0;color:var(--cyan)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+.eyebrow .ix{direction:ltr;color:var(--faint);letter-spacing:.2em;font-size:11px}
+.h-sec{font-size:clamp(32px,4.2vw,68px);line-height:1.18;letter-spacing:-.02em;margin-top:20px}
+.h-sec .soft{color:rgba(234,242,255,.55)}
+.lead{font-size:clamp(18px,1.55vw,23px);color:var(--ink-2);max-width:54ch;line-height:1.85;text-wrap:pretty}
+.sec{padding-block:clamp(110px,13vw,190px);position:relative}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding-inline:28px 10px;border-radius:999px;font-weight:500;font-size:16px;transition:background-color .35s var(--ease),color .35s,border-color .35s,transform .25s var(--ease),box-shadow .35s}
+.btn .chip{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;transition:transform .45s var(--ease)}
+.btn .chip svg{width:17px;height:17px}
+.btn:hover .chip{transform:translateX(-4px) rotate(0deg)}
+.btn:active{transform:scale(.97)}
+.btn-cyan{background:var(--cyan);color:var(--navy)}
+.btn-cyan .chip{background:var(--navy);color:var(--cyan)}
+.btn-cyan:hover{background:#7ADAF7;box-shadow:0 10px 40px -10px rgba(69,200,241,.6)}
+.btn-glass{padding-inline:26px;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn-glass:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4)}
+.btn-dark{background:var(--paper-ink);color:#fff}
+.btn-dark .chip{background:var(--cyan);color:var(--navy)}
+.btn-dark:hover{background:var(--royal)}
+.link-arrow{display:inline-flex;align-items:center;gap:10px;color:var(--cyan);font-weight:500}
+.link-arrow svg{width:18px;height:18px;transition:transform .4s var(--ease)}
+.link-arrow:hover svg{transform:translateX(-5px)}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;inset-inline:0;top:0;z-index:100;transition:transform .5s var(--ease)}
+.hdr-bar{position:relative;transition:padding .45s var(--ease),background-color .45s,border-color .45s,backdrop-filter .45s;padding-block:22px;border-bottom:1px solid transparent}
+.hdr.scrolled .hdr-bar{padding-block:12px;background:rgba(5,11,26,.58);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border-bottom-color:rgba(138,207,255,.10);box-shadow:0 10px 40px -20px rgba(0,0,0,.6)}
+.hdr.hide{transform:translateY(-110%)}
+.hdr-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.logo{display:inline-flex;align-items:center;gap:11px;justify-self:start;color:#fff}
+.logo-mark{width:36px;height:36px}
+.logo-img{height:44px;width:auto;object-fit:contain;transition:height .45s var(--ease)}
+.hdr.scrolled .logo-img{height:36px}
+.logo-fallback{display:inline-flex;align-items:center;gap:11px}
+.logo-fallback[hidden]{display:none}
+.logo-word{font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:.16em;direction:ltr;line-height:1}
+.logo-word small{display:block;font-size:11px;letter-spacing:.32em;font-weight:400;opacity:.6;margin-top:4px}
+.nav{display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.nav a{position:relative;padding:9px 18px;border-radius:999px;font-size:15px;color:rgba(234,242,255,.78);transition:color .25s,background-color .25s}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.hdr-tools{display:flex;align-items:center;gap:8px;justify-self:end}
+.lang{height:44px;min-width:44px;padding-inline:12px;display:grid;place-items:center;border-radius:999px;font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.08em;border:1px solid rgba(255,255,255,.14);transition:border-color .25s,background-color .25s}
+.lang:hover{border-color:var(--cyan);background:rgba(69,200,241,.08)}
+.hdr .btn{height:46px;font-size:15px;padding-inline:22px 7px}
+.hdr .btn .chip{width:32px;height:32px}
+.menu-btn{display:none;width:46px;height:46px;border-radius:50%;place-items:center;border:1px solid rgba(255,255,255,.16)}
+.menu-btn svg{width:20px;height:20px}
+.progress{position:absolute;bottom:-1px;right:0;height:2px;width:100%;transform-origin:right;transform:scaleX(0);background:linear-gradient(to left,var(--cyan),var(--royal));opacity:0;transition:opacity .4s}
+.hdr.scrolled .progress{opacity:1}
+
+.mnav{position:fixed;inset:0;z-index:90;visibility:hidden}
+.mnav.open{visibility:visible}
+.mnav-bg{position:absolute;inset:0;background:rgba(5,11,26,.7);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);opacity:0;transition:opacity .5s var(--ease)}
+.mnav.open .mnav-bg{opacity:1}
+.mnav-panel{position:absolute;top:88px;inset-inline:16px;padding:14px;border-radius:24px;background:rgba(11,21,48,.92);border:1px solid var(--line-2);opacity:0;transform:translateY(-14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.mnav.open .mnav-panel{opacity:1;transform:none}
+.mnav-panel a{display:flex;justify-content:space-between;align-items:center;padding:16px 14px;border-radius:14px;font-family:var(--display);font-size:22px}
+.mnav-panel a:hover{background:rgba(255,255,255,.05)}
+.mnav-panel a span{font-size:12px;color:var(--faint);direction:ltr}
+.mnav-panel .btn{width:100%;justify-content:space-between;margin-top:10px;font-size:17px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:-4% -4% -4% -4%;z-index:-2;will-change:transform}
+.hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(60% 55% at 50% 50%,rgba(5,11,26,.72) 0%,rgba(5,11,26,.35) 60%,rgba(5,11,26,.15) 100%),
+  linear-gradient(to top,var(--navy) 0%,rgba(5,11,26,0) 36%),
+  linear-gradient(to bottom,rgba(5,11,26,.65) 0%,rgba(5,11,26,0) 24%)}
+.hero-body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:150px;padding-bottom:40px}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;align-self:center;padding:7px 16px 7px 8px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;color:var(--ink-2)}
+.hero-tag b{font-weight:500;font-size:12px;color:var(--navy);background:var(--cyan);padding:3px 10px;border-radius:999px}
+.hero h1{font-size:clamp(36px,5vw,84px);line-height:1.18;font-weight:500;letter-spacing:-.02em;margin-top:28px}
+.hero h1 .ln{display:block;white-space:nowrap}
+.hero h1 .accent{color:var(--cyan)}
+.w{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.35em);animation:wIn 1.1s var(--ease) forwards}
+@keyframes wIn{to{opacity:1;filter:blur(0);transform:none}}
+.hero-sub{margin-top:26px;font-size:clamp(17px,1.4vw,21px);color:var(--ink-2);max-width:44ch;line-height:1.8;margin-inline:auto}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:44px}
+.rise{opacity:0;transform:translateY(24px);animation:rise 1s var(--ease) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:24px;padding-bottom:34px}
+.cities{display:flex;gap:26px;font-size:15px;color:var(--muted)}
+.cities span{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.cities i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;color:var(--faint);letter-spacing:.12em}
+.scroll-cue span{width:1px;height:46px;background:linear-gradient(var(--cyan),transparent);position:relative;overflow:hidden}
+.scroll-cue span::after{content:"";position:absolute;inset:0;background:#fff;transform:translateY(-100%);animation:cue 2.2s var(--ease-io) infinite}
+@keyframes cue{to{transform:translateY(100%)}}
+.layers{justify-self:end;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;border-radius:999px;background:rgba(5,11,26,.45);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:14px}
+.layers small{color:var(--faint)}
+.layer-slot{position:relative;height:28px;overflow:hidden;min-width:9.5em}
+.layer-slot span{position:absolute;inset-inline-start:0;top:0;line-height:28px;font-family:var(--display);font-weight:500;color:#fff;white-space:nowrap;transition:transform .7s var(--ease),opacity .7s}
+.layer-dots{display:flex;gap:5px;direction:ltr}
+.layer-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);transition:background-color .4s,width .4s var(--ease)}
+.layer-dots i.on{background:var(--cyan);width:18px;border-radius:4px}
+
+/* ---------- partners ---------- */
+.partners{padding-block:54px 70px;border-block:1px solid var(--line);background:var(--navy)}
+.partners-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.partners-head p{color:var(--muted);font-size:15px}
+.marquee{direction:ltr;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee+.marquee{margin-top:10px}
+.track{display:flex;width:max-content;will-change:transform}
+.brand{font-family:var(--display);font-weight:500;font-size:clamp(20px,2vw,28px);letter-spacing:-.01em;color:rgba(234,242,255,.55);padding:10px clamp(22px,2.6vw,40px);white-space:nowrap;transition:color .3s;display:flex;align-items:center;gap:clamp(22px,2.6vw,40px)}
+.brand::after{content:"";width:5px;height:5px;border-radius:50%;background:rgba(69,200,241,.4)}
+.brand:hover{color:#fff}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(40px);filter:blur(8px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none;filter:none}
+.rv-img{clip-path:inset(18% 0 0 0 round 28px);transition:clip-path 1.4s var(--ease)}
+.rv-img.in{clip-path:inset(0 0 0 0 round 28px)}
+
+/* ---------- about ---------- */
+.about{background:var(--paper);color:var(--paper-ink)}
+.about .eyebrow{color:var(--royal)}
+.about .eyebrow .ix{color:rgba(10,21,48,.35)}
+.about-head{text-align:center;display:flex;flex-direction:column;align-items:center}
+.manifesto{font-family:var(--display);font-size:clamp(22px,2.6vw,40px);line-height:1.65;font-weight:400;letter-spacing:-.01em;margin-top:28px;max-width:34ch;margin-inline:auto}
+.manifesto .mw{opacity:.14;transition:opacity .25s linear}
+.manifesto .mw.hl{color:var(--royal)}
+.about-grid{display:flex;flex-direction:column;align-items:center;gap:clamp(56px,7vw,96px);margin-top:clamp(56px,7vw,90px)}
+.about-side{text-align:center;display:flex;flex-direction:column;align-items:center;width:100%}
+.collage{position:relative;width:100%;aspect-ratio:16/7.2}
+.collage figure{position:absolute;overflow:hidden;border-radius:28px;background:#d8e2ee}
+.collage figure img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.collage .c1{inset:0 0 0 34%}
+.collage .c2{width:calc(34% - 16px);top:0;bottom:0;left:0}
+.collage .badge{position:absolute;top:24px;inset-inline-start:24px;z-index:2;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--paper-ink);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px}
+.collage .badge i{width:7px;height:7px;border-radius:50%;background:#22C55E}
+.about-side p{color:var(--paper-ink-2);font-size:clamp(18px,1.55vw,22px);max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;margin-top:56px;border-block:1px solid var(--paper-line)}
+.stat{padding:34px 16px 30px;text-align:center}
+.stat+.stat{border-inline-start:1px solid var(--paper-line)}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(36px,3.6vw,56px);line-height:1;letter-spacing:-.03em;color:var(--paper-ink)}
+.stat b sup{font-size:.4em;color:var(--royal);vertical-align:top;margin-inline-start:4px}
+.stat > span{display:block;margin-top:12px;font-size:15px;color:var(--paper-ink-2)}
+
+/* ---------- solutions (sticky stack) ---------- */
+.sol-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(50px,6vw,80px)}
+.stack{position:relative}
+.scard{position:sticky;top:calc(96px + var(--i) * 16px);height:min(78vh,700px);min-height:520px;margin-bottom:6vh;border-radius:32px;overflow:hidden;background:var(--card);border:1px solid var(--line-2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);transform-origin:center top;will-change:transform;box-shadow:0 -30px 60px -30px rgba(0,0,0,.7)}
+.scard:last-child{margin-bottom:0}
+.scard-copy{position:relative;padding:clamp(30px,4vw,60px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.scard-n{display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-size:14px;color:var(--muted)}
+.scard-n b{direction:ltr;font-weight:400;font-size:15px;letter-spacing:.2em;color:var(--cyan)}
+.scard h3{font-size:clamp(28px,2.8vw,44px);line-height:1.2;letter-spacing:-.01em}
+.scard p{color:var(--ink-2);margin-top:18px;font-size:18px;max-width:40ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:26px}
+.chips li{font-size:14px;padding:8px 15px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink);background:rgba(255,255,255,.03)}
+.scard-media{position:relative;overflow:hidden}
+.scard-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.scard:hover .scard-media img{transform:scale(1.13)}
+.scard-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,var(--card) 0%,rgba(11,21,48,0) 30%),linear-gradient(to top,rgba(5,11,26,.5),transparent 50%)}
+.scard-media .tag{position:absolute;z-index:2;bottom:24px;left:24px;direction:ltr;font-family:var(--display);font-size:clamp(36px,4.4vw,68px);font-weight:600;line-height:.85;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55);letter-spacing:-.03em}
+
+/* ---------- journey ---------- */
+.journey{background:var(--navy-2);border-block:1px solid var(--line);overflow:hidden}
+.j-head{max-width:880px}
+.steps{list-style:none;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(70px,8vw,110px);padding-top:56px}
+.steps-line{position:absolute;top:0;inset-inline:0;height:1px;background:var(--line-2)}
+.steps-line i{position:absolute;inset:0;transform-origin:right;transform:scaleX(0);background:linear-gradient(to left,var(--cyan),var(--royal));box-shadow:0 0 18px rgba(69,200,241,.7)}
+.step{position:relative}
+.step::before{content:"";position:absolute;top:-62px;right:0;width:13px;height:13px;border-radius:50%;background:var(--navy-2);border:1px solid var(--line-2);transition:background-color .5s,border-color .5s,box-shadow .5s}
+.step.lit::before{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 0 6px rgba(69,200,241,.16),0 0 22px var(--cyan)}
+.step-n{font-family:var(--display);font-weight:300;font-size:clamp(44px,4vw,64px);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(138,207,255,.35);direction:ltr;text-align:right;transition:color .6s,-webkit-text-stroke-color .6s}
+.step.lit .step-n{color:rgba(69,200,241,.12);-webkit-text-stroke-color:var(--cyan)}
+.step h3{font-size:clamp(21px,1.7vw,26px);margin-top:16px}
+.step p{color:var(--ink-2);margin-top:12px;font-size:16px}
+
+/* ---------- values (bento) ---------- */
+.values-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:clamp(50px,6vw,80px)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(250px,auto);gap:16px}
+.vcard{--mx:50%;--my:50%;position:relative;overflow:hidden;border-radius:28px;border:1px solid var(--line);background:var(--card);padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:26px;transition:border-color .4s,transform .6s var(--ease)}
+.vcard::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(69,200,241,.14),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
+.vcard:hover{border-color:var(--line-2)}
+.vcard:hover::before{opacity:1}
+.vcard .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(69,200,241,.1);color:var(--cyan);border:1px solid rgba(69,200,241,.2)}
+.vcard .ico svg{width:24px;height:24px}
+.vcard h3{font-size:clamp(20px,1.6vw,24px);line-height:1.35}
+.vcard p{color:var(--ink-2);margin-top:10px;font-size:16px;max-width:38ch}
+.v1{grid-column:span 4;grid-row:span 2;padding:0;justify-content:flex-end}
+.v1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.v1:hover img{transform:scale(1.05)}
+.v1::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,11,26,.95) 8%,rgba(5,11,26,.35) 55%,rgba(5,11,26,.1))}
+.v1 .in-copy{position:relative;z-index:2;padding:clamp(28px,3.4vw,48px)}
+.v1 h3{font-size:clamp(24px,2.3vw,34px)}
+.v2,.v3{grid-column:span 2}
+.v4,.v5{grid-column:span 3}
+.v5{background:linear-gradient(135deg,var(--royal),var(--blue) 60%,var(--cyan));border-color:transparent}
+.v5 p{color:rgba(255,255,255,.86)}
+.v5 .ico{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)}
+.iso{display:flex;gap:8px;direction:ltr;justify-content:flex-end}
+.iso span{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.1em;padding:6px 12px;border-radius:8px;border:1px solid var(--line-2);color:var(--sky)}
+
+/* ---------- vision ---------- */
+.vision{position:relative;min-height:115vh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.vision-bg{position:absolute;inset:-12% 0;z-index:-2;will-change:transform}
+.vision-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.vision::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to left,rgba(5,11,26,.96) 0%,rgba(5,11,26,.82) 45%,rgba(5,11,26,.45) 100%),linear-gradient(to bottom,var(--navy) 0%,transparent 18%,transparent 82%,var(--navy) 100%)}
+.vision-num{position:absolute;left:-1vw;bottom:4vh;z-index:-1;direction:ltr;font-family:var(--display);font-weight:700;font-size:clamp(120px,20vw,320px);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(69,200,241,.28);pointer-events:none;user-select:none;will-change:transform}
+.vision blockquote{font-family:var(--display);font-size:clamp(22px,2.4vw,38px);line-height:1.7;font-weight:400;max-width:20ch;margin-top:34px;text-wrap:pretty}
+.vision blockquote .q{color:var(--cyan)}
+.vision-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,5vw,80px);align-items:center}
+.vision-portrait{display:none;position:relative;width:clamp(260px,26vw,400px);aspect-ratio:4/5;border-radius:32px;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.vision-portrait.ok{display:block}
+.vision-portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.vision-portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,11,26,.55),transparent 45%)}
+.vision figcaption{margin-top:36px;display:flex;align-items:center;gap:14px;color:var(--ink-2);font-size:16px}
+.vision figcaption::before{content:"";width:40px;height:1px;background:var(--cyan)}
+
+/* ---------- offices ---------- */
+.off-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto;gap:16px;margin-top:clamp(50px,6vw,80px)}
+.office{position:relative;overflow:hidden;border-radius:28px;min-height:300px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3vw,40px);isolation:isolate}
+.office img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
+.office:hover img{transform:scale(1.05)}
+.office::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(5,11,26,.95) 0%,rgba(5,11,26,.4) 55%,rgba(5,11,26,.1) 100%)}
+.office.hq{grid-row:span 2;min-height:620px}
+.office.plain{background:radial-gradient(120% 120% at 100% 0%,#12305f,var(--card) 60%)}
+.office.plain::after{display:none}
+.office.plain::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(138,207,255,.22) 1px,transparent 1.4px);background-size:18px 18px;-webkit-mask-image:radial-gradient(80% 80% at 80% 20%,#000,transparent);mask-image:radial-gradient(80% 80% at 80% 20%,#000,transparent)}
+.office .lbl{font-size:13px;color:var(--cyan);display:flex;align-items:center;gap:8px}
+.office .lbl i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.office h3{font-size:clamp(26px,2.2vw,36px);line-height:1.2;margin-top:8px}
+.office.hq h3{font-size:clamp(32px,3vw,48px)}
+.office address{font-style:normal;color:var(--ink-2);margin-top:12px;font-size:16px;max-width:40ch}
+.contact-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--card)}
+.cb{padding:28px clamp(20px,2.4vw,34px);border-inline-start:1px solid var(--line)}
+.cb:first-child{border-inline-start:0}
+.cb dt{font-size:13px;color:var(--muted)}
+.cb dd{margin-top:8px;font-size:17px;line-height:1.7}
+.cb a{transition:color .25s}
+.cb a:hover{color:var(--cyan)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-top:8px}
+.status i{width:7px;height:7px;border-radius:50%;background:#7C8AA0}
+.status.open i{background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+
+/* ---------- cta ---------- */
+.cta{padding-bottom:clamp(110px,13vw,190px)}
+.cta-box{position:relative;overflow:hidden;border-radius:40px;padding:clamp(44px,7vw,110px);background:linear-gradient(120deg,var(--royal) 0%,var(--blue) 55%,var(--cyan) 100%);isolation:isolate}
+.cta-box::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(70% 90% at 85% 40%,#000,transparent);mask-image:radial-gradient(70% 90% at 85% 40%,#000,transparent)}
+.cta-ring{position:absolute;z-index:-1;left:-12%;top:50%;width:min(60vw,720px);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 0 0 60px rgba(255,255,255,.04),inset 0 0 0 140px rgba(255,255,255,.03)}
+.cta h2{font-size:clamp(32px,3.8vw,60px);line-height:1.2;letter-spacing:-.02em;max-width:16ch}
+.cta p{margin-top:22px;font-size:clamp(17px,1.4vw,20px);color:rgba(255,255,255,.88);max-width:50ch}
+.cta .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-white .chip{background:var(--navy);color:#fff}
+.btn-white:hover{background:var(--navy);color:#fff}
+.btn-white:hover .chip{background:var(--cyan);color:var(--navy)}
+.btn-line{padding-inline:26px;border:1px solid rgba(255,255,255,.55);color:#fff}
+.btn-line:hover{background:rgba(255,255,255,.12)}
+
+/* ---------- footer ---------- */
+.ftr{border-top:1px solid var(--line);padding-block:90px 34px;color:var(--muted);font-size:15px}
+.ftr-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:36px}
+.ftr h2{font-size:14px;color:#fff;font-weight:500;margin-bottom:18px}
+.ftr ul{list-style:none;display:grid;gap:11px}
+.ftr a{transition:color .25s}
+.ftr a:hover{color:var(--cyan)}
+.ftr .logo{margin-bottom:22px}
+.ftr-big{font-family:var(--display);font-weight:600;font-size:clamp(56px,10vw,160px);line-height:.8;letter-spacing:-.04em;direction:ltr;text-align:center;margin-top:80px;color:transparent;-webkit-text-stroke:1px rgba(138,207,255,.16);user-select:none}
+.ftr-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);font-size:14px}
+.social{display:flex;gap:8px}
+.social a{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line-2)}
+.social a:hover{border-color:var(--cyan)}
+.social svg{width:16px;height:16px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .nav{display:none}
+  .hdr-row{grid-template-columns:auto auto;justify-content:space-between}
+  .menu-btn{display:grid}
+  .scard{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 38%;height:auto;min-height:0;max-height:none}
+  .scard-media{order:2;min-height:220px}
+  .scard-media::after{background:linear-gradient(to bottom,var(--card) 0%,rgba(11,21,48,0) 35%)}
+  .ftr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ftr-grid>div:first-child{grid-column:1/-1}
+  .contact-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cb:nth-child(3){border-inline-start:0}
+  .cb:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:900px){
+  .vision-grid{grid-template-columns:1fr}
+  .vision-portrait{width:min(100%,360px)}
+  .collage{aspect-ratio:auto;height:auto;display:grid;grid-template-columns:1fr;gap:14px}
+  .collage figure{position:relative;inset:auto!important;width:100%!important;height:auto}
+  .collage .c1{aspect-ratio:4/3}
+  .collage .c2{aspect-ratio:16/10}
+  .collage figure img{position:absolute;inset:0}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(3){border-inline-start:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--paper-line)}
+  .hdr-tools .btn{display:none}
+  .hero::before{background:linear-gradient(to top,var(--navy) 6%,rgba(5,11,26,.78) 48%,rgba(5,11,26,.45) 100%)}
+  .hero-media video,.hero-media img{object-position:30% 30%}
+  .hero-foot{grid-template-columns:1fr;justify-items:center}
+  .cities{justify-content:center}
+  .scroll-cue{display:none}
+  .layers{justify-self:center}
+  .about-grid,.values-head{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:60px}
+  .steps-line{display:none}
+  .step::before{display:none}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v1{grid-column:1/-1;grid-row:auto;min-height:440px}
+  .v2,.v3,.v4,.v5{grid-column:span 1}
+  .off-grid{grid-template-columns:1fr}
+  .office.hq{grid-row:auto;min-height:460px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .hero h1 .ln{white-space:normal}
+  .hero h1{font-size:clamp(32px,9vw,40px)}
+  .hero-cta .btn{width:100%;justify-content:center}
+  .hero-cta{width:100%}
+  .manifesto{font-size:clamp(21px,5.8vw,26px)}
+  .h-sec{font-size:clamp(30px,8.4vw,38px)}
+  .stat{padding:24px 8px}
+  .scard h3{font-size:clamp(26px,7.4vw,32px)}
+  .hero-tag{font-size:13px}
+  .cities{gap:16px;flex-wrap:wrap}
+  .layers{width:100%;justify-content:space-between}
+  .scard{top:calc(84px + var(--i) * 10px);border-radius:24px}
+  .scard p{font-size:16px}
+  .steps{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr}
+  .v2,.v3,.v4,.v5{grid-column:auto}
+  .stats{grid-template-columns:1fr 1fr}
+  .collage{aspect-ratio:1/1.15}
+  .contact-bar{grid-template-columns:1fr}
+  .cb{border-inline-start:0!important;border-top:1px solid var(--line)}
+  .cb:first-child{border-top:0}
+  .ftr-grid{grid-template-columns:1fr 1fr}
+  .cta-box{border-radius:28px}
+  .btn{height:54px}
+}
+/* hero must fit the first screen on short viewports */
+@media (max-height:800px) and (min-width:641px){
+  .hero-body{padding-top:112px;padding-bottom:24px}
+  .hero h1{margin-top:20px}
+  .hero-sub{margin-top:18px}
+  .hero-cta{margin-top:28px}
+  .hero-foot{padding-bottom:22px}
+  .scroll-cue span{height:30px}
+}
+@media (max-height:680px) and (min-width:641px){
+  .hero-tag{display:none}
+  .hero-body{padding-top:96px}
+  .hero h1{margin-top:0}
+}
+@media (max-width:640px){
+  .hero-body{padding-top:108px;padding-bottom:20px}
+  .hero h1{margin-top:22px}
+  .hero-sub{margin-top:18px;font-size:16.5px;line-height:1.75}
+  .hero-cta{margin-top:28px;gap:10px}
+  .hero-foot{padding-bottom:20px;gap:14px}
+}
+@media (max-width:640px) and (max-height:760px){
+  .hero-body{padding-top:92px}
+  .hero-tag{font-size:12px;padding-block:5px}
+  .hero h1{margin-top:16px;font-size:clamp(30px,8.4vw,34px)}
+  .hero-sub{font-size:15.5px;margin-top:14px}
+  .hero-cta{margin-top:22px}
+  .hero-cta .btn{height:50px}
+  .hero-cta .btn .chip{width:34px;height:34px}
+  .cities{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .w,.rise,.rv{opacity:1!important;filter:none!important;transform:none!important}
+  .rv-img{clip-path:none!important}
+  .manifesto .mw{opacity:1!important}
+}
+</style>
+</head>
+<body style="background:#050B1A;color:#EAF2FF">
+<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#main">تخطّ إلى المحتوى</a>
+
+<!-- ================= Header ================= -->
+<header class="hdr" id="hdr">
+  <div class="hdr-bar">
+    <div class="wrap hdr-row">
+      <a href="https://nexis.sa/" class="logo" aria-label="نيكسس السعودية، الصفحة الرئيسية">
+        <img class="logo-img" src="https://nexis.sa/images/logo.png" alt="NEXIS SAUDIA" width="180" height="44" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden><svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 2 36 11v18L20 38 4 29V11z" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/><path d="M12 28V12l16 16V12" stroke="#45C8F1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo-word">NEXIS<small>SAUDIA</small></span></span>
+      </a>
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <a href="https://nexis.sa/services">الخدمات</a>
+        <a href="https://nexis.sa/solutions">الحلول</a>
+        <a href="https://nexis.sa/about">من نحن</a>
+        <a href="https://nexis.sa/blogs">المدونات</a>
+        <a href="https://nexis.sa/events">الأحداث</a>
+      </nav>
+      <div class="hdr-tools">
+        <a class="lang" href="https://nexis.sa/lang/en" lang="en" aria-label="English version">EN</a>
+        <a class="btn btn-cyan" href="https://nexis.sa/contact-us">تواصل معنا<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+        <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mnav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h11"/></svg>
+        </button>
+      </div>
+    </div>
+    <span class="progress" id="progress" aria-hidden="true"></span>
+  </div>
+</header>
+
+<div class="mnav" id="mnav">
+  <div class="mnav-bg" data-close></div>
+  <nav class="mnav-panel" aria-label="قائمة الجوال">
+    <a href="https://nexis.sa/services">الخدمات <span>01</span></a>
+    <a href="https://nexis.sa/solutions">الحلول <span>02</span></a>
+    <a href="https://nexis.sa/about">من نحن <span>03</span></a>
+    <a href="https://nexis.sa/blogs">المدونات <span>04</span></a>
+    <a href="https://nexis.sa/events">الأحداث <span>05</span></a>
+    <a class="btn btn-cyan" href="https://nexis.sa/contact-us">تواصل معنا<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+  </nav>
+</div>
+
+<main id="main">
+<!-- ================= Hero ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-media" id="heroMedia" aria-hidden="true">
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto"
+      poster="https://images.unsplash.com/photo-1775519520461-6b6e068d9250?w=1800&q=70&auto=format&fit=crop">
+      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260423_084718_72a17915-4964-4059-afcd-22d59399b72e.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="wrap hero-body">
+    <span class="hero-tag rise" style="animation-delay:.15s"><b>جديد</b>حلول أمن الذكاء الاصطناعي للمؤسسات السعودية</span>
+    <h1 id="hero-title">
+      <span class="ln" data-words>تأمين الذكاء الاصطناعي</span>
+      <span class="ln accent" data-words>والعصر الرقمي</span>
+    </h1>
+    <p class="hero-sub rise" style="animation-delay:1s">نبني البنية التحتية، ونحميها، وننقلها إلى السحابة والذكاء الاصطناعي، في منظومة واحدة يديرها فريق سعودي معتمد.</p>
+    <div class="hero-cta rise" style="animation-delay:1.15s">
+      <a class="btn btn-cyan" href="https://nexis.sa/solutions">استكشف الحلول<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+      <a class="btn btn-glass" href="https://nexis.sa/contact-us">تحدّث مع فريقنا</a>
+    </div>
+  </div>
+  <div class="wrap hero-foot rise" style="animation-delay:1.35s">
+    <div class="cities" aria-label="مكاتبنا"><span><i></i>جدة، المقر الرئيسي</span><span><i></i>الرياض</span><span><i></i>الدمام</span></div>
+    <div class="scroll-cue" aria-hidden="true"><span></span>مرّر</div>
+    <div class="layers" aria-label="خطوط التحكم الخمسة">
+      <small>طبقة الحماية</small>
+      <div class="layer-slot" id="layerSlot"></div>
+      <div class="layer-dots" id="layerDots" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Partners ================= -->
+<section class="partners" aria-labelledby="pt-t">
+  <div class="wrap partners-head">
+    <span class="eyebrow" id="pt-t">في شراكة مع</span>
+    <p>نتعاون مع قادة الصناعة لتقديم حلول تقنية عالمية المستوى</p>
+  </div>
+  <div class="marquee"><div class="track" id="trackA"></div></div>
+  <div class="marquee"><div class="track" id="trackB"></div></div>
+</section>
+
+<!-- ================= About ================= -->
+<section class="sec about" aria-labelledby="ab-t">
+  <div class="wrap">
+    <div class="about-head"><span class="eyebrow" id="ab-t">من نحن <span class="ix">01</span></span>
+    <p class="manifesto" id="manifesto">نيكسس السعودية شركة رائدة في تكامل أنظمة تقنية المعلومات، ملتزمة بتمكين مؤسسات *آمنة* و*مرنة* و*متحولة رقمياً* عبر المملكة، على أساس متين من البنية التحتية والأمن السيبراني والسحابة.</p></div>
+    <div class="about-grid">
+      <div class="about-side rv">
+        <p>جهة واحدة مسؤولة عن مشروعك من أول تقييم إلى آخر يوم تشغيل. خبراء معتمدون يعملون وفق معايير ISO ومنهجيات PMP، بفهم عميق للقطاعات ومتطلبات الامتثال الوطنية والدولية.</p>
+        <div class="stats">
+          <div class="stat"><b><span data-count="5">0</span></b><span>مجالات تقنية متكاملة</span></div>
+          <div class="stat"><b style="direction:ltr"><span data-count="30">0</span><sup>+</sup></b><span>شريك تقني عالمي</span></div>
+          <div class="stat"><b><span data-count="3">0</span></b><span>مكاتب في جدة والرياض والدمام</span></div>
+          <div class="stat"><b class="ltr" style="font-size:clamp(26px,2.4vw,36px);padding-block:.3em">ISO·PMP</b><span>معايير الجودة وإدارة المشاريع</span></div>
+        </div>
+      </div>
+      <div class="collage rv">
+        <span class="badge"><i></i>فريق سعودي معتمد</span>
+        <figure class="c1"><img data-par="0.12" src="https://images.pexels.com/photos/8939049/pexels-photo-8939049.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="شابان سعوديان يعملان معاً على حاسوب محمول في مكتب حديث" loading="lazy"></figure>
+        <figure class="c2"><img data-par="-0.1" src="https://images.pexels.com/photos/7984742/pexels-photo-7984742.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="شاب سعودي يعمل على حاسوبه في مكتب حديث" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Solutions ================= -->
+<section class="sec" id="solutions" aria-labelledby="cs-t">
+  <div class="wrap">
+    <div class="sol-head">
+      <div>
+        <span class="eyebrow">خطوط التحكم <span class="ix">02</span></span>
+        <h2 id="cs-t" class="h-sec rv">خمسة خطوط تحكم.<br><span class="soft">درع واحد.</span></h2>
+      </div>
+      <div class="rv">
+        <p class="lead">حلول تكنولوجية شاملة عبر خمسة مجالات أساسية، كل طبقة تعمل وحدها وتحمي التي تليها.</p>
+        <a class="link-arrow" style="margin-top:22px" href="https://nexis.sa/solutions">كل الحلول<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="stack" id="stack"></div>
+  </div>
+</section>
+
+<!-- ================= Journey ================= -->
+<section class="sec journey" aria-labelledby="jr-t">
+  <div class="wrap">
+    <div class="j-head">
+      <span class="eyebrow">منهجيتنا <span class="ix">03</span></span>
+      <h2 id="jr-t" class="h-sec rv">من التصميم<br><span class="soft">إلى التسليم.</span></h2>
+      <p class="lead rv" style="margin-top:24px">جهة واحدة مسؤولة عن كل مرحلة، فلا فجوات بين من يخطط ومن ينفّذ ومن يشغّل.</p>
+    </div>
+    <ol class="steps" id="steps">
+      <span class="steps-line" aria-hidden="true"><i id="stepsLine"></i></span>
+      <li class="step rv"><div class="step-n">01</div><h3>تقييم</h3><p>نفهم بيئتك الحالية ومتطلبات الامتثال الوطنية والدولية قبل أي توصية.</p></li>
+      <li class="step rv"><div class="step-n">02</div><h3>تصميم</h3><p>معمارية تجمع البنية التحتية والأمن والسحابة في خطة واحدة متماسكة.</p></li>
+      <li class="step rv"><div class="step-n">03</div><h3>تنفيذ</h3><p>فرق معتمدة تنفّذ وفق منهجيات إدارة المشاريع ومعايير الجودة.</p></li>
+      <li class="step rv"><div class="step-n">04</div><h3>تشغيل ودعم</h3><p>خدمات مُدارة وتدريب ودعم تقني بأولوية استجابة بعد التسليم.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= Values ================= -->
+<section class="sec" aria-labelledby="vl-t">
+  <div class="wrap">
+    <div class="values-head">
+      <div>
+        <span class="eyebrow">قيمنا <span class="ix">04</span></span>
+        <h2 id="vl-t" class="h-sec rv">مبادئ تقود<br><span class="soft">كل مشروع.</span></h2>
+      </div>
+      <p class="lead rv">المبادئ التي توجّه مهمتنا وتقود نجاح عملائنا، من أول اجتماع إلى آخر سطر في تقرير التسليم.</p>
+    </div>
+    <div class="bento">
+      <article class="vcard v1 rv">
+        <img src="https://images.pexels.com/photos/8939106/pexels-photo-8939106.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="رجل أعمال سعودي يناقش مشروعاً في مكتب حديث" loading="lazy">
+        <div class="in-copy"><h3>حلول متكاملة،<br>من التصميم إلى التسليم</h3><p>نصمّم وننفّذ ونشغّل بأنفسنا، فتتعامل مع شريك واحد يتحمّل النتيجة كاملة.</p></div>
+      </article>
+      <article class="vcard v2 rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div><h3>قيمة أعلى، تكلفة أقل</h3><p>تعظيم العائد من كل استثمار تقني مع ضبط التكاليف.</p></div></article>
+      <article class="vcard v3 rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 22l5-3 5 3-1.5-9.5"/></svg></span><div><h3>خبرة معتمدة</h3><p>مدفوعة بالخبراء المعتمدين والخبرة الصناعية الطويلة.</p></div></article>
+      <article class="vcard v4 rv"><div class="iso"><span>ISO</span><span>PMP</span></div><div><h3>جودة معتمدة</h3><p>التركيز على رضا العملاء من خلال تسليم عالي الجودة، وفق معايير ISO ومنهجيات PMP.</p></div></article>
+      <article class="vcard v5 rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h3>فهم القطاعات والامتثال</h3><p>فهم عميق للصناعات الرئيسية، ومتوافق مع الامتثال الوطني والدولي.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Vision 2030 ================= -->
+<section class="vision" aria-labelledby="vs-t">
+  <div class="vision-bg" id="visionBg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1699023654953-ce7fd12741fb?w=2200&q=70&auto=format&fit=crop" alt="" loading="lazy"></div>
+  <span class="vision-num" id="visionNum" aria-hidden="true">2030</span>
+  <div class="wrap">
+    <span class="eyebrow" id="vs-t">قيادة رؤية 2030 إلى الأمام <span class="ix">05</span></span>
+    <div class="vision-grid">
+    <figure class="rv">
+      <blockquote><span class="q">«</span>نحن نملك كل العوامل التي تمكننا من تحقيق أهدافنا معاً، ولا عذر لأحد منا في أن نبقى في مكاننا، أو أن نتراجع لا قدر الله<span class="q">»</span></blockquote>
+      <figcaption>ولي العهد الأمير محمد بن سلمان</figcaption>
+    </figure>
+    <!-- صورة ولي العهد من موقع نيكسس. إن تعذّر تحميلها يختفي الإطار تلقائياً -->
+    <div class="vision-portrait rv"><img src="https://nexis.sa/images/MBS.png" alt="صاحب السمو الملكي الأمير محمد بن سلمان، ولي العهد" onload="this.parentElement.classList.add('ok')" onerror="this.parentElement.remove()"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Offices ================= -->
+<section class="sec" aria-labelledby="cv-t">
+  <div class="wrap">
+    <span class="eyebrow">مكاتبنا <span class="ix">06</span></span>
+    <h2 id="cv-t" class="h-sec rv">تشرّف<br><span class="soft">بزيارتنا.</span></h2>
+    <div class="off-grid">
+      <article class="office hq rv">
+        <img src="https://images.unsplash.com/photo-1699954669485-812988f5c2db?w=1800&q=70&auto=format&fit=crop" alt="واجهة جدة البحرية وأبراجها على كورنيش الشاطئ" loading="lazy">
+        <span class="lbl"><i></i>المقر الرئيسي</span>
+        <h3>جدة</h3>
+        <address>شارع الأمير سعود الفيصل، برج المكمل، الخالدية، جدة<br>ص.ب: 48238 جدة 21572</address>
+        <a class="link-arrow" style="margin-top:22px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B1%D8%AC+%D8%A7%D9%84%D9%85%D9%83%D9%85%D9%84+%D8%AC%D8%AF%D8%A9">عرض على خرائط قوقل<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      </article>
+      <article class="office rv">
+        <img src="https://images.unsplash.com/photo-1713676299194-19b63b1d1e9c?w=1400&q=70&auto=format&fit=crop" alt="مبنى مكاتب حديث في الرياض" loading="lazy">
+        <span class="lbl"><i></i>فرع</span>
+        <h3>الرياض</h3>
+        <address>العليا، طريق الملك فهد</address>
+      </article>
+      <article class="office plain rv">
+        <span class="lbl"><i></i>فرع</span>
+        <h3>الدمام</h3>
+        <address>العزيزية، طريق الخليج</address>
+      </article>
+    </div>
+    <dl class="contact-bar rv">
+      <div class="cb"><dt>الهاتف</dt><dd><a href="tel:+966126543666" class="ltr">+966 12 654 3666</a></dd></div>
+      <div class="cb"><dt>الاستفسارات العامة</dt><dd><a href="mailto:info@nexis.sa" class="ltr">info@nexis.sa</a></dd></div>
+      <div class="cb"><dt>الدعم التقني</dt><dd><a href="mailto:support@nexis.sa" class="ltr">support@nexis.sa</a></dd></div>
+      <div class="cb"><dt>ساعات العمل</dt><dd>الأحد – الخميس، 8:30 ص – 5:30 م<br><span class="status" id="status"><i></i><span>…</span></span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta" aria-labelledby="ct-t">
+  <div class="wrap">
+    <div class="cta-box rv">
+      <span class="cta-ring" aria-hidden="true"></span>
+      <h2 id="ct-t">مستعد لتحويل عملك؟</h2>
+      <p>انضم إلى مئات المنظمات التي تثق في نيكسس السعودية لتقديم حلول تكنولوجية مبتكرة تقود النمو والنجاح في العصر الرقمي.</p>
+      <div class="row">
+        <a class="btn btn-white" href="https://nexis.sa/contact-us">ابدأ رحلتك<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+        <a class="btn btn-line" href="tel:+966126543666">اتصل بنا مباشرة</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= Footer ================= -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        <a href="https://nexis.sa/" class="logo" aria-label="نيكسس السعودية">
+          <img class="logo-img" src="https://nexis.sa/images/logo.png" alt="NEXIS SAUDIA" width="180" height="44" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="logo-fallback" hidden><svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 2 36 11v18L20 38 4 29V11z" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/><path d="M12 28V12l16 16V12" stroke="#45C8F1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo-word">NEXIS<small>SAUDIA</small></span></span>
+        </a>
+        <p>جدة، الرياض، الدمام، المملكة العربية السعودية</p>
+        <p style="margin-top:8px"><a href="mailto:info@nexis.sa" class="ltr">info@nexis.sa</a></p>
+        <p><a href="tel:+966126543666" class="ltr">+966 12 654 3666</a></p>
+      </div>
+      <div><h2>الخدمات</h2><ul>
+        <li><a href="https://nexis.sa/services#cybersecurityCompliance">خدمات الأمن السيبراني</a></li>
+        <li><a href="https://nexis.sa/services#cloudServices">الخدمات السحابية</a></li>
+        <li><a href="https://nexis.sa/services#networkServices">خدمات الشبكة</a></li>
+        <li><a href="https://nexis.sa/services#professionalServices">الخدمات المهنية والاستشارية</a></li></ul></div>
+      <div><h2>الحلول</h2><ul>
+        <li><a href="https://nexis.sa/solutions#dataCenterSolutions">حلول مراكز البيانات</a></li>
+        <li><a href="https://nexis.sa/solutions#enterpriseNetworking">الشبكات المؤسسية</a></li>
+        <li><a href="https://nexis.sa/solutions#networkSecurity">أمن الشبكة</a></li>
+        <li><a href="https://nexis.sa/solutions#emergingTechnologies">التقنيات الناشئة والابتكار</a></li>
+        <li><a href="https://nexis.sa/solutions#cybersecurity">الأمن السيبراني</a></li></ul></div>
+      <div><h2>الشركة</h2><ul>
+        <li><a href="https://nexis.sa/about">من نحن</a></li>
+        <li><a href="https://nexis.sa/about#mission">الرسالة والرؤية</a></li>
+        <li><a href="https://nexis.sa/about#certifications">الشهادات</a></li>
+        <li><a href="https://nexis.sa/jobs">الوظائف</a></li>
+        <li><a href="https://nexis.sa/contact-us">تواصل معنا</a></li></ul></div>
+      <div><h2>قانوني</h2><ul>
+        <li><a href="https://nexis.sa/privacy-policy">سياسة الخصوصية</a></li>
+        <li><a href="https://nexis.sa/terms-conditions">الشروط والأحكام</a></li>
+        <li><a href="https://nexis.sa/cookie-policy">سياسة ملفات تعريف الارتباط</a></li></ul></div>
+    </div>
+    <div class="ftr-big" aria-hidden="true">NEXIS</div>
+    <div class="ftr-bottom">
+      <span>حقوق الطبع والنشر © <span id="yr">2026</span> شركة نيكسس السعودية. جميع الحقوق محفوظة.</span>
+      <div class="social">
+        <a href="#" aria-label="صفحة لينكد إن"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm7 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4 0 4.75 2.6 4.75 6v5.55h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6v4.98h-4z"/></svg></a>
+        <a href="#" aria-label="صفحة إكس"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 3h3.1l-6.8 7.8L21.8 21h-6.3l-4.9-6.4L5 21H1.9l7.3-8.3L1.5 3h6.4l4.4 5.9zm-1.1 16.2h1.7L6.9 4.7H5.1z"/></svg></a>
+        <a href="#" aria-label="قناة يوتيوب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg></a>
+        <a href="mailto:info@nexis.sa" aria-label="البريد الإلكتروني"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s,c){return (c||document).querySelector(s)}, $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  $('#yr').textContent = new Date().getFullYear();
+  var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+
+  /* hero headline: word-by-word blur-in */
+  var d = .3;
+  $$('[data-words]').forEach(function(el){
+    var words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map(function(w){ var s='<span class="w" style="animation-delay:'+d.toFixed(2)+'s">'+w+'</span>'; d+=.12; return s; }).join(' ');
+  });
+
+  /* hero video safety */
+  var v = $('#heroVideo');
+  if(v){ v.muted = true; var p = v.play && v.play(); if(p && p.catch) p.catch(function(){}); if(reduce){ v.pause(); } }
+
+  /* layer ticker in hero */
+  var L = ['البنية التحتية','الأمن السيبراني','السحابة','الرقمنة','الذكاء الاصطناعي'];
+  var slot = $('#layerSlot'), dots = $('#layerDots'), li = 0;
+  L.forEach(function(t,i){ var s=document.createElement('span'); s.textContent=t; s.style.transform='translateY('+(i?100:0)+'%)'; s.style.opacity=i?0:1; slot.appendChild(s); dots.appendChild(document.createElement('i')); });
+  function tick(){
+    var sp = slot.children, ds = dots.children, prev = (li-1+L.length)%L.length;
+    for(var i=0;i<sp.length;i++){ sp[i].style.transform = i===li?'translateY(0)':(i===prev?'translateY(-100%)':'translateY(100%)'); sp[i].style.opacity = i===li?1:0; ds[i].classList.toggle('on', i===li); }
+    li = (li+1)%L.length;
+  }
+  tick(); if(!reduce) setInterval(tick, 2600);
+
+  /* partners marquee, speed reacts to scroll */
+  var A = ['Microsoft','Google Cloud','Zscaler','Trellix','Trend Micro','Kaspersky','Thales','ServiceNow','Red Hat','Veeam','Rubrik','Pure Storage','Riverbed','SolarWinds','Proofpoint'];
+  var B = ['OPSWAT','OneTrust','Saviynt','Seclore','Ivanti','Nexthink','LogRhythm','Hikvision','Logitech','Leviton','Nexans','Zoom','SAS','OpenText','Sangfor'];
+  function fill(id,arr){ var t=$('#'+id), h=''; arr.concat(arr).forEach(function(n,i){ h+='<span class="brand" lang="en"'+(i>=arr.length?' aria-hidden="true"':'')+'>'+n+'</span>'; }); t.innerHTML=h; return t; }
+  var tA = fill('trackA',A), tB = fill('trackB',B), mx = 0, boost = 0;
+
+  /* solutions stack */
+  var D = [
+    {t:'البنية التحتية', en:'INFRA', d:'الأساس الذي يقوم عليه كل شيء: شبكات ومراكز بيانات واتصالات تعمل بموثوقية عالية.', c:['الشبكات المؤسسية','مراكز البيانات','الاتصالات الموحدة','إدارة المباني الذكية'], h:'https://nexis.sa/solutions#dataCenterSolutions', img:'https://images.pexels.com/photos/17323801/pexels-photo-17323801/free-photo-of-network-rack.jpeg?auto=compress&cs=tinysrgb&w=1400', alt:'رف شبكات بإضاءة زرقاء داخل غرفة خوادم'},
+    {t:'الأمن السيبراني', en:'CYBER', d:'حلول أمنية شاملة ترصد التهديدات وتتعامل معها، وتُبقي مؤسستك متوافقة مع الأطر التنظيمية.', c:['مركز عمليات الأمن','إدارة التهديدات','أطر الامتثال','أمن الشبكة'], h:'https://nexis.sa/solutions#cybersecurity', img:'https://images.pexels.com/photos/5380642/pexels-photo-5380642.jpeg?auto=compress&cs=tinysrgb&w=1400', alt:'واجهة مراقبة أمنية تعرض بيانات الحماية الرقمية'},
+    {t:'السحابة', en:'CLOUD', d:'انتقال مدروس إلى السحابة وتشغيل مرن بين أكثر من مزوّد، دون انقطاع لأعمالك.', c:['استراتيجيات متعددة السحابة','خدمات الترحيل','التطبيقات السحابية الأصلية'], h:'https://nexis.sa/services#cloudServices', img:'https://images.unsplash.com/photo-1775519520461-6b6e068d9250?w=1400&q=70&auto=format&fit=crop', alt:'رفوف خوادم مليئة بالمكونات الإلكترونية بإضاءة زرقاء'},
+    {t:'الرقمنة', en:'DIGITAL', d:'تحويل الإجراءات الورقية والمتكررة إلى سير عمل رقمي واضح وقابل للقياس.', c:['التحول الرقمي','أتمتة سير العمل','أنظمة إدارة المستندات'], h:'https://nexis.sa/solutions#emergingTechnologies', img:'https://images.pexels.com/photos/8939105/pexels-photo-8939105.jpeg?auto=compress&cs=tinysrgb&w=1400', alt:'رجل أعمال سعودي يعمل على حاسوبه في مكتبه'},
+    {t:'الذكاء الاصطناعي', en:'AI', d:'حلول مدفوعة بالذكاء الاصطناعي تضيف التنبؤ والأتمتة الذكية إلى أعمالك، على بنية آمنة.', c:['حلول الذكاء الاصطناعي','تطبيقات التعلم الآلي','الأتمتة الذكية'], h:'https://nexis.sa/solutions#emergingTechnologies', img:'https://images.pexels.com/photos/8939042/pexels-photo-8939042.jpeg?auto=compress&cs=tinysrgb&w=1400', alt:'شاب سعودي يعمل على حاسوب محمول في مكتب'},
+    {t:'الخدمات المهنية', en:'SERVICES', d:'خبرة تغطي كل المجالات السابقة، من الاستشارة الأولى إلى التشغيل اليومي.', c:['استشارات خبيرة','خدمات مُدارة','تدريب','استشارات استراتيجية'], h:'https://nexis.sa/services#professionalServices', img:'https://images.pexels.com/photos/7984490/pexels-photo-7984490.jpeg?auto=compress&cs=tinysrgb&w=1400', alt:'رجلا أعمال يتصافحان بعد اتفاق شراكة'}
+  ];
+  var stack = $('#stack');
+  stack.innerHTML = D.map(function(x,i){
+    return '<article class="scard" style="--i:'+i+'"><div class="scard-copy"><div><div class="scard-n"><span>خط التحكم</span><b>0'+(i+1)+' / 0'+D.length+'</b></div></div>'+
+      '<div><h3>'+x.t+'</h3><p>'+x.d+'</p><ul class="chips">'+x.c.map(function(c){return '<li>'+c+'</li>';}).join('')+'</ul></div>'+
+      '<a class="link-arrow" href="'+x.h+'">تفاصيل '+x.t+arrow+'</a></div>'+
+      '<div class="scard-media"><img src="'+x.img+'" alt="'+x.alt+'" loading="lazy"><span class="tag">'+x.en+'</span></div></article>';
+  }).join('');
+  var cards = $$('.scard', stack);
+
+  /* manifesto words */
+  var man = $('#manifesto');
+  man.innerHTML = man.textContent.trim().split(/\s+/).map(function(w){
+    var hl = /^\*.*\*/.test(w) || /\*$/.test(w.replace(/[،.]/g,'')); var clean = w.replace(/\*/g,'');
+    return '<span class="mw'+(w.indexOf('*')>-1?' hl':'')+'">'+clean+'</span>';
+  }).join(' ');
+  // multi-word highlight "*متحولة رقمياً*"
+  var mws = $$('.mw', man), on=false;
+  mws.forEach(function(s,i){ var raw = s.className.indexOf('hl')>-1; });
+  (function(){ var src = 'نيكسس السعودية شركة رائدة في تكامل أنظمة تقنية المعلومات، ملتزمة بتمكين مؤسسات *آمنة* و*مرنة* و*متحولة رقمياً* عبر المملكة، على أساس متين من البنية التحتية والأمن السيبراني والسحابة.'.split(/\s+/), inside=false;
+    src.forEach(function(w,i){ var starts = w.indexOf('*')>-1; var cnt=(w.match(/\*/g)||[]).length; var hl = inside || starts; if(cnt%2===1) inside=!inside; mws[i] && mws[i].classList.toggle('hl', hl); });
+  })();
+
+  /* reveals */
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -12% 0px', threshold:.08});
+  $$('.rv').forEach(function(el,i){
+    var sib = el.parentElement ? $$(':scope > .rv', el.parentElement) : [];
+    var k = sib.indexOf(el); if(k>0) el.style.transitionDelay = Math.min(k*0.09,.45)+'s';
+    io.observe(el);
+  });
+  $$('.collage figure').forEach(function(f){ f.classList.add('rv-img'); io.observe(f); });
+
+  /* count-up */
+  var cio = new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var el=e.target, to=+el.dataset.count, t0=performance.now(), dur=reduce?1:1600; (function f(now){ var p=Math.min(1,(now-t0)/dur); el.textContent=Math.round(to*(1-Math.pow(1-p,4))); if(p<1) requestAnimationFrame(f); })(t0); cio.unobserve(el); }); }, {threshold:.6});
+  $$('[data-count]').forEach(function(el){ cio.observe(el); });
+
+  /* value cards spotlight */
+  $$('.vcard').forEach(function(c){ c.addEventListener('pointermove', function(e){ var r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); }); });
+
+  /* header + scroll engine */
+  var hdr = $('#hdr'), prog = $('#progress'), lastY = scrollY, heroMedia = $('#heroMedia'), visionBg = $('#visionBg'), visionNum = $('#visionNum'), vision = $('.vision'), steps = $('#steps'), stepsLine = $('#stepsLine'), stepEls = $$('.step'), pars = $$('[data-par]'), menuOpen=false;
+  function onScroll(){
+    var y = scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
+    hdr.classList.toggle('scrolled', y > 40);
+    if(!menuOpen) hdr.classList.toggle('hide', y > lastY && y > vh*0.9 && (y-lastY) > 2);
+    if(y < lastY - 2) hdr.classList.remove('hide');
+    boost = Math.min(6, Math.abs(y-lastY)*0.25);
+    lastY = y;
+    prog.style.transform = 'scaleX('+(max>0?y/max:0)+')';
+    if(reduce) return;
+    if(y < vh*1.2){ heroMedia.style.transform = 'translateY('+(y*0.3)+'px) scale('+(1+y/vh*0.08)+')'; }
+    // manifesto
+    var mr = man.getBoundingClientRect(), mp = Math.min(1, Math.max(0, (vh*0.85 - mr.top) / (mr.height + vh*0.35)));
+    var n = Math.floor(mp * mws.length * 1.05);
+    for(var i=0;i<mws.length;i++) mws[i].style.opacity = i < n ? 1 : .14;
+    // parallax images
+    pars.forEach(function(img){ var r=img.parentElement.getBoundingClientRect(); if(r.bottom<0||r.top>vh) return; var c=(r.top+r.height/2-vh/2); img.style.transform='translateY('+(-8+c*(+img.dataset.par)*-0.5)+'px)'; });
+    // stacking cards scale
+    for(var k=0;k<cards.length-1;k++){
+      var nx = cards[k+1].getBoundingClientRect(), cur = cards[k].getBoundingClientRect();
+      var pr = Math.min(1, Math.max(0, 1 - (nx.top - cur.top) / cur.height));
+      cards[k].style.transform = 'scale('+(1 - pr*0.06)+')';
+      cards[k].style.filter = 'brightness('+(1 - pr*0.45)+')';
+    }
+    // journey line
+    var sr = steps.getBoundingClientRect(), sp = Math.min(1, Math.max(0, (vh*0.75 - sr.top) / (sr.height*0.9)));
+    stepsLine.style.transform = 'scaleX('+sp+')';
+    stepEls.forEach(function(s,i){ s.classList.toggle('lit', sp >= i/stepEls.length + 0.02); });
+    // vision parallax
+    var vr = vision.getBoundingClientRect();
+    if(vr.bottom > 0 && vr.top < vh){ var vp = (vr.top + vr.height/2 - vh/2)/vh; visionBg.style.transform='translateY('+(vp*-80)+'px)'; visionNum.style.transform='translateX('+(vp*160)+'px)'; }
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  if(reduce){ mws.forEach(function(s){s.style.opacity=1}); stepEls.forEach(function(s){s.classList.add('lit')}); stepsLine.style.transform='scaleX(1)'; }
+
+  /* marquee loop */
+  var wA = 0, wB = 0;
+  function measure(){ wA = tA.scrollWidth/2; wB = tB.scrollWidth/2; }
+  measure(); addEventListener('resize', measure);
+  if(!reduce){ (function loop(){ mx += 0.45 + boost; boost *= 0.92; if(wA) tA.style.transform='translateX('+(-(mx%wA))+'px)'; if(wB) tB.style.transform='translateX('+((mx%wB)-wB)+'px)'; requestAnimationFrame(loop); })(); }
+
+  /* mobile menu */
+  var mnav = $('#mnav'), mb = $('#menuBtn');
+  function setMenu(o){ menuOpen=o; mnav.classList.toggle('open',o); mb.setAttribute('aria-expanded',o); mb.setAttribute('aria-label',o?'إغلاق القائمة':'فتح القائمة'); document.body.style.overflow=o?'hidden':''; if(o) hdr.classList.remove('hide'); }
+  mb.addEventListener('click', function(){ setMenu(!mnav.classList.contains('open')); });
+  mnav.addEventListener('click', function(e){ if(e.target.hasAttribute('data-close') || e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', function(e){ if(e.key==='Escape') setMenu(false); });
+
+  /* office status, Riyadh time */
+  (function(){
+    var el = $('#status');
+    function upd(){
+      var p = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+      var g = function(t){ return (p.find(function(x){return x.type===t;})||{}).value; };
+      var m = (+g('hour'))*60 + (+g('minute'));
+      var open = ['Sun','Mon','Tue','Wed','Thu'].indexOf(g('weekday'))>-1 && m>=510 && m<1050;
+      el.classList.toggle('open',open); el.lastElementChild.textContent = open ? 'مفتوح الآن' : 'مغلق الآن';
+    }
+    upd(); setInterval(upd, 60000);
+  })();
+})();
+</script>
+</body>
+</html>
