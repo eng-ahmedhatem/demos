@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أقصى الأعماق | رحلات غوص ودورات SSI في جدة</title>
+<meta name="claude:search" content="Arabic right-to-left homepage for a Red Sea dive center in Jeddah. Scrolling down feels like a dive: the water darkens, a depth counter rises, light ripples and bubbles fade. Sections cover dive trips, SSI courses and how the center manages them, first-time divers, the instructor team, safety, reviews, partnerships, FAQ and a seabed footer.">
+<meta name="description" content="أقصى الأعماق: مركز بحري في جدة ينظّم رحلات الغوص والأنشطة البحرية، ويرتّب دورات SSI مع مدربين معتمدين من اختيار الدورة حتى الشهادة.">
+<meta name="theme-color" content="#0a6874">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230a6874'/%3E%3Cpath d='M7 12.5c3.2-2.6 6.3-2.6 9.4 0s6.2 2.6 9.3 0 4.8-2 7.3-1.4' stroke='%23e8f1f2' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='29' r='5' fill='%23ff7a5c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/surface-poster.jpg">
+<style>
+/* =========================================================
+   0. BASE / TOKENS
+   ========================================================= */
+html,body{background:#0a6874}
+:root{
+  --surface:#0a6874;          /* 0m */
+  --abyss:#020c18;            /* 40m */
+  --ink:#e8f1f2;              /* main text on water */
+  --ink-2:rgba(232,241,242,.92);
+  --ink-3:rgba(232,241,242,.84);
+  --rule:rgba(232,241,242,.22);
+  --rule-2:rgba(232,241,242,.12);
+  --coral:#ff7a5c;            /* buttons & highlights only */
+  --coral-ink:#020c18;
+  --coral-text:#ffcfc2;       /* coral tint for small text on light water (AA) */
+  --sand:#d9c7a3;
+  --display:"El Messiri","Almarai",system-ui,sans-serif;
+  --body:"Almarai",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --gut:clamp(20px,5vw,72px);
+  --max:1320px;
+  --head-h:72px;
+  --r-lg:24px;--r-md:18px;--r-sm:12px;--r-pill:999px;
+  --card:rgba(2,20,34,.42);--card-2:rgba(2,16,30,.62);--card-line:rgba(232,241,242,.14);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{overflow-x:clip;scroll-padding-top:calc(var(--head-h) + 12px);-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--body);font-size:17px;line-height:1.75;color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--coral);color:var(--coral-ink)}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+a{color:inherit;text-underline-offset:.35em;text-decoration-thickness:1px}
+img,svg,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+html{scrollbar-color:rgba(232,241,242,.3) transparent}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.3;text-wrap:balance}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.wrap{padding-inline-end:max(var(--gut),110px)} /* room for the depth gauge on the left */
+.sec{position:relative;z-index:3;padding-block:clamp(64px,9vh,108px)}
+.num{font-family:var(--body);font-weight:700;font-size:13px;color:var(--coral-text);font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;padding:4px 12px;border-radius:var(--r-pill);border:1px solid rgba(255,122,92,.45);margin-bottom:16px;align-self:flex-start}
+.h2{font-size:clamp(32px,4.2vw,58px);margin-bottom:14px}
+.lead{font-size:clamp(16px,1.2vw,19px);color:var(--ink-2);max-width:50ch}
+.ph{color:var(--coral-text);font-weight:700;white-space:nowrap} /* [placeholder] marker */
+.cap{font-size:13px;color:var(--ink-3);margin-top:10px;display:flex;gap:8px;align-items:center}
+.cap::before{content:"";width:16px;height:1px;background:currentColor}
+
+/* =========================================================
+   1. AMBIENT WATER (caustics, bubbles, gauge)
+   ========================================================= */
+#caustics,#bubbles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#caustics{z-index:1;mix-blend-mode:screen;opacity:1;transition:opacity .6s}
+#bubbles{z-index:2}
+.gauge{position:fixed;z-index:30;left:clamp(14px,2.2vw,34px);top:50%;translate:0 -50%;display:flex;gap:14px;direction:ltr;pointer-events:none}
+.g-track{position:relative;width:2px;border-radius:2px;height:min(52vh,420px);background:var(--rule)}
+.g-fill{position:absolute;inset:0 0 auto 0;height:0;background:var(--ink)}
+.g-dot{position:absolute;left:0;top:0;width:11px;height:11px;translate:-5px -5px;border-radius:50%;background:var(--coral)}
+.g-read{display:flex;flex-direction:column;justify-content:center}
+.g-num{font-family:var(--display);font-size:clamp(34px,3.4vw,50px);line-height:1;font-variant-numeric:tabular-nums}
+.g-num small{font-family:var(--body);font-size:.36em;margin-inline-start:4px;color:var(--ink-3)}
+.g-lab{font-size:13px;color:var(--ink-2);direction:rtl;text-align:left;margin-top:6px}
+
+/* =========================================================
+   2. HEADER (section 1)
+   ========================================================= */
+.head{position:fixed;inset:0 0 auto;z-index:40;height:var(--head-h);display:flex;align-items:center;justify-content:space-between;gap:24px;padding-inline:var(--gut);transition:background-color .4s,border-color .4s;border-bottom:1px solid transparent}
+.head.solid{background:var(--water,#0a6874);border-color:var(--rule-2);box-shadow:0 8px 24px rgba(2,12,24,.25)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font-family:var(--display);font-weight:700;font-size:22px;line-height:1}
+.brand small{display:block;font-size:11px;color:var(--ink-3);letter-spacing:.08em;margin-top:4px;direction:ltr;text-align:right}
+.menu{display:flex;gap:28px;list-style:none}
+.menu a{text-decoration:none;font-size:15px;color:var(--ink-2);padding-block:6px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.menu a:hover{color:var(--ink);border-color:var(--coral)}
+.head-end{display:flex;align-items:center;gap:14px}
+.lang{font-size:14px;font-weight:700;text-decoration:none;padding:8px 14px;border-radius:var(--r-pill);border:1px solid var(--rule);direction:ltr;transition:border-color .2s}
+.lang:hover{border-color:var(--ink)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);align-items:center;justify-content:center}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:var(--r-pill);font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+.btn:active{transform:scale(.98)}
+.btn-coral{background:var(--coral);color:var(--coral-ink)}
+.btn-coral:hover{background:#ff9378}
+.btn-line{border:1px solid var(--ink-3);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--coral-ink)}
+.btn-sm{min-height:44px;padding:0 18px;font-size:15px}
+.arrow{width:18px;height:18px;flex:none;transition:transform .3s var(--ease)}
+a:hover>.arrow,button:hover>.arrow{transform:translateX(-4px)}
+.tlink{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--coral);padding-bottom:3px}
+.tlink:hover{color:var(--coral-text)}
+
+/* ---------- fixed actions ---------- */
+.wa{position:fixed;z-index:35;right:clamp(16px,2vw,28px);bottom:clamp(16px,3vh,28px);width:56px;height:56px;border-radius:50%;background:var(--ink);color:#0b3d3a;display:grid;place-items:center;transition:transform .25s}
+.wa:hover{transform:scale(1.06)}
+.wa svg{width:28px;height:28px}
+.dock{display:none}
+
+/* =========================================================
+   3. HERO (section 2, 0m)
+   ========================================================= */
+.hero{position:relative;z-index:3;height:230vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v-surface{transform-origin:50% 0%;transform:translateY(-9%) scale(1.2)}
+.v-under{opacity:0}
+.stage-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,52,64,.9) 0%,rgba(4,52,64,.5) 32%,transparent 55%),linear-gradient(270deg,rgba(4,40,52,.55),transparent 50%),linear-gradient(180deg,rgba(2,30,40,.45),transparent 22%)}
+.stage-water{position:absolute;inset:0;background:var(--surface);opacity:0}
+.hero-copy{position:absolute;inset:auto 0 0 0;z-index:2;padding-block:0 clamp(36px,8vh,84px)}
+.hero h1{font-size:clamp(38px,4.3vw,66px);margin-bottom:14px}
+.hero h1 span{display:block}
+.hero-sub{font-size:clamp(17px,1.4vw,20px);max-width:48ch;color:var(--ink)}
+.hero-copy .wrap-in{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.hero-row{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.cue{display:inline-flex;align-items:center;gap:12px;font-size:14px;color:var(--ink-2);text-decoration:none}
+.cue i{display:block;width:1px;height:40px;background:var(--rule);position:relative;overflow:hidden}
+.cue i::after{content:"";position:absolute;inset:0;background:var(--ink);animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+.under-line{position:absolute;inset:0;z-index:2;display:flex;align-items:center;opacity:0}
+.under-line p{font-family:var(--display);font-size:clamp(28px,4vw,58px);line-height:1.3;max-width:17ch}
+
+/* =========================================================
+   4. PATHS (section 3, 5m) — two unequal cards
+   ========================================================= */
+.paths-top{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:36px}
+.paths{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,2vw,24px);align-items:stretch}
+.path{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--card-line);isolation:isolate;display:flex;flex-direction:column}
+.path img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.path:hover img{transform:scale(1.04)}
+/* trips: full-bleed photo, text over a dark fade */
+.path-trips{min-height:clamp(520px,44vw,620px);justify-content:flex-end}
+.path-trips>img{position:absolute;inset:0;z-index:-2}
+.path-trips::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(2,24,36,.94) 0%,rgba(2,24,36,.7) 42%,rgba(2,24,36,.05) 72%)}
+/* training: photo on top, solid panel below */
+.path-train{background:var(--card-2)}
+.path-train figure{position:relative;height:clamp(210px,17vw,250px);overflow:hidden}
+.path-body{position:relative;padding:clamp(22px,2.4vw,32px)}
+.path-train .path-body{flex:1;display:flex;flex-direction:column}
+.p-kick{display:inline-block;align-self:flex-start;font-size:13px;font-weight:700;padding:5px 12px;border-radius:var(--r-pill);background:var(--coral);color:var(--coral-ink);margin-bottom:12px}
+.p-title{font-family:var(--display);font-size:clamp(28px,2.6vw,40px);line-height:1.2;margin-bottom:8px}
+.path-body>p{color:var(--ink-2);max-width:44ch;font-size:16px}
+.chips{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+.path-train .chips{margin-top:auto;padding-top:20px}
+.chips a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;padding:10px 14px;border-radius:var(--r-sm);background:rgba(232,241,242,.1);border:1px solid var(--card-line);text-decoration:none;font-weight:700;font-size:15px;transition:background-color .2s,color .2s,border-color .2s}
+.chips a:hover{background:var(--coral);border-color:var(--coral);color:var(--coral-ink)}
+.cap-on{position:absolute;top:14px;right:14px;z-index:2;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:var(--r-pill);background:rgba(2,20,32,.78);color:var(--ink)}
+
+/* =========================================================
+   5. TRIPS (section 4, 12m) — horizontal rail of cards
+   ========================================================= */
+.trips-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin-bottom:32px}
+.rail-ctrl{display:flex;gap:8px}
+.rnd{width:52px;height:52px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;transition:background-color .2s,border-color .2s,color .2s}
+.rnd:hover:not(:disabled){background:var(--ink);color:var(--coral-ink);border-color:var(--ink)}
+.rnd:disabled{opacity:.35;cursor:default}
+.rnd svg{width:20px;height:20px}
+.rail{display:flex;gap:clamp(14px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:var(--gut) max(var(--gut),110px);padding-block:4px 12px;overscroll-behavior-x:contain;scroll-padding-inline:var(--gut)}
+.rail::-webkit-scrollbar{display:none}
+.trip{flex:0 0 clamp(280px,26vw,350px);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--card-2);border:1px solid var(--card-line);border-radius:var(--r-lg);overflow:hidden;transition:transform .4s var(--ease),border-color .3s}
+.trip:hover{transform:translateY(-4px);border-color:rgba(232,241,242,.3)}
+.trip figure{position:relative;aspect-ratio:4/3;overflow:hidden}
+.trip img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.trip:hover img{transform:scale(1.05)}
+.t-body{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
+.trip h3{font-size:clamp(21px,1.6vw,24px);margin-bottom:10px}
+.t-meta{display:flex;flex-wrap:wrap;gap:6px}
+.t-meta>span{font-size:13px;padding:4px 10px;border-radius:var(--r-pill);background:rgba(232,241,242,.1);color:var(--ink)}
+.t-inc{font-size:14.5px;color:var(--ink-2);margin-top:12px;line-height:1.65}
+.t-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:16px}
+.t-inc{margin-bottom:16px}
+.t-foot{border-top:1px solid var(--card-line)}
+.price{font-size:14px;color:var(--ink-2)}
+.price b,.price .ph{font-size:16px}
+
+/* =========================================================
+   6. FIRST DIVE (section 5, 18m) — calm
+   ========================================================= */
+.first-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
+.first figure{position:relative;border-radius:var(--r-lg);overflow:hidden;height:100%;min-height:420px}
+.first figure img{width:100%;height:100%;object-fit:cover}
+.first .h2{font-weight:600}
+.offer{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:22px 0 26px;padding:14px 14px 14px 20px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--card-line)}
+.offer>span{color:var(--ink-2);font-size:15px}
+.offer .btn{margin-inline-start:auto}
+.qa{display:grid;gap:10px}
+.qa div{padding:16px 20px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--card-line)}
+.qa dt{font-weight:700;margin-bottom:4px}
+.qa dd{color:var(--ink-2);font-size:15.5px}
+
+/* =========================================================
+   7. SSI + HOW IT WORKS (section 6, 25m) — dense
+   ========================================================= */
+.ssi-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,3.5vw,56px);align-items:stretch}
+.ssi-intro{display:flex;flex-direction:column}
+.ssi-photo{position:relative;margin-top:24px;flex:1;min-height:260px;border-radius:var(--r-lg);overflow:hidden}
+.ssi-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.course-box{padding:clamp(18px,2vw,26px);border-radius:var(--r-lg);background:var(--card-2);border:1px solid var(--card-line)}
+.course-box h3{font-size:22px;margin-bottom:8px}
+.courses{list-style:none}
+.courses li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding-block:14px;border-top:1px solid var(--card-line)}
+.courses b{font-family:var(--display);font-size:clamp(19px,1.5vw,22px);font-weight:600}
+.courses span{display:block;font-size:13px;color:var(--ink-3);direction:ltr;text-align:right}
+.courses em{font-style:normal;font-size:13.5px;color:var(--ink-2);white-space:nowrap}
+.courses a{font-size:14px;font-weight:700;white-space:nowrap;text-decoration:none;padding:8px 14px;border-radius:var(--r-pill);border:1px solid var(--rule);transition:background-color .2s,color .2s,border-color .2s}
+.courses a:hover{background:var(--ink);color:var(--coral-ink);border-color:var(--ink)}
+.course-box .tlink{margin-top:14px}
+.how-title{font-size:clamp(26px,2.6vw,38px);margin:clamp(56px,8vh,88px) 0 24px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{position:relative;display:flex;flex-direction:column;padding:22px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--card-line);counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--coral);color:var(--coral-ink);font-weight:800;font-size:16px;margin-bottom:16px}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:41px;left:-15px;width:16px;height:2px;background:var(--rule)}
+.steps h3{font-size:clamp(19px,1.5vw,22px);margin-bottom:8px}
+.steps p{font-size:15px;color:var(--ink-2)}
+.steps .role{display:block;margin-top:auto;padding-top:14px;font-size:13.5px;color:var(--ink)}
+.steps .role{border-top:1px dashed var(--rule);margin-top:16px}
+.steps .role strong{color:var(--coral-text)}
+.watch{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:14px;padding:16px 20px;border-radius:var(--r-md);border:1px dashed var(--rule)}
+.watch p{font-weight:700;margin-inline-end:6px}
+.watch span{font-size:13.5px;padding:5px 12px;border-radius:var(--r-pill);background:rgba(232,241,242,.1)}
+.watch span:last-child{background:var(--coral);color:var(--coral-ink);font-weight:700}
+
+/* =========================================================
+   8. TEAM (section 7, 30m) — compact cards
+   ========================================================= */
+.team-top{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:28px}
+.team{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.member{padding:12px;border-radius:var(--r-lg);background:var(--card-2);border:1px solid var(--card-line);transition:border-color .3s}
+.member:hover{border-color:rgba(232,241,242,.3)}
+.shot{aspect-ratio:4/3;border-radius:var(--r-md);display:grid;place-items:center;align-content:center;gap:8px;text-align:center;padding:10px;font-size:12.5px;color:var(--ink-2);
+  background:radial-gradient(circle at 50% 38%,rgba(232,241,242,.12) 0 18%,transparent 19%),radial-gradient(ellipse at 50% 100%,rgba(232,241,242,.1) 0 34%,transparent 35%),#06283a}
+
+.m-body{padding:14px 8px 6px}
+.member h3{font-size:19px;font-weight:600;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tags span{font-size:12.5px;padding:3px 10px;border-radius:var(--r-pill);background:rgba(232,241,242,.1)}
+.m-lang{font-size:13.5px;color:var(--ink-2)}
+
+/* =========================================================
+   9. WHY + SAFETY (section 8, 33m)
+   ========================================================= */
+.why-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,3.5vw,56px);align-items:start}
+.why-photo{position:sticky;top:100px;border-radius:var(--r-lg);overflow:hidden}
+.why-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.why-photo .cap-on{top:auto;bottom:14px}
+.facts{list-style:none;margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:f}
+.facts li{counter-increment:f;padding:20px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--card-line)}
+.facts li:last-child{grid-column:1/-1}
+.facts li::before{content:counter(f,decimal-leading-zero);display:inline-block;font-size:12.5px;font-weight:700;color:var(--coral-text);padding:2px 10px;border-radius:var(--r-pill);border:1px solid rgba(255,122,92,.45);margin-bottom:12px}
+.facts h3{font-size:clamp(18px,1.4vw,21px);margin-bottom:6px;font-weight:600}
+.facts p{font-size:15px;color:var(--ink-2)}
+
+/* =========================================================
+   10. VOICES (section 9, 36m)
+   ========================================================= */
+.voices{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-top:32px}
+.v-big,.v-side figure{border-radius:var(--r-lg);background:var(--card-2);border:1px solid var(--card-line);padding:clamp(22px,2.6vw,36px)}
+.v-big{display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:linear-gradient(160deg,rgba(255,122,92,.14),rgba(2,18,32,.62) 55%)}
+.v-big blockquote{font-family:var(--display);font-size:clamp(26px,2.6vw,38px);line-height:1.4;font-weight:500}
+.v-big blockquote::before{content:"”";display:block;font-size:2.2em;line-height:.6;color:var(--coral);margin-bottom:10px}
+.v-side{display:grid;gap:14px}
+.v-side blockquote{font-size:17px;color:var(--ink-2)}
+.v-tag{display:inline-block;margin-top:14px;font-size:13px;padding:4px 12px;border-radius:var(--r-pill);background:rgba(232,241,242,.1);color:var(--ink)}
+.voices-band{margin-top:14px;position:relative;border-radius:var(--r-lg);overflow:hidden}
+.voices-band img{width:100%;height:clamp(200px,24vw,320px);object-fit:cover}
+
+/* =========================================================
+   11. PARTNERS STRIP (section 10, 38m)
+   ========================================================= */
+.strip{position:relative;z-index:3;padding-block:8px clamp(24px,4vh,40px)}
+.strip-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:18px 18px 18px clamp(20px,2.4vw,32px);border-radius:var(--r-lg);background:var(--coral);color:var(--coral-ink)}
+.strip p{font-family:var(--display);font-weight:600;font-size:clamp(19px,1.7vw,24px)}
+.btn-dark{background:var(--coral-ink);color:var(--ink)}
+.btn-dark:hover{background:#0b2a3e}
+
+/* =========================================================
+   12. FAQ (section 11, 39m)
+   ========================================================= */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,4vw,72px)}
+#faqList{display:grid;gap:10px}
+.faq details{border-radius:var(--r-md);background:var(--card);border:1px solid var(--card-line);transition:border-color .3s,background-color .3s}
+.faq details[open]{background:var(--card-2);border-color:rgba(232,241,242,.26)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 22px;font-weight:700;font-size:clamp(16px,1.2vw,18px)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{position:relative;width:30px;height:30px;flex:none;border-radius:50%;background:rgba(232,241,242,.1)}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;top:14px;left:9px;width:12px;height:2px;background:var(--ink);transition:transform .3s var(--ease)}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i{background:var(--coral)}
+.faq details[open] summary i::before,.faq details[open] summary i::after{background:var(--coral-ink)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq summary:hover{color:var(--coral-text)}
+.faq .ans{padding:0 22px 20px;color:var(--ink-2);max-width:62ch}
+
+/* =========================================================
+   13. FOOTER (section 12, 40m — seabed)
+   ========================================================= */
+.foot{position:relative;z-index:3;padding-top:clamp(64px,10vh,110px);overflow:hidden}
+.foot::before{content:"";position:absolute;inset:0 0 auto;height:60%;background:radial-gradient(60% 80% at 50% 0%,rgba(120,170,170,.08),transparent 70%);pointer-events:none}
+.bottom-line{font-family:var(--display);font-size:clamp(40px,6vw,92px);line-height:1.1;margin-bottom:10px}
+.foot-lead{color:var(--ink-2);margin-bottom:36px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);position:relative;z-index:2}
+.foot-grid>div:not(.map){padding:22px;border-radius:var(--r-lg);background:var(--card);border:1px solid var(--card-line)}
+.foot h4{font-family:var(--display);font-size:19px;font-weight:600;margin-bottom:12px}
+.foot ul{list-style:none;display:grid;gap:9px;font-size:15px;color:var(--ink-2)}
+.foot ul a{text-decoration:none}
+.foot ul a:hover{color:var(--ink);text-decoration:underline}
+.map{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--card-line);background:#03182a}
+.map svg{width:100%;height:auto}
+.map .cap{padding:10px 16px 14px;margin:0}
+.social{display:flex;gap:8px;margin-top:16px}
+.social a{width:44px;height:44px;border-radius:50%;background:rgba(232,241,242,.1);display:grid;place-items:center;transition:background-color .2s,color .2s}
+.social a:hover{background:var(--ink);color:var(--coral-ink)}
+.social svg{width:19px;height:19px}
+.seabed{position:relative;margin-top:-30px;height:clamp(200px,26vw,340px)}
+.seabed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 55%);mask-image:linear-gradient(180deg,transparent,#000 55%)}
+.legal{position:relative;z-index:2;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:22px 28px;font-size:13px;color:var(--ink-2)}
+.legal nav{display:flex;gap:20px;flex-wrap:wrap}
+
+/* =========================================================
+   14. MOBILE MENU + RESPONSIVE
+   ========================================================= */
+.sheet{position:fixed;inset:0;z-index:60;background:#06384a;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:var(--gut);visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+.sheet.open{visibility:visible;opacity:1}
+.sheet a{font-family:var(--display);font-size:32px;text-decoration:none;padding-block:6px;border-bottom:1px solid var(--rule-2)}
+.sheet .close{position:absolute;top:14px;left:var(--gut)}
+
+@media (max-width:1100px){
+  .menu{gap:18px}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps li::after{display:none}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  :root{--head-h:64px}
+  .wrap{padding-inline-end:var(--gut)}
+  .sec{padding-block:56px}
+  .menu,.head-end .btn{display:none}
+  .menu-btn{display:inline-flex}
+  .gauge{left:auto;right:auto;top:calc(var(--head-h) + 10px);left:var(--gut);translate:none;padding:4px 12px;border-radius:var(--r-pill);background:rgba(2,24,36,.7)}
+  .g-track{display:none}
+  .g-num{font-size:20px}
+  .g-lab{display:none}
+  .wa{display:none}
+  .dock{display:flex;position:fixed;z-index:35;inset:auto 0 0 0;gap:10px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:var(--water,#0a6874);border-top:1px solid var(--rule-2)}
+  .dock .btn{flex:1}
+  .dock .wa-m{width:52px;min-height:50px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ink-3)}
+  .dock .wa-m svg{width:24px;height:24px}
+  body{padding-bottom:72px}
+  .hero-copy{padding-bottom:92px}
+  .proof{font-size:13px}
+  .v-surface{transform-origin:60% 60%;transform:scale(1.1)}
+  .hero-copy .wrap-in{flex-direction:column;align-items:stretch;gap:24px}
+  .hero h1 span{display:inline}
+  .hero h1 span+span::before{content:" "}
+  .paths,.first-grid,.ssi-grid,.why-grid,.voices,.faq-grid{grid-template-columns:minmax(0,1fr)}
+  .path-trips{min-height:500px}
+  .trips-top{grid-template-columns:minmax(0,1fr)}
+  .rail-ctrl{display:none}
+  .trip{flex-basis:80vw}
+  .rail{padding-inline:var(--gut)}
+  .first figure{min-height:0;height:auto;aspect-ratio:4/3}
+  .ssi-photo{flex:none;aspect-ratio:16/10;min-height:0}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .why-photo{position:relative;top:0;order:-1}
+  .why-photo img{aspect-ratio:16/10}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .courses li{grid-template-columns:minmax(0,1fr) auto}
+  .courses em{grid-column:1;grid-row:2}
+  .courses a{grid-row:1/3;grid-column:2}
+  .offer{flex-direction:column;align-items:stretch;text-align:center;padding:14px}
+  .offer .btn{margin-inline-start:0}
+}
+@media (max-width:560px){
+  .team{grid-template-columns:minmax(0,1fr)}
+  .member{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px;align-items:center}
+  .shot{aspect-ratio:1}
+  .foot-grid{grid-template-columns:minmax(0,1fr)}
+  .chips{grid-template-columns:minmax(0,1fr)}
+  .strip-in{padding:20px}
+  .strip-in .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+/* lite mode: static gradient instead of animated water */
+html.lite body{background:linear-gradient(180deg,#0a6874 0%,#0a5a6e 18%,#08455e 40%,#06304a 62%,#041d32 82%,#020c18 100%)}
+html.lite #caustics,html.lite #bubbles{display:none}
+
+/* =========================================================
+   15. SELLING LAYER (logo, avatars, proof, stats, promises)
+   ========================================================= */
+.logo{flex:none}
+.av{display:inline-block;width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none}
+.av svg{width:100%;height:100%;display:block}
+.proof{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:14px;color:var(--ink)}
+.av-stack{display:flex}
+.av-stack .av{width:34px;height:34px;border:2px solid #0a5866;margin-inline-start:-10px}
+.av-stack .av:first-child{margin-inline-start:0}
+.stars{color:#ffc857;letter-spacing:1px}
+.proof b{font-family:var(--display);font-size:18px}
+.stats{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.stats li{padding:16px 20px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--card-line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stats b{font-family:var(--display);font-size:clamp(26px,2.4vw,34px);line-height:1}
+.stats span{font-size:14px;color:var(--ink-2)}
+.promises{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.promises li{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:7px 14px;border-radius:var(--r-pill);background:var(--card);border:1px solid var(--card-line)}
+.promises svg{width:16px;height:16px;color:var(--coral)}
+.badge{position:absolute;top:14px;left:14px;z-index:2;font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:var(--r-pill);background:var(--coral);color:var(--coral-ink)}
+.t-rate{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink-2);margin-bottom:6px}
+.price b{font-family:var(--display);font-size:24px;color:var(--ink);font-weight:700}
+.m-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.m-role{font-size:13px;color:var(--coral-text);margin:-6px 0 10px}
+.shot{position:relative;overflow:hidden;padding:0;background:#06283a}
+.shot svg{width:100%;height:100%;display:block}
+.who{display:flex;align-items:center;gap:12px;margin-top:18px}
+.who b{display:block;font-size:16px}
+.who small{display:block;font-size:13px;color:var(--ink-3)}
+.v-big .who .av{width:54px;height:54px}
+.demo-note{opacity:.85}
+.foot-cta{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.foot-cta .foot-lead{margin-bottom:0}
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats li{padding:14px 16px}
+}
+
+/* =========================================================
+   16. QUICK BOOKING BAR (top of section 3)
+   ========================================================= */
+.qbook{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr) auto;gap:10px;align-items:end;padding:14px;margin-bottom:clamp(40px,6vh,64px);border-radius:var(--r-lg);background:var(--card-2);border:1px solid var(--card-line);box-shadow:0 18px 40px rgba(2,12,24,.25)}
+.qbook label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--ink-2);padding-inline:4px}
+.qbook select,.qbook input{font:inherit;font-size:15px;font-weight:400;color:var(--ink);min-height:50px;padding:0 16px;border-radius:var(--r-sm);border:1px solid var(--card-line);background:rgba(232,241,242,.08);width:100%;color-scheme:dark}
+.qbook select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' stroke='%23e8f1f2' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px;background-position:left 14px center;padding-left:40px}
+.qbook select option{background:#06283a;color:var(--ink)}
+.qbook select:hover,.qbook input:hover{border-color:rgba(232,241,242,.32)}
+.qbook .btn{min-height:50px}
+.qbook-note{grid-column:1/-1;font-size:13px;color:var(--ink-2);padding-inline:4px;display:flex;gap:16px;flex-wrap:wrap}
+.qbook-note span{display:inline-flex;align-items:center;gap:6px}
+.qbook-note span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--coral)}
+.trip.pick{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral)}
+.map .pin-lab{font-size:12px}
+@media (max-width:900px){
+  .qbook{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .qbook label:first-child,.qbook .btn{grid-column:1/-1}
+}
+</style>
+
+</head>
+<body>
+<canvas id="caustics" aria-hidden="true"></canvas>
+<canvas id="bubbles" aria-hidden="true"></canvas>
+
+<!-- ======================= DEPTH GAUGE ======================= -->
+<div class="gauge" aria-hidden="true">
+  <div class="g-track"><div class="g-fill" id="gFill"></div><div class="g-dot" id="gDot"></div></div>
+  <div class="g-read"><div class="g-num"><span id="gNum">0</span><small>م</small></div><div class="g-lab" id="gLab">السطح</div></div>
+</div>
+
+<!-- ======================= 1. HEADER ======================= -->
+<header class="head" id="head">
+  <a class="brand" href="#top" aria-label="أقصى الأعماق، الصفحة الرئيسية">
+    <svg class="logo" width="42" height="42" viewBox="0 0 40 40" fill="none" aria-hidden="true"><defs><linearGradient id="lgH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d7f8b"/><stop offset="1" stop-color="#03182a"/></linearGradient></defs><rect x=".5" y=".5" width="39" height="39" rx="12" fill="url(#lgH)" stroke="rgba(232,241,242,.35)"/><path d="M7 12.5c3.2-2.6 6.3-2.6 9.4 0s6.2 2.6 9.3 0 4.8-2 7.3-1.4" stroke="#e8f1f2" stroke-width="2" stroke-linecap="round"/><path d="M20 17.5v9" stroke="#e8f1f2" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 4.2"/><circle cx="20" cy="30.5" r="3.4" fill="#ff7a5c"/></svg>
+    <span><b>أقصى الأعماق</b><small>MAX DEEP · JEDDAH</small></span>
+  </a>
+  <nav aria-label="القائمة الرئيسية">
+    <ul class="menu">
+      <li><a href="#trips">الرحلات</a></li>
+      <li><a href="#ssi">دورات SSI</a></li>
+      <li><a href="#team">المدربون</a></li>
+      <li><a href="/about/">عن المركز</a></li>
+      <li><a href="/company-profile/">الشراكات</a></li>
+    </ul>
+  </nav>
+  <div class="head-end">
+    <a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a>
+    <a class="btn btn-coral btn-sm" href="#trips">احجز الآن</a>
+    <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sheet">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="القائمة">
+  <button class="rnd close" id="sheetClose" aria-label="إغلاق القائمة"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <a href="#trips">الرحلات</a><a href="#ssi">دورات SSI</a><a href="#team">المدربون</a><a href="/about/">عن المركز</a><a href="/company-profile/">الشراكات</a>
+  <a href="/en/" lang="en" hreflang="en" style="font-family:var(--body);font-size:18px;border:0;margin-top:10px">English</a>
+</div>
+
+<main id="top">
+<!-- ======================= 2. HERO — 0m ======================= -->
+<section class="hero" id="surface" data-depth="0" data-label="السطح">
+  <div class="stage">
+    <video class="vid v-surface" id="vSurface" muted playsinline loop preload="auto" poster="media/surface-poster.jpg" aria-hidden="true"></video>
+    <video class="vid v-under" id="vUnder" muted playsinline loop preload="none" poster="media/underwater-poster.jpg" aria-hidden="true"></video>
+    <div class="stage-shade" id="shade"></div>
+    <div class="stage-water" id="stageWater"></div>
+    <div class="hero-copy wrap" id="heroCopy">
+      <h1><span>من اختيار المدرب حتى الشهادة،</span><span>نرتّب غوصتك كاملة</span></h1>
+      <div class="wrap-in"><p class="hero-sub">مركز بحري في جدة يختار لك مدرب SSI المناسب، ويتابع حجزك وتسجيلك وسلامتك خطوة بخطوة.</p>
+      <div class="hero-row">
+        <a class="btn btn-coral" href="#paths">اختر تجربتك
+          <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="cue" href="#paths"><i aria-hidden="true"></i>مرّر لتنزل معنا</a>
+      </div></div>
+      <div class="proof"><span class="av-stack" aria-hidden="true"><span class="av" data-av="4"></span><span class="av" data-av="5"></span><span class="av" data-av="6"></span><span class="av" data-av="7"></span></span><span><b>4.9</b> <span class="stars" aria-hidden="true">★★★★★</span> من 640 تقييم على خرائط جوجل</span></div>
+    </div>
+    <div class="under-line wrap" id="underLine" aria-hidden="true"><p>تحت السطح، كل متر له مدربه وبرنامجه.</p></div>
+  </div>
+</section>
+
+<!-- ======================= 3. PATHS — 5m ======================= -->
+<section class="sec" id="paths" data-depth="5" data-label="اختر مسارك">
+  <div class="wrap">
+    <div class="paths-top">
+      <div>
+        <div class="num">01</div>
+        <h2 class="h2 rv">من أين تحب أن تبدأ؟</h2>
+      </div>
+      <p class="lead rv">جئت لتستمتع بيوم في البحر، أو لتتعلّم وتحصل على شهادة؟ اختر الطريق، ونحن نرتّب الباقي.</p>
+    </div>
+    <form class="qbook" id="qbook" aria-label="حجز سريع">
+      <label>النشاط
+        <select id="qAct">
+          <option value="0">غوص على شعاب أبحر · من 450 ر.س</option>
+          <option value="1">رحلة جزيرة بياضة · من 350 ر.س</option>
+          <option value="2">سنوركل فوق الشعاب · من 220 ر.س</option>
+          <option value="3">غوص حطام ستافونوس · من 650 ر.س</option>
+          <option value="4">تأجير معدات الغوص · من 180 ر.س</option>
+          <option value="first">تجربة الغوص الأولى · من 399 ر.س</option>
+          <option value="ssi">دورة SSI</option>
+        </select>
+      </label>
+      <label>التاريخ<input type="date" id="qDate"></label>
+      <label>عدد الأشخاص
+        <select id="qPpl"><option>شخص واحد</option><option selected>شخصان</option><option>3 أشخاص</option><option>4 أشخاص</option><option>5 أشخاص</option><option>6 أشخاص</option></select>
+      </label>
+      <button class="btn btn-coral" type="submit">شوف المواعيد المتاحة</button>
+      <p class="qbook-note"><span>تأكيد خلال ساعة على واتساب</span><span>بدون دفع الآن</span><span>إلغاء مجاني قبل 48 ساعة</span></p>
+    </form>
+    <ul class="stats" aria-label="أرقام المركز">
+      <li><b>2016</b><span>سنة التأسيس في جدة</span></li>
+      <li><b>+3,200</b><span>غوصة نظّمناها</span></li>
+      <li><b>12</b><span>مدرب SSI معتمد</span></li>
+      <li><b>4.9</b><span>تقييم العملاء على جوجل</span></li>
+    </ul>
+    <div class="paths">
+      <article class="path path-trips">
+        <img src="img/aerial.jpg" alt="قوارب صغيرة راسية فوق شعاب مرجانية في مياه فيروزية صافية، تصوير من الأعلى" loading="lazy" width="1400" height="1750">
+        <span class="cap-on">شعاب أبحر الشمالية</span>
+        <div class="path-body">
+          <span class="p-kick">للمتعة والاستكشاف</span>
+          <h3 class="p-title">الرحلات والتجارب</h3>
+          <p>احجز مباشرة مع المركز، أو اطلب أن نرشّح لك مدربًا يناسب مستواك.</p>
+          <ul class="chips" aria-label="أنواع الرحلات">
+            <li><a href="#trips">رحلات الغوص <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+            <li><a href="#trips">رحلات الجزر <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+            <li><a href="#trips">الأنشطة البحرية <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+            <li><a href="#trips">تأجير المعدات <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="path path-train">
+        <figure><img src="img/trainA.jpg" alt="مجموعة غوّاصين بمعدات كاملة في مياه ضحلة يستمعون لتعليمات المدرب" loading="lazy" width="1400" height="1120"><figcaption class="cap-on">منطقة التدريب، شرم أبحر</figcaption></figure>
+        <div class="path-body">
+          <span class="p-kick">للتعلّم والشهادة</span>
+          <h3 class="p-title">التدريب والاعتماد SSI</h3>
+          <p>دورات معتمدة من SSI مع مدربين متخصصين، والمركز يتابع طلبك حتى تصدر شهادتك.</p>
+          <ul class="chips" aria-label="التدريب">
+            <li><a href="#ssi">الدورات <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+            <li><a href="#team">المدربون <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+            <li><a href="/books/">الكتب والمواد <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+            <li><a href="#how">خطوات التسجيل <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 4. TRIPS — 12m ======================= -->
+<section class="sec" id="trips" data-depth="12" data-label="التجارب">
+  <div class="wrap trips-top">
+    <div>
+      <div class="num">02</div>
+      <h2 class="h2 rv">الرحلات التي يعود لها الناس</h2>
+      <p class="lead rv">السعر يشمل ما هو مكتوب في البطاقة. اختر التاريخ وعدد المشاركين في الخطوة التالية.</p>
+      <ul class="promises"><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>إلغاء مجاني قبل 48 ساعة</li><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>المعدات مشمولة</li><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>مجموعات حتى 6 أشخاص</li><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>الدفع بمدى أو Apple Pay</li></ul>
+    </div>
+    <div class="rail-ctrl">
+      <button class="rnd" id="prev" aria-label="الرحلة السابقة"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 5l5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <button class="rnd" id="next" aria-label="الرحلة التالية"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12 5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="الرحلات، مرّر أفقيًا"></div>
+</section>
+
+<!-- ======================= 5. FIRST DIVE — 18m ======================= -->
+<section class="sec first" id="first" data-depth="18" data-label="أول غوصة">
+  <div class="wrap first-grid">
+    <figure>
+      <img src="img/trainB.jpg" alt="مدرب يشرح لمجموعة مبتدئين في الماء الضحل قبل أول نزول" loading="lazy" width="1400" height="934">
+      <figcaption class="cap-on">شاطئ التدريب، أبحر</figcaption>
+    </figure>
+    <div>
+      <div class="num">03</div>
+      <h2 class="h2 rv">أول مرة تغوص؟<br>هذا طبيعي.</h2>
+      <p class="lead">تجربة الغوص الأولى تبدأ في مياه ضحلة مع مدرب بجانبك طوال الوقت. لا تحتاج شهادة ولا خبرة سابقة.</p>
+      <div class="offer">
+        <a class="btn btn-coral" href="#trips">احجز تجربتك الأولى</a>
+        <span>من <b style="font-family:var(--display);font-size:22px;color:var(--ink)">399</b> ريال، لمدة 3 ساعات، والصور تحت الماء هدية</span>
+      </div>
+      <dl class="qa">
+        <div><dt>هل يجب أن أجيد السباحة؟</dt><dd>يكفي أن ترتاح في الماء، والمدرب معك طوال التجربة.</dd></div>
+        <div><dt>ما أقل سن؟</dt><dd>تبدأ تجارب الأطفال من 10 سنوات بموافقة ولي الأمر.</dd></div>
+        <div><dt>هل أحتاج فحصًا طبيًا؟</dt><dd>تملأ استبيانًا صحيًا قصيرًا، وبعض الحالات تحتاج موافقة طبيب.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 6. SSI + HOW — 25m ======================= -->
+<section class="sec" id="ssi" data-depth="25" data-label="برامج SSI" data-calm>
+  <div class="wrap">
+    <div class="ssi-grid">
+      <div class="ssi-intro">
+        <div class="num">04</div>
+        <h2 class="h2 rv" >التدريب مع المدرب، والمتابعة علينا</h2>
+        <p class="lead">برامج SSI من أول تجربة حتى المستوى الاحترافي. الأسعار تشمل المواد الرقمية ورسوم الشهادة.</p>
+        <figure class="ssi-photo">
+          <img src="img/sinai.jpg" alt="غوّاص يسبح بمحاذاة جدار مرجاني في مياه زرقاء عميقة" loading="lazy" width="1400" height="934">
+          <figcaption class="cap-on">جدار شعاب أبحر</figcaption>
+        </figure>
+      </div>
+      <div class="course-box">
+        <h3>دورات SSI</h3>
+        <ul class="courses">
+          <li><div><b>جرّب الغوص</b><span>Try Scuba</span></div><em>يوم واحد · 399 ر.س</em><a href="#first">التفاصيل</a></li>
+          <li><div><b>غوّاص المياه المفتوحة</b><span>Open Water Diver</span></div><em>4 أيام · 1,850 ر.س</em><a href="#how">التفاصيل</a></li>
+          <li><div><b>الغوّاص المتقدّم</b><span>Advanced Adventurer</span></div><em>3 أيام · 1,450 ر.س</em><a href="#how">التفاصيل</a></li>
+          <li><div><b>الضغط والإنقاذ</b><span>Stress &amp; Rescue</span></div><em>3 أيام · 1,650 ر.س</em><a href="#how">التفاصيل</a></li>
+          <li><div><b>مرشد الغوص</b><span>Dive Guide</span></div><em>6 أسابيع · 4,900 ر.س</em><a href="#how">التفاصيل</a></li>
+        </ul>
+        <p style="margin-top:16px"><a class="tlink" href="/courses/">كل دورات SSI والكتب <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a></p>
+      </div>
+    </div>
+
+    <h3 id="how" class="how-title rv">أربع خطوات، والمركز في كل واحدة منها</h3>
+    <ol class="steps">
+      <li><h3>اختر الدورة</h3><p>تراجع المتطلبات والمواعيد والسعر، وتختار مدربًا أو تطلب ترشيحًا.</p><span class="role"><strong>دور المركز:</strong> يتأكد من أهلية المدرب وتوفّر المقعد.</span></li>
+      <li><h3>يراجع المركز طلبك ويؤكده</h3><p>نراجع بياناتك ونثبّت الموعد قبل تحصيل كامل الرسوم.</p><span class="role"><strong>دور المركز:</strong> يؤكد الحجز ويرسل لك التعليمات.</span></li>
+      <li><h3>استكمل التسجيل على MySSI</h3><p>نرسل لك رابط MySSI الرسمي لإكمال ملفك والتوقيع.</p><span class="role"><strong>دور المركز:</strong> يتابع اكتمال التسجيل ويحفظ رقم طلبك.</span></li>
+      <li><h3>تدرّب واحصل على شهادتك</h3><p>تتدرّب مع مدربك، ثم يُستكمل اعتمادك لدى SSI.</p><span class="role"><strong>دور المركز:</strong> يتابع الاعتماد حتى تصدر الشهادة.</span></li>
+    </ol>
+    <div class="watch"><p>تتابع حالة طلبك في كل لحظة:</p><span>بانتظار المراجعة</span><span>تمت الموافقة</span><span>جارٍ التسجيل لدى SSI</span><span>مكتمل</span></div>
+  </div>
+</section>
+
+<!-- ======================= 7. TEAM — 30m ======================= -->
+<section class="sec" id="team" data-depth="30" data-label="المدربون">
+  <div class="wrap">
+    <div class="team-top">
+      <div><div class="num">05</div><h2 class="h2 rv" style="margin-bottom:0">الناس الذين ستغوص معهم</h2></div>
+      <a class="tlink" href="/instructors/">كل المدربين <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    </div>
+    <ul class="team" id="teamList"></ul>
+    <p style="margin-top:20px;font-size:14px;color:var(--ink-2)">الحجز يمر عبر المركز دائمًا، ونحن ننسّق مع المدرب.</p>
+  </div>
+</section>
+
+<!-- ======================= 8. WHY + SAFETY — 33m ======================= -->
+<section class="sec" id="safety" data-depth="33" data-label="السلامة" data-calm>
+  <div class="wrap why-grid">
+    <div>
+      <div class="num">06</div>
+      <h2 class="h2 rv">ما نفعله قبل أن تلمس الماء</h2>
+      <p class="lead">نعمل في جدة منذ 2016، وكل ما هنا تقدر تسأل عنه وتشوفه بنفسك قبل الرحلة.</p>
+      <ol class="facts">
+        <li><div><h3>مدربون معتمدون من SSI</h3><p>نراجع شهادة كل مدرب ومستوى اعتماده، ولا يدرّس إلا ما يحق له تدريسه.</p></div></li>
+        <li><div><h3>تعليمات سلامة قبل كل غوصة</h3><p>إحاطة عن الموقع والعمق والإشارات وخطة الطوارئ، قبل النزول في كل مرة.</p></div></li>
+        <li><div><h3>فحص المعدات</h3><p>تُفحص كل قطعة قبل تسليمها، ويُحفظ سجل الصيانة. صيانة شاملة كل 6 أشهر.</p></div></li>
+        <li><div><h3>مواقع غوص نعرفها في جدة</h3><p>نختار الموقع حسب مستواك وحالة البحر في يومها. شرم أبحر، جزيرة بياضة، حطام ستافونوس.</p></div></li>
+        <li><div><h3>تأمين وتصاريح</h3><p>تأمين حوادث يشمل كل مشارك، وتصاريح بحرية سارية لكل رحلة، وأكسجين إسعافي وحقيبة طوارئ على كل قارب.</p></div></li>
+      </ol>
+    </div>
+    <figure class="why-photo">
+      <img src="img/deck.jpg" alt="أسطوانات غوص مثبتة على سطح قارب قبل الرحلة" loading="lazy" width="1400" height="934">
+      <figcaption class="cap-on">تجهيز الأسطوانات على القارب قبل الرحلة</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ======================= 9. VOICES — 36m ======================= -->
+<section class="sec" id="voices" data-depth="36" data-label="آراء العملاء">
+  <div class="wrap">
+    <div class="num">07</div>
+    <h2 class="h2 rv">ماذا قالوا بعد الصعود</h2>
+    <div class="voices">
+      <figure class="v-big">
+        <blockquote>كنت خايفة من الماء العميق، وريم ما تركتني لحظة. بعد عشر دقايق نسيت الخوف وصرت أتفرج على السمك. أول مرة، وأكيد مو آخر مرة.</blockquote>
+        <figcaption class="who"><span class="av" data-av="5"></span><span><b>سارة م.</b><small><span class="stars">★★★★★</span> تجربة الغوص الأولى</small></span></figcaption>
+      </figure>
+      <div class="v-side">
+        <figure><blockquote>رحلة بياضة كانت مرتبة من أول ما ركبنا القارب لين رجعنا. الأكل حلو والمياه صافية بشكل ما توقعته.</blockquote><figcaption class="who"><span class="av" data-av="4"></span><span><b>خالد ع.</b><small><span class="stars">★★★★★</span> رحلة جزيرة بياضة</small></span></figcaption></figure>
+        <figure><blockquote>كل خطوة في دورة Open Water كانت واضحة، والمركز كان يبلغني وين وصل طلبي لين طلعت الشهادة.</blockquote><figcaption class="who"><span class="av" data-av="6"></span><span><b>يوسف ح.</b><small><span class="stars">★★★★★</span> دورة Open Water</small></span></figcaption></figure>
+      </div>
+    </div>
+    <figure class="voices-band">
+      <img src="img/anthias.jpg" alt="سرب من أسماك الأنثياس البرتقالية فوق شعاب مرجانية" loading="lazy" width="1600" height="1067">
+    </figure>
+  </div>
+</section>
+
+<!-- ======================= 10. PARTNERS STRIP — 38m ======================= -->
+<aside class="strip" id="partners" data-depth="38" data-label="الشراكات" aria-label="الشراكات">
+  <div class="wrap"><div class="strip-in">
+    <p>فندق، شركة، أو منظم رحلات؟ نصمم معك برنامجًا بحريًا لضيوفك أو فريقك.</p>
+    <a class="btn btn-dark" href="/company-profile/">ناقش شراكة <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+  </div></div>
+</aside>
+
+<!-- ======================= 11. FAQ — 39m ======================= -->
+<section class="sec faq" id="faq" data-depth="39" data-label="أسئلة" data-calm>
+  <div class="wrap faq-grid">
+    <div><div class="num">08</div><h2 class="h2 rv">قبل أن تسأل</h2><p class="lead">لم تجد إجابتك؟ راسلنا على واتساب ونرد عليك.</p></div>
+    <div id="faqList"></div>
+  </div>
+</section>
+</main>
+
+<!-- ======================= 12. FOOTER — 40m (seabed) ======================= -->
+<footer class="foot" id="bottom" data-depth="40" data-label="القاع">
+  <div class="wrap">
+    <p class="bottom-line">وصلت إلى القاع.</p>
+    <div class="foot-cta"><p class="foot-lead">هنا هدوء كامل. وإن أردت الصعود ثانية، فالحجز على بُعد ضغطة.</p><a class="btn btn-coral" href="#trips">احجز غوصتك الآن</a></div>
+    <div class="foot-grid">
+      <div class="map">
+        <svg viewBox="0 0 600 320" role="img" aria-label="خريطة تقريبية لموقع المركز على ساحل جدة">
+          <rect width="600" height="320" fill="#03182a"/>
+          <path d="M600 0H352c-6 30 8 52 0 78-8 24-30 30-26 58 4 26 26 36 22 66-4 28-30 42-30 72 0 20 8 34 8 46H600z" fill="#0b2a3e"/>
+          <path d="M352 0c-6 30 8 52 0 78-8 24-30 30-26 58 4 26 26 36 22 66-4 28-30 42-30 72 0 20 8 34 8 46" fill="none" stroke="rgba(232,241,242,.45)" stroke-width="1.2"/>
+          <g font-family="Almarai,sans-serif" font-size="14" fill="#e8f1f2">
+            <rect x="331" y="163" width="12" height="12" fill="#ff7a5c"/>
+            <text x="356" y="160">أقصى الأعماق</text><text x="356" y="178" font-size="12" fill="rgba(232,241,242,.7)">جدة</text>
+            <text x="60" y="60" font-size="13" fill="rgba(232,241,242,.55)">البحر الأحمر</text>
+          </g>
+        </svg>
+        <p class="cap">أبحر الشمالية، جدة · <a href="#bottom">افتح في خرائط جوجل</a></p>
+      </div>
+      <div>
+        <h4>ساعات العمل</h4>
+        <ul><li>السبت إلى الخميس: 7 ص – 6 م</li><li>الجمعة: 1 ظ – 6 م</li><li>الرحلات حسب حالة البحر</li></ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="#bottom">واتساب: <span dir="ltr">+966 55 123 4567</span></a></li>
+          <li><a href="#bottom">البريد: <span dir="ltr">hello@maxdeep.sa</span></a></li>
+          <li><a href="/company-profile/">طلبات الشراكة</a></li>
+        </ul>
+        <div class="social" aria-label="حساباتنا">
+          <a href="#bottom" aria-label="إنستغرام"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="4"/><circle cx="10" cy="10" r="3.2"/><circle cx="14.2" cy="5.8" r=".6" fill="currentColor"/></svg></a>
+          <a href="#bottom" aria-label="إكس"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></a>
+          <a href="#bottom" aria-label="تيك توك"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 3v9.5a3 3 0 1 1-3-3M11 3c.5 2.2 2 3.6 4.5 3.8"/></svg></a>
+          <a href="#bottom" aria-label="يوتيوب"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10" rx="2.5"/><path d="M8.5 8v4l3.5-2z" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>روابط</h4>
+        <ul><li><a href="/about/">عن المركز</a></li><li><a href="/instructors/">المدربون</a></li><li><a href="/courses/">دورات SSI</a></li><li><a href="/company-profile/">ملف الشركة</a></li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="seabed" aria-hidden="true"><img src="img/sand.jpg" alt="" loading="lazy" width="1800" height="1200"></div>
+  <div class="wrap legal">
+    <span style="display:inline-flex;align-items:center;gap:10px"><svg class="logo" width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true"><defs><linearGradient id="lgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d7f8b"/><stop offset="1" stop-color="#03182a"/></linearGradient></defs><rect x=".5" y=".5" width="39" height="39" rx="12" fill="url(#lgF)" stroke="rgba(232,241,242,.35)"/><path d="M7 12.5c3.2-2.6 6.3-2.6 9.4 0s6.2 2.6 9.3 0 4.8-2 7.3-1.4" stroke="#e8f1f2" stroke-width="2" stroke-linecap="round"/><path d="M20 17.5v9" stroke="#e8f1f2" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 4.2"/><circle cx="20" cy="30.5" r="3.4" fill="#ff7a5c"/></svg>© 2026 أقصى الأعماق · <span class="demo-note">الأسماء والأرقام والآراء في هذه النسخة بيانات تجريبية للعرض</span></span>
+    <nav aria-label="السياسات"><a href="/cancellation/">الإلغاء والاسترداد</a><a href="/privacy/">الخصوصية</a><a href="/terms/">الشروط</a></nav>
+  </div>
+</footer>
+
+<!-- ======================= FIXED ACTIONS ======================= -->
+<a class="wa" href="#bottom" aria-label="تواصل معنا على واتساب">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3.2 2.3 6 5.5 6.5l1-1.4-1.8-1-1 .8c-1-.5-2-1.4-2.4-2.4l.8-1-1-1.8z" fill="currentColor" stroke="none"/></svg>
+</a>
+<div class="dock">
+  <a class="btn btn-coral" href="#trips">احجز الآن</a>
+  <a class="wa-m" href="#bottom" aria-label="تواصل معنا على واتساب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3.2 2.3 6 5.5 6.5l1-1.4-1.8-1-1 .8c-1-.5-2-1.4-2.4-2.4l.8-1-1-1.8z" fill="currentColor" stroke="none"/></svg></a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script>
+{
+'use strict';
+/* =========================================================
+   A. ENVIRONMENT FLAGS
+   ========================================================= */
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const conn = navigator.connection || {};
+const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || conn.saveData === true;
+const lite = reduce || weak;
+const mobile = matchMedia('(max-width: 900px)').matches;
+const desktop = matchMedia('(pointer: fine) and (min-width: 1024px)').matches;
+if (lite) root.classList.add('lite');
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+
+/* =========================================================
+   B. CONTENT DATA (trips, team, faq)
+   ========================================================= */
+const arrow = '<svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg>';
+const trips = [
+  {img:'wall', alt:'جدار مرجاني ملوّن ينحدر نحو المياه العميقة', name:'غوص على شعاب أبحر', dur:'5 ساعات', loc:'شرم أبحر', inc:'غوصتان، مرشد، أسطوانات وأوزان', price:'450', rate:'4.9', n:'212', badge:'الأكثر طلبًا'},
+  {img:'shore', alt:'شخص يسبح بقناع سنوركل قرب شاطئ صخري ومياه صافية', name:'رحلة جزيرة بياضة', dur:'يوم كامل', loc:'جزيرة بياضة', inc:'القارب، معدات السنوركل، غداء', price:'350', rate:'4.8', n:'167'},
+  {img:'snorkel', alt:'سبّاح سنوركل فوق شعاب ضحلة في مياه فيروزية', name:'سنوركل فوق الشعاب', dur:'3 ساعات', loc:'شعاب أبحر الشمالية', inc:'القارب، المعدات، مرشد', price:'220', rate:'4.8', n:'98'},
+  {img:'boat', alt:'قارب مطاطي عليه غوّاصون يستعدون للنزول في البحر', name:'غوص حطام ستافونوس', dur:'6 ساعات', loc:'جنوب أبحر', inc:'القارب، غوصتان، وجبة خفيفة', price:'650', rate:'5.0', n:'54', badge:'للمعتمدين'},
+  {img:'gear', alt:'منظّمات تنفس وأسطوانات غوص مصفوفة على قارب', name:'تأجير معدات الغوص', dur:'يوم واحد', loc:'مقر المركز', inc:'بدلة، منظّم، أسطوانة معبأة', price:'180', rate:'4.7', n:'73'}
+];
+document.getElementById('rail').innerHTML = trips.map(t => `
+  <article class="trip">
+    <figure><img src="img/${t.img}.jpg" alt="${t.alt}" loading="lazy" width="900" height="1125"><figcaption class="cap-on">${t.loc}</figcaption>${t.badge?`<span class="badge">${t.badge}</span>`:''}</figure>
+    <div class="t-body">
+    <div class="t-rate"><span class="stars" aria-hidden="true">★</span><b>${t.rate}</b> (${t.n} تقييم)</div>
+    <h3>${t.name}</h3>
+    <div class="t-meta"><span>${t.dur}</span><span>${t.loc}</span></div>
+    <p class="t-inc">يشمل: ${t.inc}</p>
+    <div class="t-foot"><span class="price">من <b>${t.price}</b> ريال</span><a class="btn btn-coral btn-sm" href="#trips">احجز</a></div>
+    </div>
+  </article>`).join('');
+
+/* demo avatars: simple illustrated busts, not real people */
+const AV = [
+  {bg:'#1d6f7a', skin:'#c98e62', hair:'#1f1a17', shirt:'#ff7a5c', style:'short', beard:1},
+  {bg:'#2a5d84', skin:'#e0b08a', hair:'#3a2a22', shirt:'#e8f1f2', style:'hijab', hijab:'#0f3b52'},
+  {bg:'#3b6b5f', skin:'#a8714d', hair:'#141414', shirt:'#0d7f8b', style:'curly', beard:0},
+  {bg:'#6a4e7a', skin:'#d9a57c', hair:'#2b201b', shirt:'#d9c7a3', style:'hijab', hijab:'#c45d4a'},
+  {bg:'#24607a', skin:'#d29b72', hair:'#1b1512', shirt:'#e8f1f2', style:'short', beard:0},
+  {bg:'#7a5a3a', skin:'#e6b892', hair:'#2a1d16', shirt:'#0d7f8b', style:'hijab', hijab:'#e8f1f2'},
+  {bg:'#2f6a55', skin:'#b47b55', hair:'#111', shirt:'#ff7a5c', style:'curly', beard:1},
+  {bg:'#4b5f8a', skin:'#f0c7a2', hair:'#5a3a24', shirt:'#d9c7a3', style:'bun'}
+];
+const avatar = i => { const a = AV[i % AV.length];
+  const hair = a.style === 'short' ? `<path d="M25 33c-1-12 6-19 15-19s16 7 15 19c-2-6-7-9-15-9s-13 3-15 9z" fill="${a.hair}"/>`
+    : a.style === 'curly' ? `<g fill="${a.hair}"><circle cx="30" cy="22" r="6"/><circle cx="38" cy="18" r="7"/><circle cx="47" cy="20" r="6.5"/><circle cx="53" cy="27" r="5"/><circle cx="26" cy="29" r="5"/></g>`
+    : a.style === 'bun' ? `<g fill="${a.hair}"><circle cx="40" cy="13" r="6"/><path d="M25 35c-1-13 6-20 15-20s16 7 15 20c-3-7-8-10-15-10s-12 3-15 10z"/></g>` : '';
+  const hij = a.style === 'hijab' ? `<path d="M21 38c0-15 8-24 19-24s19 9 19 24v12c0 8-9 12-19 12s-19-4-19-12z" fill="${a.hijab}"/>` : '';
+  const face = a.style === 'hijab' ? `<ellipse cx="40" cy="37" rx="11.5" ry="13.5" fill="${a.skin}"/>` : `<ellipse cx="40" cy="35" rx="14" ry="16" fill="${a.skin}"/>`;
+  const beard = a.beard ? `<path d="M27 37c1 10 6 15 13 15s12-5 13-15c-3 5-7 6-13 6s-10-1-13-6z" fill="${a.hair}"/>` : '';
+  return `<svg viewBox="0 0 80 80" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="80" height="80" fill="${a.bg}"/><path d="M8 80c2-15 15-23 32-23s30 8 32 23z" fill="${a.shirt}"/><rect x="34" y="45" width="12" height="13" rx="4" fill="${a.skin}" opacity=".9"/>${hij}${face}${hair}${beard}<circle cx="35" cy="35" r="1.7" fill="#1b1b1b"/><circle cx="45" cy="35" r="1.7" fill="#1b1b1b"/><path d="M36 42c2.2 2 5.8 2 8 0" stroke="#5a2e22" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`; };
+
+const team = [
+  {av:0, name:'كابتن فيصل العمري', role:'مدرب SSI منذ 2014', spec:'المياه المفتوحة، الطفو', lang:'العربية، الإنجليزية'},
+  {av:1, name:'ريم الحربي', role:'مدربة SSI منذ 2018', spec:'تجربة الغوص الأولى، الناشئون', lang:'العربية، الإنجليزية'},
+  {av:2, name:'عمر باوزير', role:'مدرب مدربين SSI', spec:'الإنقاذ، مرشد الغوص', lang:'العربية، الإنجليزية، الفرنسية'},
+  {av:3, name:'نورة القحطاني', role:'مدربة SSI منذ 2020', spec:'الغوص المتقدّم، التصوير', lang:'العربية، الإنجليزية'}
+];
+document.getElementById('teamList').innerHTML = team.map(m => `
+  <li class="member">
+    <div class="shot" role="img" aria-label="صورة رمزية للمدرب">${avatar(m.av)}</div>
+    <div class="m-body"><h3>${m.name}</h3><p class="m-role">${m.role}</p><div class="tags">${m.spec.split('، ').map(x=>`<span>${x}</span>`).join('')}</div><p class="m-lang">اللغات: ${m.lang}</p></div>
+  </li>`).join('');
+document.querySelectorAll('[data-av]').forEach(el => { el.innerHTML = avatar(+el.dataset.av); });
+
+/* quick booking: jump to the chosen experience (prototype; real flow opens the booking page) */
+const qDate = document.getElementById('qDate');
+const d0 = new Date(Date.now() + 2*864e5); qDate.min = new Date().toISOString().slice(0,10); qDate.value = d0.toISOString().slice(0,10);
+document.getElementById('qbook').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = document.getElementById('qAct').value;
+  const target = v === 'first' ? 'first' : v === 'ssi' ? 'ssi' : 'trips';
+  const el = document.getElementById(target);
+  window.__goTo ? window.__goTo(el) : el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  if (target === 'trips') {
+    const cards = [...document.querySelectorAll('.trip')]; cards.forEach(c => c.classList.remove('pick'));
+    const c = cards[+v]; if (c) { c.classList.add('pick'); setTimeout(() => c.scrollIntoView({block:'nearest', inline:'start', behavior: reduce ? 'auto' : 'smooth'}), 700); }
+  }
+});
+
+const faq = [
+  ['ما سياسة الإلغاء والاسترداد؟','الإلغاء مجاني حتى 48 ساعة قبل الرحلة مع استرداد كامل. بعدها يُسترد 50%، وإذا ألغينا نحن بسبب الطقس تسترد المبلغ كاملًا أو تختار موعدًا آخر.'],
+  ['ماذا أحضر معي؟','ملابس سباحة، منشفة، واقي شمس صديق للشعاب، وماء. المعدات كاملة متوفرة في المركز ومشمولة في السعر.'],
+  ['ماذا يحدث إذا كان الطقس سيئًا؟','نقرر قبل الرحلة بليلة حسب نشرة البحر، ونرسل لك رسالة على واتساب بموعد بديل أو استرداد كامل.'],
+  ['ما أفضل موسم للغوص في جدة؟','الغوص متاح طوال السنة. أفضل رؤية من مارس إلى يونيو ومن سبتمبر إلى نوفمبر، وحرارة الماء بين 24 و31 درجة.'],
+  ['كيف أدفع؟','بمدى أو Apple Pay أو بطاقة ائتمان. في الدورات تدفع عربون 30%، والباقي بعد تأكيد المركز للموعد.'],
+  ['هل يمكن أن أختار مدربًا معينًا؟','نعم، أو نرشّح لك مدربًا حسب الدورة ولغتك ومواعيدك، والمركز يؤكد الحجز في الحالتين.']
+];
+document.getElementById('faqList').innerHTML = faq.map(([q,a]) =>
+  `<details><summary>${q}<i aria-hidden="true"></i></summary><p class="ans">${a.replace(/\[(.+?)\]/g,'<span class="ph" style="white-space:normal">[$1]</span>')}</p></details>`).join('');
+
+/* =========================================================
+   C. RAIL (RTL horizontal scroll)
+   ========================================================= */
+const rail = document.getElementById('rail'), prev = document.getElementById('prev'), next = document.getElementById('next');
+const stepW = () => (rail.querySelector('.trip')?.offsetWidth || 340) + 24;
+next.addEventListener('click', () => rail.scrollBy({left: -stepW(), behavior: reduce ? 'auto' : 'smooth'}));
+prev.addEventListener('click', () => rail.scrollBy({left: stepW(), behavior: reduce ? 'auto' : 'smooth'}));
+const railState = () => { const x = Math.abs(rail.scrollLeft), m = rail.scrollWidth - rail.clientWidth; prev.disabled = x < 4; next.disabled = x > m - 4; };
+rail.addEventListener('scroll', railState, {passive:true}); railState();
+rail.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { next.click(); e.preventDefault(); } if (e.key === 'ArrowRight') { prev.click(); e.preventDefault(); } });
+
+/* =========================================================
+   D. MOBILE MENU
+   ========================================================= */
+const sheet = document.getElementById('sheet'), menuBtn = document.getElementById('menuBtn');
+const setSheet = o => { sheet.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', o); if (o) sheet.querySelector('a').focus(); };
+menuBtn.addEventListener('click', () => setSheet(true));
+document.getElementById('sheetClose').addEventListener('click', () => setSheet(false));
+sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setSheet(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setSheet(false); });
+
+/* =========================================================
+   E. HERO VIDEOS (mp4/webm, 720p on mobile, 2nd loads after 1st plays)
+   ========================================================= */
+const vS = document.getElementById('vSurface'), vU = document.getElementById('vUnder');
+const res = mobile ? '720' : '1080';
+const addSrc = (v, name) => { ['webm','mp4'].forEach(ext => { const s = document.createElement('source'); s.src = `media/${name}-${res}.${ext}`; s.type = 'video/' + ext; v.appendChild(s); }); };
+if (!reduce) {
+  addSrc(vS, 'surface'); vS.load();
+  vS.play().catch(() => {});
+  vS.addEventListener('playing', () => { if (!vU.children.length) { addSrc(vU, 'underwater'); vU.preload = 'auto'; vU.load(); } }, {once:true});
+}
+let underOn = false;
+const setUnder = on => { if (on === underOn || reduce) return; underOn = on; if (on) vU.play().catch(() => {}); else vU.pause(); };
+
+/* =========================================================
+   F. DEPTH MODEL (water colour + gauge, bound to ScrollTrigger)
+   ========================================================= */
+const secs = [...document.querySelectorAll('[data-depth]')];
+const STOPS = [[0,[10,104,116]],[5,[9,94,110]],[12,[8,82,102]],[18,[7,70,92]],[25,[6,56,80]],[30,[5,44,68]],[33,[4,36,58]],[36,[3,28,48]],[38,[3,22,40]],[40,[2,12,24]]];
+const waterAt = d => { for (let i = 0; i < STOPS.length - 1; i++) { const [d0,c0] = STOPS[i], [d1,c1] = STOPS[i+1]; if (d <= d1) { const t = clamp((d-d0)/(d1-d0),0,1); return c0.map((v,k) => Math.round(lerp(v, c1[k], t))); } } return STOPS[STOPS.length-1][1]; };
+let tops = [];
+const measure = () => { tops = secs.map(s => s.getBoundingClientRect().top + scrollY); };
+measure();
+const gNum = document.getElementById('gNum'), gLab = document.getElementById('gLab'), gFill = document.getElementById('gFill'), gDot = document.getElementById('gDot');
+const head = document.getElementById('head'), meta = document.querySelector('meta[name=theme-color]');
+let depth = 0, lastLabel = '', calm = 1;
+function depthFor(y) {
+  const probe = y + innerHeight * .5, maxY = document.documentElement.scrollHeight - innerHeight;
+  if (y >= maxY - 2) return {d:40, i:secs.length - 1};
+  let i = 0; while (i < secs.length - 1 && probe >= tops[i+1]) i++;
+  if (i === secs.length - 1) return {d:40, i};
+  const t = clamp((probe - tops[i]) / (tops[i+1] - tops[i]), 0, 1);
+  return {d: lerp(+secs[i].dataset.depth, +secs[i+1].dataset.depth, t), i};
+}
+function applyDepth(y) {
+  const r = depthFor(y); depth = r.d;
+  const c = waterAt(depth), css = `rgb(${c})`;
+  if (!lite) { document.body.style.background = css; root.style.background = css; }
+  root.style.setProperty('--water', css); meta.content = css;
+  gNum.textContent = Math.round(depth);
+  const p = depth / 40; gFill.style.height = p * 100 + '%'; gDot.style.top = p * 100 + '%';
+  const lab = secs[r.i].dataset.label; if (lab !== lastLabel) { gLab.textContent = lastLabel = lab; }
+  calm = secs[r.i].hasAttribute('data-calm') ? .35 : 1;
+  head.classList.toggle('solid', y > innerHeight * .6);
+}
+
+/* =========================================================
+   G. HERO CROSSFADE (surface → underwater)
+   ========================================================= */
+const heroEl = document.getElementById('surface'), heroCopy = document.getElementById('heroCopy'), underLine = document.getElementById('underLine'), stageWater = document.getElementById('stageWater'), shade = document.getElementById('shade');
+function heroProgress(p) {
+  const x = clamp((p - .12) / .45, 0, 1);              // crossfade window
+  vU.style.opacity = x; vS.style.opacity = 1 - x * .9;
+  if (!reduce) { vS.style.transform = mobile ? `scale(${(1.1 + x * .08).toFixed(3)})` : `translateY(-9%) scale(${(1.2 + x * .08).toFixed(3)})`; vS.style.filter = x > .02 ? `blur(${(x * 8).toFixed(1)}px)` : ''; vU.style.transform = `scale(${1.08 - x * .08})`; }
+  shade.style.opacity = 1 - x * .5;
+  heroCopy.style.opacity = clamp(1 - p * 3.4, 0, 1); heroCopy.style.transform = `translateY(${-p * 120}px)`;
+  heroCopy.style.visibility = p > .32 ? 'hidden' : 'visible';
+  const u = clamp((p - .5) / .12, 0, 1) * clamp((.9 - p) / .12, 0, 1);
+  underLine.style.opacity = u;
+  stageWater.style.opacity = clamp((p - .78) / .22, 0, 1);  // melt into section 3 colour
+  setUnder(x > .01 && p < .99);
+}
+
+/* =========================================================
+   H. SCROLL WIRING (GSAP + ScrollTrigger + Lenis desktop-only)
+   ========================================================= */
+let lenis = null;
+const hasGsap = !!(window.gsap && window.ScrollTrigger);
+if (hasGsap) {
+  gsap.registerPlugin(ScrollTrigger);
+  if (!lite && desktop && window.Lenis) {
+    lenis = new Lenis({lerp:.1, smoothWheel:true, syncTouch:false});
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  }
+  ScrollTrigger.create({start:0, end:'max', onUpdate: () => applyDepth(scrollY), onRefresh: () => { measure(); applyDepth(scrollY); }});
+  ScrollTrigger.create({trigger:heroEl, start:'top top', end:'bottom bottom', onUpdate: s => heroProgress(s.progress)});
+  if (!reduce) {
+    gsap.utils.toArray('.rv').forEach(el => gsap.from(el, {y:28, opacity:0, duration:1, ease:'expo.out', scrollTrigger:{trigger:el, start:'top 88%', once:true}}));
+    gsap.utils.toArray('.path-trips>img,.first figure img,.ssi-photo img,.voices-band img').forEach(img => gsap.fromTo(img, {yPercent:-5, scale:1.1}, {yPercent:5, scale:1.1, ease:'none', scrollTrigger:{trigger:img.parentElement, start:'top bottom', end:'bottom top', scrub:true}}));
+    gsap.from('.steps li', {y:24, opacity:0, duration:.9, stagger:.12, ease:'expo.out', scrollTrigger:{trigger:'.steps', start:'top 82%', once:true}});
+  }
+  addEventListener('load', () => ScrollTrigger.refresh());
+} else {
+  const onS = () => { applyDepth(scrollY); const r = heroEl.getBoundingClientRect(); heroProgress(clamp(-r.top / (heroEl.offsetHeight - innerHeight), 0, 1)); };
+  addEventListener('scroll', onS, {passive:true}); addEventListener('resize', () => { measure(); onS(); }); onS();
+}
+applyDepth(scrollY);
+/* anchors work with Lenis */
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href'); const el = id.length > 1 && document.querySelector(id); if (!el) return;
+  e.preventDefault();
+  const head = parseInt(getComputedStyle(root).getPropertyValue('--head-h')) || 72;
+  if (lenis) lenis.scrollTo(el, {offset: -head - 8, duration: 1.4});
+  else el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  history.replaceState(null, '', id);
+}));
+window.__goTo = el => { const head = parseInt(getComputedStyle(root).getPropertyValue('--head-h')) || 72; if (lenis) lenis.scrollTo(el, {offset: -head - 8, duration: 1.4}); else el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); };
+
+/* =========================================================
+   I. CAUSTICS (WebGL, DPR ≤ 1.5, paused when hidden / too deep)
+   ========================================================= */
+const cv = document.getElementById('caustics');
+let gl = null, uT, uR, uK, running = true, cvVisible = true;
+if (!lite) {
+  try { gl = cv.getContext('webgl', {alpha:true, premultipliedAlpha:true, antialias:false}); } catch (e) {}
+  if (gl) {
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision mediump float;uniform float t;uniform vec2 r;uniform float k;
+    float caustic(vec2 uv,float tm){vec2 p=mod(uv*6.28318,6.28318)-250.;vec2 i=p;float c=1.;float inten=.005;
+      for(int n=0;n<5;n++){float tt=tm*(1.-(3.5/float(n+1)));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));
+      c+=1./length(vec2(p.x/(sin(i.x+tt)/inten),p.y/(cos(i.y+tt)/inten)));}
+      c/=5.;c=1.17-pow(c,1.4);return pow(abs(c),8.);}
+    void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv;q.x*=r.x/r.y;
+      float c=caustic(q*.85,t*.33+23.);float a=clamp(c,0.,1.)*.42*(.35+.65*uv.y)*k;
+      gl_FragColor=vec4(vec3(.78,1.,.97)*a,a);}`;
+    const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) gl = null;
+    else {
+      gl.useProgram(pr);
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      uT = gl.getUniformLocation(pr, 't'); uR = gl.getUniformLocation(pr, 'r'); uK = gl.getUniformLocation(pr, 'k');
+    }
+  }
+}
+const DPR = Math.min(devicePixelRatio || 1, 1.5);
+const sizeGL = () => { if (!gl) return; const s = mobile ? .35 : .5; cv.width = Math.round(innerWidth * DPR * s); cv.height = Math.round(innerHeight * DPR * s); gl.viewport(0, 0, cv.width, cv.height); };
+sizeGL(); addEventListener('resize', () => { sizeGL(); sizeB(); });
+new IntersectionObserver(es => { cvVisible = es[0].isIntersecting; }).observe(cv);
+document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) requestAnimationFrame(loop); });
+
+/* =========================================================
+   J. BUBBLES (2D canvas)
+   ========================================================= */
+const bc = document.getElementById('bubbles'), bx = bc.getContext('2d');
+let bubbles = [];
+function sizeB() { bc.width = innerWidth * DPR; bc.height = innerHeight * DPR; bx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+sizeB();
+const mk = init => ({x: Math.random() * innerWidth, y: init ? Math.random() * innerHeight : innerHeight + 20, r: 1 + Math.pow(Math.random(), 2.2) * 5, s: .2 + Math.random() * .45, w: Math.random() * 6.28, a: .2 + Math.random() * .35});
+if (!lite) for (let i = 0; i < (mobile ? 12 : 26); i++) bubbles.push(mk(true));
+
+/* =========================================================
+   K. FRAME LOOP
+   ========================================================= */
+let last = performance.now(), kNow = 1;
+function loop(now) {
+  if (!running) return;
+  const dt = Math.min(60, now - last); last = now;
+  const kTarget = clamp(1 - depth / 34, 0, 1) * calm;
+  kNow = lerp(kNow, kTarget, .06);
+  if (gl && cvVisible) {
+    if (kNow > .02) { cv.style.opacity = 1; gl.uniform1f(uT, now / 1000); gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uK, kNow); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    else cv.style.opacity = 0;
+  }
+  if (bubbles.length) {
+    bx.clearRect(0, 0, innerWidth, innerHeight);
+    const fade = clamp(1 - depth / 40, .15, 1) * calm;
+    for (const b of bubbles) {
+      b.y -= b.s * dt * .06 * (1 + b.r * .1); b.w += dt * .002;
+      if (b.y < -20) Object.assign(b, mk(false));
+      bx.beginPath(); bx.arc(b.x + Math.sin(b.w) * (3 + b.r), b.y, b.r, 0, 6.283);
+      bx.strokeStyle = `rgba(232,241,242,${(b.a * fade).toFixed(3)})`; bx.lineWidth = 1; bx.stroke();
+    }
+  }
+  requestAnimationFrame(loop);
+}
+if (!lite) requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
