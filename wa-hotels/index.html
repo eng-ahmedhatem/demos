@@ -43,7 +43,8 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
 .sec{padding-block:clamp(4.5rem,3rem + 5vw,8rem)}
 .h2{font-size:clamp(1.85rem,1.3rem + 2.2vw,3rem);line-height:1.3;font-weight:300;letter-spacing:-.01em}
 .mark{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;color:var(--gold-ink)}
-.mark::before{content:"";width:12px;height:12px;transform:rotate(45deg);border:1px solid currentColor}
+.mark::before{content:"";width:12px;height:12px;transform:rotate(45deg);border:1px solid currentColor;background:linear-gradient(45deg,transparent 40%,rgba(252,184,34,.45) 50%,transparent 60%);background-size:300% 300%;animation:spark 4s ease-in-out infinite}
+@keyframes spark{0%,60%{background-position:100% 100%}100%{background-position:0 0}}
 .mark::after{content:"";height:1px;width:56px;background:currentColor;opacity:.45}
 .dark .mark{color:var(--accent)}
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.25rem;margin-bottom:clamp(2rem,1.5rem + 1.5vw,3rem)}
@@ -61,6 +62,15 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
 .btn i{font-size:.9em}
 .btn-gold{background:var(--primary);color:var(--on-primary)}
 .btn-gold:hover{background:var(--primary-hover)}
+.btn-gold{position:relative;overflow:hidden;isolation:isolate}
+.btn-gold::before{content:"";position:absolute;z-index:-1;inset-block:0;inset-inline-start:-80%;width:60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg)}
+.btn-gold:hover::before{animation:shine .9s var(--ease)}
+@keyframes shine{to{inset-inline-start:130%}}
+.pattern{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23CFAF38' stroke-opacity='.09'%3E%3Cpath d='M32 6l7.5 18.5L58 32l-18.5 7.5L32 58l-7.5-18.5L6 32l18.5-7.5z'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E")}
+.ev .c::before{content:"";position:absolute;inset:14px;border:1px solid rgba(207,175,56,0);border-radius:16px;pointer-events:none;transition:border-color .6s var(--ease),inset .6s var(--ease)}
+.ev:hover .c::before{border-color:rgba(207,175,56,.45);inset:18px}
+.photo::selection{background:none}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .btn-gold:active{transform:scale(.98)}
 .btn-line{border-color:currentColor;background:transparent}
 .btn-line:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -109,7 +119,8 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
 <!-- ================= HEADER ================= -->
 <style>
 .site-header{position:fixed;inset-inline:0;top:0;z-index:50;height:var(--hh);color:var(--ink-n);transition:background .35s var(--ease),color .35s var(--ease),height .35s var(--ease),box-shadow .35s}
-.site-header.solid{--hh:68px;background:rgba(250,249,247,.66);color:var(--ink);box-shadow:0 1px 0 rgba(30,31,32,.07),0 20px 40px -30px rgba(30,31,32,.35);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6)}
+.site-header.shrink{--hh:68px}
+.site-header.solid{background:rgba(250,249,247,.86);color:var(--ink);box-shadow:0 1px 0 rgba(30,31,32,.07),0 20px 40px -30px rgba(30,31,32,.35);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6)}
 .sprog{position:fixed;top:0;inset-inline:0;height:2px;z-index:60;background:var(--primary);transform:scaleX(0);transform-origin:right;pointer-events:none}
 .totop{position:fixed;z-index:44;inset-inline-end:1.5rem;bottom:1.5rem;width:52px;height:52px;border-radius:50%;border:0;background:var(--night);color:var(--primary);display:none;place-items:center;cursor:pointer;box-shadow:0 18px 30px -14px rgba(0,0,0,.6);opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s var(--ease)}
 .totop.show{opacity:1;transform:none}
@@ -182,7 +193,7 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
 .drawer details[open] summary i{transform:rotate(180deg)}
 .drawer .sub a{font:400 1rem var(--f-body);color:var(--ink-2);padding-inline-start:1rem;min-height:50px;justify-content:flex-start;gap:.7rem}
 </style>
-<header class="site-header" id="hdr">
+<header class="site-header solid" id="hdr">
   <div class="wrap bar">
     <a href="#top" class="logo" aria-label="WA Hotels، الصفحة الرئيسية">
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="6" fill="none" stroke="#CFAF38" stroke-width="1"/><path d="M8 11.5l5.2 17 6.8-12.5 6.8 12.5 5.2-17" fill="none" stroke="#FCB822" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
@@ -548,7 +559,17 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
 .fcard.kids::after{background:none}
 .fcard.kids .halo{position:absolute;inset-inline-end:-25%;top:-25%;width:85%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(207,175,56,.22);box-shadow:0 0 0 30px rgba(207,175,56,.035),0 0 0 60px rgba(207,175,56,.025);z-index:-1}
 .fcard.kids .big{position:absolute;inset-block-start:1.4rem;inset-inline-start:1.4rem;width:64px;height:64px;font-size:1.6rem}
-.sb{display:flex;align-items:center;gap:.8rem;margin-top:1rem;padding:1rem 1.25rem;border-radius:var(--r);background:var(--white);border:1px solid var(--line);font-size:.95rem;color:var(--ink-2);width:fit-content}
+.amen-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1rem}
+@media (min-width:900px){.amen-row{grid-template-columns:repeat(4,1fr)}}
+.am{position:relative;display:flex;align-items:center;gap:.9rem;padding:1.1rem 1.15rem;border-radius:20px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;transition:transform .4s var(--ease),border-color .3s}
+.am::before{content:"";position:absolute;inset-block:0;inset-inline-start:-60%;width:50%;background:linear-gradient(90deg,transparent,rgba(252,184,34,.14),transparent);transform:skewX(-18deg);transition:inset-inline-start .9s var(--ease)}
+.am:hover{transform:translateY(-4px);border-color:rgba(122,90,14,.35)}
+.am:hover::before{inset-inline-start:120%}
+.am-ic{flex:none;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#F8EFD9,#EEDFBC);color:var(--gold-ink);font-size:1.05rem;box-shadow:inset 0 0 0 1px rgba(122,90,14,.15);transition:transform .5s var(--ease)}
+.am:hover .am-ic{transform:rotate(-8deg) scale(1.06)}
+.am b{display:block;font:500 1rem/1.4 var(--f-display)}
+.am small{display:block;font-size:.82rem;color:var(--ink-2);margin-top:.15rem;line-height:1.5}
+@media (max-width:420px){.am{flex-direction:column;align-items:flex-start;gap:.6rem}}
 .sb b{color:var(--ink);font-weight:600}
 </style>
 <section class="sec" id="facilities" aria-labelledby="fac-t">
@@ -556,7 +577,7 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
     <div class="head"><div><span class="mark" aria-hidden="true"></span><h2 class="h2" id="fac-t">كل ما تحتاجه داخل الفندق</h2></div></div>
     <article class="fac-top">
       <div class="photo" data-par data-alt="الطلة على السطح"><img src="img/rooftop.webp" alt="سطح مطعم الطلة وقت الغروب" width="1464" height="823" loading="lazy" decoding="async"></div>
-      <div class="txt">
+      <div class="txt pattern">
         <span class="floor num" aria-hidden="true">8</span>
         <h3>الطلة، في الدور الثامن</h3>
         <p style="color:var(--ink-n2)">مطعم لبناني على السطح، يفتح من 12 الظهر حتى 12 منتصف الليل.</p>
@@ -575,13 +596,18 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
         <div class="photo" data-alt="السبا"><img src="img/spa.webp" alt="منطقة السبا بإضاءة دافئة" width="1464" height="823" loading="lazy" decoding="async"></div>
         <div class="c"><div class="tags"><span><i class="fa-solid fa-spa" aria-hidden="true"></i> سبا</span><span><i class="fa-solid fa-dumbbell" aria-hidden="true"></i> نادٍ رياضي</span><span><i class="fa-solid fa-scissors" aria-hidden="true"></i> صالون</span></div><h3>السبا والنادي الرياضي والصالون</h3></div>
       </article>
-      <article class="fcard kids">
+      <article class="fcard kids pattern">
         <span class="halo" aria-hidden="true"></span>
         <span class="ic ic-night big"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></span>
         <div class="c"><div class="tags"><span><i class="fa-solid fa-child-reaching" aria-hidden="true"></i> 2 – 10 سنوات</span><span><i class="fa-solid fa-video" aria-hidden="true"></i> كاميرات 24 ساعة</span></div><h3>نادي الأطفال</h3><p>من سنتين إلى 10 سنوات، بإشراف فريق مؤهل وكاميرات على مدار الساعة.</p></div>
       </article>
     </div>
-    <p class="sb"><span class="ic ic-gold" style="width:40px;height:40px;font-size:.95rem"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></span><span><b>ستاربكس</b> في بهو الفندق</span></p>
+    <div class="amen-row">
+      <div class="am"><span class="am-ic"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></span><div><b>ستاربكس</b><small>في بهو الفندق</small></div></div>
+      <div class="am"><span class="am-ic"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span><div><b>النكهات · طوال اليوم</b><small>في الميزانين · الإفطار <span class="num ltr" style="white-space:nowrap">6:30 – 10:30</span></small></div></div>
+      <div class="am"><span class="am-ic"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></span><div><b>النادي الرياضي</b><small><span class="num">6</span> صباحاً – <span class="num">10</span> مساءً</small></div></div>
+      <div class="am"><span class="am-ic"><i class="fa-solid fa-spa" aria-hidden="true"></i></span><div><b>السبا</b><small><span class="num">9</span> صباحاً – <span class="num">10</span> مساءً</small></div></div>
+    </div>
   </div>
 </section>
 
@@ -804,7 +830,7 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
     <div>
       <span class="mark" aria-hidden="true"></span>
       <h2 class="h2" id="faq-t">أسئلة متكررة</h2>
-      <div class="help">
+      <div class="help pattern">
         <div class="row"><span class="ic ic-night"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span><span><b>لم تجد إجابتك؟</b><small>فريق الاستقبال يرد عليك مباشرة.</small></span></div>
         <a href="https://wa.me/966537933302" target="_blank" rel="noopener" class="btn btn-gold" data-track="whatsapp_click"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> اسأل على واتساب</a>
         <p class="wa-note" style="margin:0">الحجز عبر واتساب يتأكد بعد تحويل قيمة الحجز.</p>
@@ -879,7 +905,7 @@ a.ct:hover{border-color:rgba(252,184,34,.5)}
 .f-bot .bk i{color:var(--primary);font-size:.8rem}
 .giant{margin-top:2rem;font:200 clamp(3rem,12vw,12.5rem)/.9 var(--f-display);letter-spacing:.04em;text-align:center;direction:ltr;color:transparent;-webkit-text-stroke:1px rgba(207,175,56,.35);white-space:nowrap;overflow:hidden;user-select:none}
 </style>
-<footer class="foot">
+<footer class="foot pattern">
   <div class="wrap">
     <div class="contact-row">
       <a class="ct" href="tel:+966126172172" data-track="phone_click"><span class="ic ic-night"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><span><small>اتصل بالاستقبال</small><b class="ltr">012 617 2172</b></span></a>
@@ -1015,7 +1041,7 @@ $$('.fbtn').forEach(b=>b.addEventListener('click',()=>{
 $$('.photo img').forEach(i=>i.addEventListener('error',()=>{i.remove();i.closest('.photo')?.classList.add('fail');}));
 
 /* Header */
-const hdr=$('#hdr');const onS=()=>hdr.classList.toggle('solid',scrollY>40);const sp=$('#sprog');const max=document.documentElement.scrollHeight-innerHeight;if(sp)sp.style.transform=`scaleX(${max>0?scrollY/max:0})`;$('#totop')?.classList.toggle('show',scrollY>innerHeight);
+const hdr=$('#hdr');const onS=()=>hdr.classList.toggle('shrink',scrollY>40);const sp=$('#sprog');const max=document.documentElement.scrollHeight-innerHeight;if(sp)sp.style.transform=`scaleX(${max>0?scrollY/max:0})`;$('#totop')?.classList.toggle('show',scrollY>innerHeight);
 addEventListener('scroll',onS,{passive:true});onS();
 
 /* Dropdown */
