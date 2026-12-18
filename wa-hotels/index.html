@@ -23,7 +23,7 @@
   --line:#E6E1D9;--line-night:#36373A;
   --ink:#1E1F20;--ink-2:#5E5A54;--ink-n:#F2F0ED;--ink-n2:#B8B2A8;
   --f-display:'Alexandria',system-ui,sans-serif;--f-body:'IBM Plex Sans Arabic',system-ui,sans-serif;
-  --r:18px;--r-sm:12px;--ease:cubic-bezier(.16,1,.3,1);--hh:80px;
+  --r:18px;--r-sm:12px;--ease:cubic-bezier(.16,1,.3,1);--hh:86px;
   --shadow:0 1px 2px rgba(30,31,32,.04),0 18px 40px -24px rgba(30,31,32,.22);
 }
 *{box-sizing:border-box;min-width:0}
@@ -119,7 +119,7 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
 <!-- ================= HEADER ================= -->
 <style>
 .site-header{position:fixed;inset-inline:0;top:0;z-index:50;height:var(--hh);color:var(--ink-n);transition:background .35s var(--ease),color .35s var(--ease),height .35s var(--ease),box-shadow .35s}
-.site-header.shrink{--hh:68px}
+.site-header.shrink{--hh:76px}
 .site-header.solid{background:rgba(250,249,247,.86);color:var(--ink);box-shadow:0 1px 0 rgba(30,31,32,.07),0 20px 40px -30px rgba(30,31,32,.35);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6)}
 .sprog{position:fixed;top:0;inset-inline:0;height:2px;z-index:60;background:var(--primary);transform:scaleX(0);transform-origin:right;pointer-events:none}
 .totop{position:fixed;z-index:44;inset-inline-end:1.5rem;bottom:1.5rem;width:52px;height:52px;border-radius:50%;border:0;background:var(--night);color:var(--primary);display:none;place-items:center;cursor:pointer;box-shadow:0 18px 30px -14px rgba(0,0,0,.6);opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s var(--ease)}
@@ -147,6 +147,11 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
 .ibtn:hover{background:rgba(127,127,127,.14)}
 .ibtn i{font-size:1.05rem}
 .mob{margin-inline-start:auto;display:flex;gap:.45rem;align-items:center}
+.site-header,.site-header.solid{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;height:auto;top:0}
+.site-header .bar{margin-top:14px;height:calc(var(--hh) - 14px);background:rgba(252,251,249,.9);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.7);border-radius:22px;padding-inline:1rem .5rem;box-shadow:0 1px 0 rgba(30,31,32,.04),0 22px 44px -26px rgba(0,0,0,.5);transition:height .35s var(--ease),margin .35s var(--ease),box-shadow .35s}
+.site-header.shrink .bar{margin-top:8px;box-shadow:0 1px 0 rgba(30,31,32,.05),0 18px 40px -24px rgba(30,31,32,.45)}
+.nav{margin-inline:auto!important}
+@media (max-width:1079px){.site-header .bar{margin-top:10px;width:min(100% - 1.25rem,1240px);padding-inline:.7rem .4rem;border-radius:18px}}
 .tools{gap:.6rem}
 .lang{display:flex;align-items:center;padding:3px;border-radius:999px;border:1px solid rgba(250,249,247,.28);background:rgba(250,249,247,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .lang span,.lang button{min-width:40px;height:38px;padding:0 .5rem;border-radius:999px;display:grid;place-items:center;font:600 .85rem var(--f-display);letter-spacing:.04em;border:0;background:none;color:inherit;cursor:pointer;transition:background .25s,color .25s}
@@ -174,7 +179,8 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
 .solid .lang button:hover{background:rgba(30,31,32,.07)}
 .solid .callp .ci{background:var(--cream);color:var(--gold-ink)}
 .solid .mcall i{color:var(--gold-ink)}
-@media (max-width:420px){.mob .hbook{padding:.5rem .95rem}.logo small{display:none}}
+@media (max-width:420px){.logo small{display:none}.logo .wm{font-size:.95rem;letter-spacing:.16em}}
+.mob .hbook{flex:none;min-height:44px;padding:.45rem 1rem;white-space:nowrap}
 .nav>a{position:relative}
 .nav>a::after{content:"";position:absolute;inset-inline:50%;bottom:4px;height:2px;border-radius:2px;background:var(--primary);transition:inset .35s var(--ease)}
 .nav>a.cur::after{inset-inline:.9rem}
@@ -219,7 +225,6 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
       <button type="button" class="btn btn-gold hbook" data-book><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> احجز الآن</button>
     </div>
     <div class="mob">
-      <a href="tel:+966126172172" class="mcall" aria-label="اتصل بنا" data-track="phone_click"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
       <button type="button" class="btn btn-gold hbook" data-book><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> احجز</button>
       <button type="button" class="mmenu" id="menu-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
     </div>
@@ -474,7 +479,7 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
 <!-- ================= S4 ROOMS ================= -->
 <style>
 .rooms{background:var(--day)}
-.filters{display:flex;flex-wrap:wrap;gap:.45rem;padding:.35rem;background:var(--white);border:1px solid var(--line);border-radius:999px;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.filters{display:flex;flex-wrap:nowrap;gap:.45rem;padding:.35rem;background:var(--white);border:1px solid var(--line);border-radius:999px;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
 .fbtn{min-height:42px;padding:.45rem 1.1rem;border-radius:999px;border:0;background:none;font:500 .92rem var(--f-body);color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;transition:background .25s,color .25s}
 .fbtn i{font-size:.8rem}
@@ -604,7 +609,7 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
     </div>
     <div class="amen-row">
       <div class="am"><span class="am-ic"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></span><div><b>ستاربكس</b><small>في بهو الفندق</small></div></div>
-      <div class="am"><span class="am-ic"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span><div><b>النكهات · طوال اليوم</b><small>في الميزانين · الإفطار <span class="num ltr" style="white-space:nowrap">6:30 – 10:30</span></small></div></div>
+      <div class="am"><span class="am-ic"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span><div><b>النكهات · طوال اليوم</b><small>في الميزانين<br>الإفطار <span class="num ltr" style="white-space:nowrap">6:30 – 10:30</span></small></div></div>
       <div class="am"><span class="am-ic"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></span><div><b>النادي الرياضي</b><small><span class="num">6</span> صباحاً – <span class="num">10</span> مساءً</small></div></div>
       <div class="am"><span class="am-ic"><i class="fa-solid fa-spa" aria-hidden="true"></i></span><div><b>السبا</b><small><span class="num">9</span> صباحاً – <span class="num">10</span> مساءً</small></div></div>
     </div>
@@ -765,8 +770,8 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
 .mtrack{display:flex;gap:.5rem;width:max-content;animation:marq 40s linear infinite}
 .marq:hover .mtrack,.marq.paused .mtrack,.marq:focus-within .mtrack{animation-play-state:paused}
 .mpause{position:absolute;inset-block-start:0;inset-inline-end:0;width:28px;height:28px;border-radius:50%;border:1px solid rgba(207,175,56,.45);background:rgba(21,22,23,.5);color:var(--primary);font-size:.6rem;display:grid;place-items:center;cursor:pointer}
-.mtrack span{white-space:nowrap;font-size:.82rem;padding:.3rem .8rem;border-radius:999px;border:1px solid rgba(207,175,56,.4);color:#EDE7DC}
-.mtrack b{color:var(--primary);font-weight:500;margin-inline-start:.4rem}
+.mtrack span{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;font-size:.82rem;padding:.3rem .8rem;border-radius:999px;border:1px solid rgba(207,175,56,.4);color:#EDE7DC}
+.mtrack b{color:var(--primary);font-weight:500;padding-inline-start:.5rem;border-inline-start:1px solid rgba(207,175,56,.4)}
 @keyframes marq{to{transform:translateX(50%)}}
 @media (prefers-reduced-motion:reduce){.mtrack{animation:none;flex-wrap:wrap;width:auto}}
 @media (min-width:900px){.ev{min-height:640px}}
@@ -781,7 +786,7 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
     <article class="ev on-photo">
       <div class="photo" data-par data-alt="بوفيه الضيافة الخارجية"><img src="img/buffet.webp" alt="بوفيه بأطباق ساخنة وتنسيق ورد أبيض" width="1464" height="823" loading="lazy" decoding="async"></div>
       <span class="ic ic-glass top"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span>
-      <div class="c"><h2 class="h2">مناسبتك في مكانك</h2><p>بوفيه وطاقم الفندق في موقع مناسبتك.</p><div class="marq"><small>شركاء النجاح · عدد الضيوف</small><button type="button" class="mpause" aria-label="إيقاف حركة شريط الشركاء" aria-pressed="false"><i class="fa-solid fa-pause" aria-hidden="true"></i></button><div class="mtrack"><span>مهرجان البحر الأحمر السينمائي<b class="num">650</b></span><span>Bupa<b class="num">800</b></span><span>جامعة أم القرى<b class="num">900</b></span><span>Three Entertainment Solutions<b class="num">800</b></span><span>MBC Group<b class="num">500</b></span><span>صالح كامل لمراكز الأعمال<b class="num">500</b></span><span>Tamer<b class="num">500</b></span><span>الشيخ حسن فتني<b class="num">500</b></span><span>القنصلية الفلبينية<b class="num">350</b></span><span>Avon<b class="num">300</b></span><span>مصنع سافيتو<b class="num">300</b></span><span>قنصلية بولندا<b class="num">200</b></span><span>الخطوط الملكية المغربية<b class="num">150</b></span><span>Jordan Aviation<b class="num">110</b></span><span>Oman Air<b class="num">100</b></span><span>Samarkand Aviation<b class="num">100</b></span><span aria-hidden="true">مهرجان البحر الأحمر السينمائي<b class="num">650</b></span><span aria-hidden="true">Bupa<b class="num">800</b></span><span aria-hidden="true">جامعة أم القرى<b class="num">900</b></span><span aria-hidden="true">Three Entertainment Solutions<b class="num">800</b></span><span aria-hidden="true">MBC Group<b class="num">500</b></span><span aria-hidden="true">صالح كامل لمراكز الأعمال<b class="num">500</b></span><span aria-hidden="true">Tamer<b class="num">500</b></span><span aria-hidden="true">الشيخ حسن فتني<b class="num">500</b></span><span aria-hidden="true">القنصلية الفلبينية<b class="num">350</b></span><span aria-hidden="true">Avon<b class="num">300</b></span><span aria-hidden="true">مصنع سافيتو<b class="num">300</b></span><span aria-hidden="true">قنصلية بولندا<b class="num">200</b></span><span aria-hidden="true">الخطوط الملكية المغربية<b class="num">150</b></span><span aria-hidden="true">Jordan Aviation<b class="num">110</b></span><span aria-hidden="true">Oman Air<b class="num">100</b></span><span aria-hidden="true">Samarkand Aviation<b class="num">100</b></span></div></div><a href="#events" class="btn btn-line">الضيافة الخارجية <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a></div>
+      <div class="c"><h2 class="h2">مناسبتك في مكانك</h2><p>بوفيه وطاقم الفندق في موقع مناسبتك.</p><div class="marq"><small>شركاء النجاح · عدد الضيوف</small><button type="button" class="mpause" aria-label="إيقاف حركة شريط الشركاء" aria-pressed="false"><i class="fa-solid fa-pause" aria-hidden="true"></i></button><div class="mtrack"><span><bdi>مهرجان البحر الأحمر السينمائي</bdi><b class="num">650</b></span><span><bdi>Bupa</bdi><b class="num">800</b></span><span><bdi>جامعة أم القرى</bdi><b class="num">900</b></span><span><bdi>Three Entertainment Solutions</bdi><b class="num">800</b></span><span><bdi>MBC Group</bdi><b class="num">500</b></span><span><bdi>صالح كامل لمراكز الأعمال</bdi><b class="num">500</b></span><span><bdi>Tamer</bdi><b class="num">500</b></span><span><bdi>الشيخ حسن فتني</bdi><b class="num">500</b></span><span><bdi>القنصلية الفلبينية</bdi><b class="num">350</b></span><span><bdi>Avon</bdi><b class="num">300</b></span><span><bdi>مصنع سافيتو</bdi><b class="num">300</b></span><span><bdi>قنصلية بولندا</bdi><b class="num">200</b></span><span><bdi>الخطوط الملكية المغربية</bdi><b class="num">150</b></span><span><bdi>Jordan Aviation</bdi><b class="num">110</b></span><span><bdi>Oman Air</bdi><b class="num">100</b></span><span><bdi>Samarkand Aviation</bdi><b class="num">100</b></span><span aria-hidden="true"><bdi>مهرجان البحر الأحمر السينمائي</bdi><b class="num">650</b></span><span aria-hidden="true"><bdi>Bupa</bdi><b class="num">800</b></span><span aria-hidden="true"><bdi>جامعة أم القرى</bdi><b class="num">900</b></span><span aria-hidden="true"><bdi>Three Entertainment Solutions</bdi><b class="num">800</b></span><span aria-hidden="true"><bdi>MBC Group</bdi><b class="num">500</b></span><span aria-hidden="true"><bdi>صالح كامل لمراكز الأعمال</bdi><b class="num">500</b></span><span aria-hidden="true"><bdi>Tamer</bdi><b class="num">500</b></span><span aria-hidden="true"><bdi>الشيخ حسن فتني</bdi><b class="num">500</b></span><span aria-hidden="true"><bdi>القنصلية الفلبينية</bdi><b class="num">350</b></span><span aria-hidden="true"><bdi>Avon</bdi><b class="num">300</b></span><span aria-hidden="true"><bdi>مصنع سافيتو</bdi><b class="num">300</b></span><span aria-hidden="true"><bdi>قنصلية بولندا</bdi><b class="num">200</b></span><span aria-hidden="true"><bdi>الخطوط الملكية المغربية</bdi><b class="num">150</b></span><span aria-hidden="true"><bdi>Jordan Aviation</bdi><b class="num">110</b></span><span aria-hidden="true"><bdi>Oman Air</bdi><b class="num">100</b></span><span aria-hidden="true"><bdi>Samarkand Aviation</bdi><b class="num">100</b></span></div></div><a href="#events" class="btn btn-line">الضيافة الخارجية <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a></div>
     </article>
   </div>
 </section>
@@ -893,10 +898,20 @@ a.ct:hover{border-color:rgba(252,184,34,.5)}
 .fcols ul{list-style:none;margin:0;padding:0 0 1rem}
 .fcols li a,.fcols li>span{display:inline-flex;align-items:center;gap:.55rem;min-height:42px;color:var(--ink-n2);font-size:.93rem;transition:color .2s}
 .fcols li a:hover{color:var(--ink-n)}
-.fcols li i{color:var(--accent);font-size:.8rem;width:16px;text-align:center}
+.fcols ul li{line-height:1.5}
+.fcols li a>i,.fcols li>span>i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface-night);border:1px solid var(--line-night);color:var(--accent);font-size:.72rem}
+.fcols li a:hover>i{border-color:rgba(252,184,34,.5);color:var(--primary)}
 @media (min-width:1080px){.fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}.fcols details{border:0}.fcols summary{pointer-events:none;min-height:0;margin-bottom:.8rem}.fcols summary i{display:none}}
-.soc{display:flex;gap:.45rem;margin-top:.5rem}
-.soc a{width:44px;height:44px;border-radius:999px;border:1px solid var(--line-night);display:grid;place-items:center;color:var(--ink-n2);transition:color .2s,border-color .2s;font-size:1rem}
+.soc{display:flex;align-items:center;gap:.5rem;margin-top:1.5rem}
+.soc .handle{font-size:.85rem;color:var(--ink-n2);margin-inline-start:.35rem}
+.bk-badge{display:inline-flex;align-items:center;gap:.8rem;margin-top:1.25rem;padding:.6rem 1rem .6rem .6rem;border-radius:16px;background:var(--surface-night);border:1px solid var(--line-night);transition:border-color .25s}
+.bk-badge:hover{border-color:rgba(252,184,34,.5)}
+.bk-badge>.num{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--primary);color:var(--on-primary);font:600 1.05rem var(--f-display)}
+.bk-badge b{display:block;font-weight:600;font-size:.92rem;direction:ltr;text-align:start}
+.bk-badge small{display:block;color:var(--ink-n2);font-size:.8rem}
+.soc a{flex:none;width:44px;height:44px;border-radius:999px;border:1px solid var(--line-night);background:var(--surface-night);display:grid;place-items:center;color:var(--ink-n);transition:color .2s,border-color .2s,background .2s,transform .3s var(--ease)}
+.soc a i{font-size:1.05rem;width:auto;color:inherit}
+.soc a:hover{background:var(--primary);border-color:var(--primary);color:var(--on-primary);transform:translateY(-2px)}
 .soc a:hover{color:var(--primary);border-color:var(--primary)}
 .f-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:center;justify-content:space-between;padding-top:1.25rem;font-size:.86rem;color:var(--ink-n2)}
 .f-bot nav{display:flex;gap:1.25rem}
@@ -907,16 +922,18 @@ a.ct:hover{border-color:rgba(252,184,34,.5)}
 </style>
 <footer class="foot pattern">
   <div class="wrap">
-    <div class="contact-row">
-      <a class="ct" href="tel:+966126172172" data-track="phone_click"><span class="ic ic-night"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><span><small>اتصل بالاستقبال</small><b class="ltr">012 617 2172</b></span></a>
-      <a class="ct" href="https://wa.me/966537933302" target="_blank" rel="noopener" data-track="whatsapp_click"><span class="ic ic-night"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span><span><small>واتساب</small><b class="ltr">+966 53 793 3302</b></span></a>
-      <a class="ct" href="https://www.google.com/maps/search/?api=1&query=21.56698,39.22460" target="_blank" rel="noopener"><span class="ic ic-night"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><span><small>العنوان</small><b>جدة – التحلية</b></span></a>
-    </div>
     <div class="f-top">
       <div class="f-brand">
         <span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="6" fill="none" stroke="#CFAF38" stroke-width="1"/><path d="M8 11.5l5.2 17 6.8-12.5 6.8 12.5 5.2-17" fill="none" stroke="#FCB822" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="wm" translate="no">WA HOTELS</span></span>
         <p>فندق مستقل في جدة: 137 غرفة وجناحاً، وخمس قاعات مناسبات، وخدمة ضيافة خارجية.</p>
         <span class="tag" translate="no">The Great Hospitality Spirit</span>
+        <div class="soc">
+          <a href="https://www.instagram.com/wahoteljeddah" target="_blank" rel="noopener" aria-label="إنستغرام @wahoteljeddah"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="https://x.com/wahoteljeddah" target="_blank" rel="noopener" aria-label="إكس @wahoteljeddah"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+          <a href="https://wa.me/966537933302" target="_blank" rel="noopener" aria-label="واتساب" data-track="whatsapp_click"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+          <span class="handle ltr">@wahoteljeddah</span>
+        </div>
+        <a class="bk-badge" href="https://www.booking.com/hotel/sa/wa-jeddah.html" target="_blank" rel="noopener"><span class="num">8.7</span><span><b>Booking.com</b><small>من <span class="num">2,113</span> تقييم</small></span></a>
       </div>
       <div class="fcols">
         <details open><summary>الإقامة <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><ul><li><a href="#rooms">الغرف والأجنحة</a></li><li><a href="#offers">العروض والباقات</a></li><li><a href="#">إقامة المعتمرين</a></li><li><a href="#">سياسات الحجز</a></li></ul></details>
@@ -929,10 +946,6 @@ a.ct:hover{border-color:rgba(252,184,34,.5)}
           <li><a href="tel:+966126547700" data-track="phone_click"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="ltr">012 654 7700</span></a></li>
           <li><a href="https://wa.me/966537933302" target="_blank" rel="noopener" data-track="whatsapp_click"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="ltr">+966 53 793 3302</span></a></li>
           <li><span><i class="fa-regular fa-envelope" aria-hidden="true"></i> <span class="pending">الإيميل</span></span></li>
-          <li class="soc">
-            <a href="https://www.instagram.com/wahoteljeddah" target="_blank" rel="noopener" aria-label="إنستغرام @wahoteljeddah"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-            <a href="https://x.com/wahoteljeddah" target="_blank" rel="noopener" aria-label="إكس @wahoteljeddah"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
-          </li>
         </ul></details>
       </div>
     </div>
