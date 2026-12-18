@@ -89,6 +89,7 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
 .reveal.in{opacity:1;transform:none}
 .wsplit .w{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(6px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease);transition-delay:calc(var(--d) * 60ms)}
 .wsplit.in .w{opacity:1;transform:none;filter:none}
+#intro[hidden]{display:none!important}
 #intro{position:fixed;inset:0;z-index:200;background:var(--night);display:grid;place-items:center;transition:clip-path 1s var(--ease) .1s;clip-path:inset(0 0 0 0)}
 #intro.out{clip-path:inset(0 0 100% 0)}
 #intro svg{width:92px;height:92px}
@@ -134,7 +135,39 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
 .ibtn{width:44px;height:44px;display:inline-grid;place-items:center;border-radius:999px;border:0;background:none;color:inherit;cursor:pointer;font:600 .92rem var(--f-display);letter-spacing:.06em;transition:background .2s}
 .ibtn:hover{background:rgba(127,127,127,.14)}
 .ibtn i{font-size:1.05rem}
-.mob{margin-inline-start:auto;display:flex;gap:.35rem;align-items:center}
+.mob{margin-inline-start:auto;display:flex;gap:.45rem;align-items:center}
+.tools{gap:.6rem}
+.lang{display:flex;align-items:center;padding:3px;border-radius:999px;border:1px solid rgba(250,249,247,.28);background:rgba(250,249,247,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lang span,.lang button{min-width:40px;height:38px;padding:0 .5rem;border-radius:999px;display:grid;place-items:center;font:600 .85rem var(--f-display);letter-spacing:.04em;border:0;background:none;color:inherit;cursor:pointer;transition:background .25s,color .25s}
+.lang .on{background:rgba(250,249,247,.95);color:var(--ink)}
+.lang button:hover{background:rgba(250,249,247,.14)}
+.callp{display:flex;align-items:center;gap:.6rem;min-height:46px;padding-block:4px;padding-inline:4px 1rem;border-radius:999px;border:1px solid rgba(250,249,247,.28);background:rgba(250,249,247,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .25s,background .25s}
+.callp:hover{border-color:var(--primary)}
+.callp .ci{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(252,184,34,.16);color:var(--primary);font-size:.8rem;transition:background .25s,color .25s}
+.callp:hover .ci{background:var(--primary);color:var(--on-primary)}
+.callp:hover .ci i{animation:ring .6s ease}
+@keyframes ring{20%,60%{transform:rotate(-14deg)}40%,80%{transform:rotate(14deg)}}
+.callp .cn small{display:block;font-size:.68rem;opacity:.75;line-height:1.3}
+.callp .cn b{display:block;font:500 .85rem/1.3 var(--f-display)}
+@media (max-width:1279px){.callp .cn{display:none}.callp{padding-inline:4px}}
+.hbook{min-height:46px;padding:.5rem 1.2rem;font-size:.93rem;box-shadow:0 10px 24px -12px rgba(252,184,34,.55)}
+.hbook i{font-size:.85rem}
+.mcall,.mmenu{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(250,249,247,.3);background:rgba(250,249,247,.08);color:inherit;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.mcall i{font-size:.85rem;color:var(--primary)}
+.mmenu{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.mmenu span{display:block;width:16px;height:1.5px;border-radius:2px;background:currentColor;transition:width .3s var(--ease)}
+.mmenu span:nth-child(2){width:11px;margin-inline-start:5px}
+.mmenu:hover span:nth-child(2){width:16px;margin:0}
+.solid .lang,.solid .callp,.solid .mcall,.solid .mmenu{border-color:rgba(30,31,32,.14);background:rgba(255,255,255,.55)}
+.solid .lang .on{background:var(--ink);color:var(--paper)}
+.solid .lang button:hover{background:rgba(30,31,32,.07)}
+.solid .callp .ci{background:var(--cream);color:var(--gold-ink)}
+.solid .mcall i{color:var(--gold-ink)}
+@media (max-width:420px){.mob .hbook{padding:.5rem .95rem}.logo small{display:none}}
+.nav>a{position:relative}
+.nav>a::after{content:"";position:absolute;inset-inline:50%;bottom:4px;height:2px;border-radius:2px;background:var(--primary);transition:inset .35s var(--ease)}
+.nav>a.cur::after{inset-inline:.9rem}
+.solid .nav>a::after{background:var(--gold-ink)}
 @media (min-width:1080px){.nav,.tools{display:flex}.mob{display:none}}
 .drawer{position:fixed;inset:0;z-index:70;visibility:hidden}
 .drawer.open{visibility:visible}
@@ -170,13 +203,14 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
       <a href="#location">الموقع</a>
     </nav>
     <div class="tools">
-      <button type="button" class="ibtn" data-en lang="en" aria-label="English version">EN</button>
-      <a href="tel:+966126172172" class="ibtn" aria-label="اتصل بنا: 012 617 2172" data-track="phone_click"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
-      <button type="button" class="btn btn-gold btn-sm" data-book>احجز الآن</button>
+      <div class="lang" role="group" aria-label="اللغة"><span class="on" aria-current="true">ع</span><button type="button" data-en lang="en" aria-label="English version">EN</button></div>
+      <a href="tel:+966126172172" class="callp" aria-label="اتصل بنا: 012 617 2172" data-track="phone_click"><span class="ci"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><span class="cn"><small>اتصل بنا</small><b class="ltr">012 617 2172</b></span></a>
+      <button type="button" class="btn btn-gold hbook" data-book><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> احجز الآن</button>
     </div>
     <div class="mob">
-      <button type="button" class="btn btn-gold btn-sm" data-book>احجز</button>
-      <button type="button" class="ibtn" id="menu-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer"><i class="fa-solid fa-bars-staggered" aria-hidden="true"></i></button>
+      <a href="tel:+966126172172" class="mcall" aria-label="اتصل بنا" data-track="phone_click"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+      <button type="button" class="btn btn-gold hbook" data-book><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> احجز</button>
+      <button type="button" class="mmenu" id="menu-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -1058,6 +1092,7 @@ $$('[data-book]').forEach(b=>b.addEventListener('click',()=>{room=b.dataset.room
   if(!reduce&&!seen&&intro){intro.hidden=false;hold=true;sc[0].classList.remove('on');sl[0].classList.remove('on');
     setTimeout(()=>{intro.classList.add('out');sl[0].classList.add('on');setTimeout(()=>sc[0].classList.add('on'),250);},1150);
     setTimeout(()=>{intro.remove();hold=false;},2300);}
+  else intro?.remove();
   const bar=i=>dots[i].querySelector('.bar span');
   function go(n){cur=(n+sl.length)%sl.length;el=0;
     sl.forEach((x,i)=>x.classList.toggle('on',i===cur));
@@ -1091,6 +1126,10 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&matchMedia('(pointer:
 }
 /* Marquee pause */
 $$('.mpause').forEach(b=>b.addEventListener('click',()=>{const m=b.closest('.marq'),p=!m.classList.contains('paused');m.classList.toggle('paused',p);b.setAttribute('aria-pressed',p);b.setAttribute('aria-label',p?'تشغيل حركة شريط الشركاء':'إيقاف حركة شريط الشركاء');b.innerHTML='<i class="fa-solid '+(p?'fa-play':'fa-pause')+'" aria-hidden="true"></i>';}));
+/* Scrollspy */
+{const links=$$('.nav>a[href^="#"]');const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('cur'));const a=map.get(e.target.id);if(a){a.classList.add('cur');}}}),{rootMargin:'-45% 0px -50% 0px'});
+map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el);});}
 /* Map schematic */
 {const ds=$$('.dist li[data-k]');const set=k=>{ds.forEach(d=>d.classList.toggle('on',d.dataset.k===k));$$('.route,.dest').forEach(r=>r.classList.toggle('on',r.dataset.k===k));};
 ds.forEach(d=>{d.addEventListener('mouseenter',()=>set(d.dataset.k));d.addEventListener('focus',()=>set(d.dataset.k));d.addEventListener('click',()=>set(d.dataset.k));});
