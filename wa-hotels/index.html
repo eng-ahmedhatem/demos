@@ -87,11 +87,20 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
 .ic-glass{width:46px;height:46px;background:rgba(250,249,247,.16);border:1px solid rgba(250,249,247,.35);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:1.05rem}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .reveal.in{opacity:1;transform:none}
+.wsplit .w{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(6px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease);transition-delay:calc(var(--d) * 60ms)}
+.wsplit.in .w{opacity:1;transform:none;filter:none}
+#intro{position:fixed;inset:0;z-index:200;background:var(--night);display:grid;place-items:center;transition:clip-path 1s var(--ease) .1s;clip-path:inset(0 0 0 0)}
+#intro.out{clip-path:inset(0 0 100% 0)}
+#intro svg{width:92px;height:92px}
+#intro path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s var(--ease) .1s forwards}
+#intro rect{opacity:0;animation:fadeR .6s ease .5s forwards}
+@keyframes fadeR{to{opacity:1}}
 .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 .demo-note{font-size:.8rem;color:var(--ink-2);display:inline-flex;gap:.45rem;align-items:center}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true" hidden><svg viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="6" fill="none" stroke="#CFAF38" stroke-width=".8"/><path pathLength="1" d="M8 11.5l5.2 17 6.8-12.5 6.8 12.5 5.2-17" fill="none" stroke="#FCB822" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
 <a href="#main" class="skip">تخطَّ إلى المحتوى</a>
 <div class="sprog" id="sprog" aria-hidden="true"></div>
 <button type="button" class="totop" id="totop" aria-label="العودة لأعلى الصفحة"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
@@ -556,6 +565,21 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
 .dist .v{font-size:.9rem}
 .mapbox{position:relative;border-radius:24px;overflow:hidden;min-height:380px;background:var(--night)}
 .mapbox .photo{position:absolute;inset:0}
+.schem{position:absolute;inset:0;width:100%;height:100%}
+.schem text{fill:#EDE7DC;font:500 15px var(--f-body);text-anchor:middle}
+.schem .sea{fill:rgba(160,210,225,.6);font-size:13px;writing-mode:vertical-rl;letter-spacing:.1em}
+.route{fill:none;stroke:rgba(207,175,56,.35);stroke-width:2;stroke-dasharray:.015 .015;transition:stroke .3s,stroke-width .3s}
+.route.on{stroke:#FCB822;stroke-width:3.5;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.dest circle{fill:#26272A;stroke:rgba(207,175,56,.55);stroke-width:1.5;transition:fill .3s,r .3s}
+.dest.on circle{fill:#FCB822;stroke:#FCB822;r:20}
+.dest.on text{fill:#FCB822}
+.hglow{animation:glow 2.6s ease-in-out infinite;transform-origin:330px 300px}
+@keyframes glow{50%{opacity:.4;transform:scale(1.15)}}
+.schem-note{position:absolute;inset-block-start:1rem;inset-inline-end:1rem;font-size:.78rem;color:var(--ink-n2);background:rgba(21,22,23,.7);border:1px solid var(--line-night);border-radius:999px;padding:.3rem .8rem}
+.dist li{cursor:pointer;transition:border-color .3s,transform .35s var(--ease),box-shadow .3s}
+.dist li:hover,.dist li.on{border-color:var(--gold-ink);transform:translateY(-3px)}
+.dist li.on .ic{background:var(--primary);color:var(--on-primary)}
 .mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .pin{position:absolute;left:50%;top:42%;transform:translate(-50%,-100%);display:grid;place-items:center;width:58px;height:58px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--night);box-shadow:0 16px 30px -10px rgba(0,0,0,.6)}
 .pin svg{rotate:45deg;width:28px;height:28px}
@@ -573,16 +597,36 @@ i.fa-solid,i.fa-regular,i.fa-brands{line-height:1;flex:none}
       <h2 class="h2" id="loc-t">جدة كلها قريبة منك</h2>
       <p class="addr"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> جدة – التحلية، شارع الأمير محمد بن عبدالعزيز</p>
       <ul class="dist">
-        <li><span class="ic"><i class="fa-solid fa-plane-departure" aria-hidden="true"></i></span><span class="w">المطار</span><span class="v pending">__ دقيقة</span></li>
-        <li><span class="ic"><i class="fa-solid fa-road" aria-hidden="true"></i></span><span class="w">طريق الحرمين</span><span class="v pending">__ دقيقة</span></li>
-        <li><span class="ic"><i class="fa-solid fa-train" aria-hidden="true"></i></span><span class="w">محطة قطار الحرمين</span><span class="v pending">__ دقيقة</span></li>
-        <li><span class="ic"><i class="fa-solid fa-water" aria-hidden="true"></i></span><span class="w">الكورنيش</span><span class="v pending">__ دقيقة</span></li>
+        <li data-k="air" tabindex="0"><span class="ic"><i class="fa-solid fa-plane-departure" aria-hidden="true"></i></span><span class="w">المطار</span><span class="v pending">__ دقيقة</span></li>
+        <li data-k="hrm" tabindex="0"><span class="ic"><i class="fa-solid fa-road" aria-hidden="true"></i></span><span class="w">طريق الحرمين</span><span class="v pending">__ دقيقة</span></li>
+        <li data-k="trn" tabindex="0"><span class="ic"><i class="fa-solid fa-train" aria-hidden="true"></i></span><span class="w">محطة قطار الحرمين</span><span class="v pending">__ دقيقة</span></li>
+        <li data-k="cor" tabindex="0"><span class="ic"><i class="fa-solid fa-water" aria-hidden="true"></i></span><span class="w">الكورنيش</span><span class="v pending">__ دقيقة</span></li>
       </ul>
       <a href="https://www.google.com/maps/search/?api=1&query=21.56698,39.22460" target="_blank" rel="noopener" class="btn btn-line"><i class="fa-regular fa-map" aria-hidden="true"></i> افتح الموقع على الخريطة</a>
     </div>
     <div class="mapbox" id="mapbox">
-      <div class="photo" data-par data-alt="جدة"><img src="img/jeddah.webp" alt="واجهة جدة البحرية" width="1464" height="823" loading="lazy" decoding="async"></div>
-      <span class="pin" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 11.5l5.2 17 6.8-12.5 6.8 12.5 5.2-17" fill="none" stroke="#FCB822" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+      <svg class="schem" viewBox="0 0 600 560" role="img" aria-label="مخطط توضيحي لموقع الفندق من المطار وطريق الحرمين ومحطة القطار والكورنيش">
+        <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(250,249,247,.045)"/></pattern>
+        <radialGradient id="glow"><stop offset="0" stop-color="#FCB822" stop-opacity=".35"/><stop offset="1" stop-color="#FCB822" stop-opacity="0"/></radialGradient></defs>
+        <rect width="600" height="560" fill="#1B1C1E"/><rect width="600" height="560" fill="url(#grid)"/>
+        <path d="M0 0H95C80 80 120 140 98 210S70 330 112 390 80 500 100 560H0Z" fill="#14303A"/>
+        <path d="M95 0C80 80 120 140 98 210S70 330 112 390 80 500 100 560" fill="none" stroke="rgba(120,190,210,.35)"/>
+        <text x="48" y="290" class="sea">البحر الأحمر</text>
+        <path d="M470 0V560" stroke="rgba(250,249,247,.16)" stroke-width="10"/><path d="M470 0V560" stroke="rgba(250,249,247,.25)" stroke-dasharray="14 12"/>
+        <path d="M0 300H600" stroke="rgba(250,249,247,.08)" stroke-width="6"/><path d="M330 0V560" stroke="rgba(250,249,247,.08)" stroke-width="6"/>
+        <path class="route" data-k="air" pathLength="1" d="M330 300C330 220 300 150 330 70"/>
+        <path class="route" data-k="hrm" pathLength="1" d="M330 300C390 300 420 290 470 300"/>
+        <path class="route" data-k="trn" pathLength="1" d="M330 300C360 250 380 220 425 175"/>
+        <path class="route" data-k="cor" pathLength="1" d="M330 300C260 320 190 330 125 335"/>
+        <g class="dest" data-k="air"><circle cx="330" cy="70" r="16"/><text x="330" y="38">المطار</text></g>
+        <g class="dest" data-k="hrm"><circle cx="470" cy="300" r="16"/><text x="470" y="345">طريق الحرمين</text></g>
+        <g class="dest" data-k="trn"><circle cx="425" cy="175" r="16"/><text x="455" y="150">محطة القطار</text></g>
+        <g class="dest" data-k="cor"><circle cx="125" cy="335" r="16"/><text x="160" y="375">الكورنيش</text></g>
+        <circle cx="330" cy="300" r="70" fill="url(#glow)" class="hglow"/>
+        <circle cx="330" cy="300" r="26" fill="#1E1F20" stroke="#FCB822" stroke-width="1.5"/>
+        <path d="M318 292l3.1 10.2 4.1-7.5 4.1 7.5 3.1-10.2" transform="translate(4 0)" fill="none" stroke="#FCB822" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <span class="schem-note">مخطط توضيحي · المسافات بانتظار العميل</span>
       <div class="mcard">
         <div><b translate="no">WA Hotels · التحلية</b><span class="ltr">21.56698, 39.22460</span></div>
         <button type="button" class="btn btn-gold btn-sm" id="map-load"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> عرض الخريطة</button>
@@ -1009,6 +1053,11 @@ $$('[data-book]').forEach(b=>b.addEventListener('click',()=>{room=b.dataset.room
   $$('[data-split]').forEach(el=>{const t=el.textContent.trim().split(/\s+/);el.textContent='';t.forEach((w,i)=>{const s=document.createElement('span');s.className='w';s.style.setProperty('--d',i);s.textContent=w;el.append(s);if(i<t.length-1)el.append(' ');});});
   const DUR=6500,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   let cur=0,el=0,last=performance.now(),paused=reduce,hold=false;
+  let seen=false;try{seen=sessionStorage.getItem('wa-intro')==='1';sessionStorage.setItem('wa-intro','1');}catch(_){}
+  const intro=$('#intro');
+  if(!reduce&&!seen&&intro){intro.hidden=false;hold=true;sc[0].classList.remove('on');sl[0].classList.remove('on');
+    setTimeout(()=>{intro.classList.add('out');sl[0].classList.add('on');setTimeout(()=>sc[0].classList.add('on'),250);},1150);
+    setTimeout(()=>{intro.remove();hold=false;},2300);}
   const bar=i=>dots[i].querySelector('.bar span');
   function go(n){cur=(n+sl.length)%sl.length;el=0;
     sl.forEach((x,i)=>x.classList.toggle('on',i===cur));
@@ -1042,10 +1091,14 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&matchMedia('(pointer:
 }
 /* Marquee pause */
 $$('.mpause').forEach(b=>b.addEventListener('click',()=>{const m=b.closest('.marq'),p=!m.classList.contains('paused');m.classList.toggle('paused',p);b.setAttribute('aria-pressed',p);b.setAttribute('aria-label',p?'تشغيل حركة شريط الشركاء':'إيقاف حركة شريط الشركاء');b.innerHTML='<i class="fa-solid '+(p?'fa-play':'fa-pause')+'" aria-hidden="true"></i>';}));
+/* Map schematic */
+{const ds=$$('.dist li[data-k]');const set=k=>{ds.forEach(d=>d.classList.toggle('on',d.dataset.k===k));$$('.route,.dest').forEach(r=>r.classList.toggle('on',r.dataset.k===k));};
+ds.forEach(d=>{d.addEventListener('mouseenter',()=>set(d.dataset.k));d.addEventListener('focus',()=>set(d.dataset.k));d.addEventListener('click',()=>set(d.dataset.k));});
+if(ds[0])set(ds[0].dataset.k);}
 /* Segments expand */
 $$('.seg').forEach(g=>{const on=()=>$$('.seg').forEach(x=>x.classList.toggle('act',x===g));g.addEventListener('mouseenter',on);g.addEventListener('focus',on);});
 /* Map on click */
-$('#map-load').addEventListener('click',function(){const f=document.createElement('iframe');f.src='https://maps.google.com/maps?q=21.56698,39.22460&z=15&hl=ar&output=embed';f.title='خريطة موقع WA Hotels في التحلية';f.loading='lazy';$('#mapbox').append(f);$('.pin','#mapbox')?.remove();this.closest('.mcard').remove();});
+$('#map-load').addEventListener('click',function(){const f=document.createElement('iframe');f.src='https://maps.google.com/maps?q=21.56698,39.22460&z=15&hl=ar&output=embed';f.title='خريطة موقع WA Hotels في التحلية';f.loading='lazy';$('#mapbox').append(f);$('.schem','#mapbox')?.remove();$('.schem-note','#mapbox')?.remove();this.closest('.mcard').remove();});
 
 /* Footer accordion */
 const mq=matchMedia('(min-width:1080px)');
@@ -1055,7 +1108,8 @@ $$('.fcols details').forEach(d=>d.addEventListener('toggle',()=>{if(mq.matches&&
 
 /* Reveal */
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
-  const els=$$('.head,.seg,.room,.fac-top,.fcard,.dist li,.rv,.ev,.acc-card,.faq details,.pcard');
+  $$('.h2:not(.ev .h2)').forEach(h=>{const t=h.textContent.trim().split(/\s+/);h.textContent='';t.forEach((w,i)=>{const sp=document.createElement('span');sp.className='w';sp.style.setProperty('--d',i);sp.textContent=w;h.append(sp);if(i<t.length-1)h.append(' ');});h.classList.add('wsplit');if(h.getBoundingClientRect().top<innerHeight)h.classList.add('in');else{const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){h.classList.add('in');o.disconnect();}},{rootMargin:'0px 0px -10% 0px'});o.observe(h);}});
+  const els=$$('.mark,.seg,.room,.fac-top,.fcard,.dist li,.rv,.ev,.acc-card,.faq details,.pcard');
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
   els.forEach((el,i)=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('reveal');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el);}});
 }
