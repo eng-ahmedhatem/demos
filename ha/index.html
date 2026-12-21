@@ -25,9 +25,9 @@ html,body{background:#0a6874}
   --ink-3:rgba(232,241,242,.84);
   --rule:rgba(232,241,242,.22);
   --rule-2:rgba(232,241,242,.12);
-  --coral:#ff7a5c;            /* buttons & highlights only */
+  --coral:#00c2fa;            /* buttons & highlights only */
   --coral-ink:#020c18;
-  --coral-text:#ffcfc2;       /* coral tint for small text on light water (AA) */
+  --coral-text:#8fe3ff;       /* coral tint for small text on light water (AA) */
   --sand:#d9c7a3;
   --display:"El Messiri","Almarai",system-ui,sans-serif;
   --body:"Almarai",system-ui,sans-serif;
@@ -53,7 +53,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.3;text-wrap:ba
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
 .wrap{padding-left:max(var(--gut),110px);padding-right:var(--gut)} /* room for the depth gauge on the left, in RTL and LTR */
 .sec{position:relative;z-index:3;padding-block:clamp(64px,9vh,108px)}
-.num{font-family:var(--body);font-weight:700;font-size:13px;color:var(--coral-text);font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;padding:4px 12px;border-radius:var(--r-pill);border:1px solid rgba(255,122,92,.45);margin-bottom:16px;align-self:flex-start}
+.num{font-family:var(--body);font-weight:700;font-size:13px;color:var(--coral-text);font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;padding:4px 12px;border-radius:var(--r-pill);border:1px solid rgba(0,194,250,.45);margin-bottom:16px;align-self:flex-start}
 .h2{font-size:clamp(32px,4.2vw,58px);margin-bottom:14px}
 .lead{font-size:clamp(16px,1.2vw,19px);color:var(--ink-2);max-width:50ch}
 .ph{color:var(--coral-text);font-weight:700;white-space:nowrap} /* [placeholder] marker */
@@ -98,7 +98,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.3;text-wrap:ba
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:var(--r-pill);font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s,transform .2s}
 .btn:active{transform:scale(.98)}
 .btn-coral{background:var(--coral);color:var(--coral-ink)}
-.btn-coral:hover{background:#ff9378}
+.btn-coral:hover{background:#4fd5fc}
 .btn-line{border:1px solid var(--ink-3);color:var(--ink)}
 .btn-line:hover{background:var(--ink);color:var(--coral-ink)}
 .btn-sm{min-height:44px;padding:0 18px;font-size:15px}
@@ -263,7 +263,7 @@ a:hover>.arrow,button:hover>.arrow{transform:translateX(-4px)}
 .facts{list-style:none;margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:f}
 .facts li{counter-increment:f;padding:20px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--card-line)}
 .facts li:last-child{grid-column:1/-1}
-.facts li::before{content:counter(f,decimal-leading-zero);display:inline-block;font-size:12.5px;font-weight:700;color:var(--coral-text);padding:2px 10px;border-radius:var(--r-pill);border:1px solid rgba(255,122,92,.45);margin-bottom:12px}
+.facts li::before{content:counter(f,decimal-leading-zero);display:inline-block;font-size:12.5px;font-weight:700;color:var(--coral-text);padding:2px 10px;border-radius:var(--r-pill);border:1px solid rgba(0,194,250,.45);margin-bottom:12px}
 .facts h3{font-size:clamp(18px,1.4vw,21px);margin-bottom:6px;font-weight:600}
 .facts p{font-size:15px;color:var(--ink-2)}
 
@@ -272,7 +272,7 @@ a:hover>.arrow,button:hover>.arrow{transform:translateX(-4px)}
    ========================================================= */
 .voices{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-top:32px}
 .v-big,.v-side figure{border-radius:var(--r-lg);background:var(--card-2);border:1px solid var(--card-line);padding:clamp(22px,2.6vw,36px)}
-.v-big{display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:linear-gradient(160deg,rgba(255,122,92,.14),rgba(2,18,32,.62) 55%)}
+.v-big{display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:linear-gradient(160deg,rgba(0,194,250,.14),rgba(2,18,32,.62) 55%)}
 .v-big blockquote{font-family:var(--display);font-size:clamp(26px,2.6vw,38px);line-height:1.4;font-weight:500}
 .v-big blockquote::before{content:"”";display:block;font-size:2.2em;line-height:.6;color:var(--coral);margin-bottom:10px}
 .v-side{display:grid;gap:14px}
@@ -485,7 +485,7 @@ html.lite #caustics,html.lite #bubbles{display:none}
 .logo-badge.lg{width:84px;height:84px}
 .logo-badge.lg img{width:62px}
 .f-badges{list-style:none;display:flex!important;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.f-badges li{font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:var(--r-pill);border:1px solid rgba(255,122,92,.45);color:var(--coral-text)}
+.f-badges li{font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:var(--r-pill);border:1px solid rgba(0,194,250,.45);color:var(--coral-text)}
 .f-brand .social{margin-top:0}
 .f-col ul a{display:inline-block;padding-block:2px}
 .f-wa{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r-md);background:#25d366;color:#04210f;text-decoration:none;margin-bottom:14px;transition:transform .2s}
@@ -538,14 +538,14 @@ html.lite #caustics,html.lite #bubbles{display:none}
 .cv-stats b{display:block;font-family:var(--display);font-size:clamp(22px,2vw,30px);line-height:1.1}
 .cv-stats span{font-size:12.5px;color:var(--ink-2)}
 .cv-cta{display:flex;gap:10px;flex-wrap:wrap}
-.cv-center{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:24px;padding:20px 22px;border-radius:var(--r-lg);border:1px dashed rgba(255,122,92,.55);background:rgba(255,122,92,.06)}
+.cv-center{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:24px;padding:20px 22px;border-radius:var(--r-lg);border:1px dashed rgba(0,194,250,.55);background:rgba(0,194,250,.06)}
 .cv-center .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:var(--coral-ink)}
 .cv-center .ic svg{width:24px;height:24px}
 .cv-center b{display:block;font-size:17px;margin-bottom:4px}
 .cv-center p{font-size:14.5px;color:var(--ink-2)}
 .cv-sec{margin-top:clamp(40px,6vh,64px)}
 .cv-sec>h2{font-size:clamp(26px,2.4vw,34px);margin-bottom:16px;display:flex;align-items:center;gap:12px}
-.cv-sec>h2 small{font-family:var(--body);font-size:13px;font-weight:700;color:var(--coral-text);padding:3px 10px;border-radius:var(--r-pill);border:1px solid rgba(255,122,92,.45)}
+.cv-sec>h2 small{font-family:var(--body);font-size:13px;font-weight:700;color:var(--coral-text);padding:3px 10px;border-radius:var(--r-pill);border:1px solid rgba(0,194,250,.45)}
 .cv-grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
 .cv-levels{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .cv-levels li{padding:16px 18px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--card-line)}
@@ -566,7 +566,7 @@ html.lite #caustics,html.lite #bubbles{display:none}
 .cv-books li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--card-line)}
 .cv-books small{display:block;font-size:12.5px;color:var(--ink-3);direction:ltr;text-align:right}
 .st{font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:var(--r-pill);background:rgba(37,211,102,.16);color:#8ff0b5;white-space:nowrap}
-.st.low{background:rgba(255,122,92,.18);color:var(--coral-text)}
+.st.low{background:rgba(0,194,250,.18);color:var(--coral-text)}
 .cv-gallery{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:200px 200px;gap:10px}
 .cv-gallery figure{position:relative;border-radius:var(--r-md);overflow:hidden;background:#06283a}
 .cv-gallery figure:first-child{grid-row:span 2}
@@ -627,6 +627,22 @@ html.lite #caustics,html.lite #bubbles{display:none}
 [dir=ltr] .h2,[dir=ltr] .hero h1,[dir=ltr] .cv-info h1{letter-spacing:-.01em}
 [dir=ltr] .hero h1{font-size:clamp(34px,3.8vw,58px)}
 .lang-m{color:var(--ink)}
+
+/* 21. real photos (free-licence, demo only) */
+.ph-img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:transform .8s var(--ease)}
+.shot .ph-img,.cv-portrait .ph-img{position:absolute;inset:0}
+.shot{position:relative}
+.member:hover .ph-img{transform:scale(1.03)}
+
+/* 22. logo: transparent, larger */
+.logo-badge{width:auto;height:auto;border-radius:0;background:none;box-shadow:none}
+.logo-badge img{width:64px;filter:drop-shadow(0 0 1px rgba(232,241,242,.55)) drop-shadow(0 2px 8px rgba(2,12,24,.35))}
+.head .logo-badge img{width:68px}
+.logo-badge.lg{width:auto;height:auto}
+.logo-badge.lg img{width:110px}
+@media (max-width:900px){.head .logo-badge img{width:56px}}
+.brand:hover .logo-badge{transform:none}
+@media (max-width:900px){.hero h1{font-size:30px}.hero-sub{font-size:15.5px}}
 </style>
 
 </head>
@@ -676,12 +692,12 @@ html.lite #caustics,html.lite #bubbles{display:none}
     <div class="stage-shade" id="shade"></div>
     <div class="stage-water" id="stageWater"></div>
     <div class="hero-copy wrap" id="heroCopy">
-      <h1><span>من اختيار المدرب حتى الشهادة،</span><span>نرتّب غوصتك كاملة</span></h1>
-      <div class="wrap-in"><p class="hero-sub">مركز بحري في جدة يختار لك مدرب SSI المناسب، ويتابع حجزك وتسجيلك وسلامتك خطوة بخطوة.</p>
+      <h1><span>من اختيار المدرب لين تستلم شهادتك،</span><span>حنا نرتّب لك الغوصة كاملة</span></h1>
+      <div class="wrap-in"><p class="hero-sub">مركز بحري في جدة، نختار لك مدرب SSI اللي يناسبك، ونتابع حجزك وتسجيلك وسلامتك خطوة بخطوة.</p>
       <div class="hero-row">
         <a class="btn btn-coral" href="#paths">اختر تجربتك
           <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a class="cue" href="#paths"><i aria-hidden="true"></i>مرّر لتنزل معنا</a>
+        <a class="cue" href="#paths"><i aria-hidden="true"></i>انزل معنا</a>
       </div></div>
       <div class="proof"><span class="av-stack" aria-hidden="true"><span class="av" data-av="4"></span><span class="av" data-av="5"></span><span class="av" data-av="6"></span><span class="av" data-av="7"></span></span><span><b>4.9</b> <span class="stars" aria-hidden="true">★★★★★</span> من 640 تقييم على خرائط جوجل</span></div>
     </div>
@@ -694,10 +710,9 @@ html.lite #caustics,html.lite #bubbles{display:none}
   <div class="wrap">
     <div class="paths-top">
       <div>
-        <div class="num">01</div>
-        <h2 class="h2 rv">من أين تحب أن تبدأ؟</h2>
+        <h2 class="h2 rv">وش ودّك تبدأ فيه؟</h2>
       </div>
-      <p class="lead rv">جئت لتستمتع بيوم في البحر، أو لتتعلّم وتحصل على شهادة؟ اختر الطريق، ونحن نرتّب الباقي.</p>
+      <p class="lead rv">جاي تستانس بيوم في البحر، ولا تبي تتعلّم وتاخذ شهادة؟ اختار طريقك، والباقي علينا.</p>
     </div>
     <form class="qbook" id="qbook" aria-label="حجز سريع">
       <label>النشاط
@@ -715,8 +730,8 @@ html.lite #caustics,html.lite #bubbles{display:none}
       <label>عدد الأشخاص
         <select id="qPpl"><option>شخص واحد</option><option selected>شخصان</option><option>3 أشخاص</option><option>4 أشخاص</option><option>5 أشخاص</option><option>6 أشخاص</option></select>
       </label>
-      <button class="btn btn-coral" type="submit">شوف المواعيد المتاحة</button>
-      <p class="qbook-note"><span>تأكيد خلال ساعة على واتساب</span><span>بدون دفع الآن</span><span>إلغاء مجاني قبل 48 ساعة</span></p>
+      <button class="btn btn-coral" type="submit">شوف المواعيد</button>
+      <p class="qbook-note"><span>نأكد لك خلال ساعة على الواتساب</span><span>ما تدفع شي الحين</span><span>إلغاء مجاني قبل 48 ساعة</span></p>
     </form>
     <ul class="stats" aria-label="أرقام المركز">
       <li><b>2016</b><span>سنة التأسيس في جدة</span></li>
@@ -731,7 +746,7 @@ html.lite #caustics,html.lite #bubbles{display:none}
         <div class="path-body">
           <span class="p-kick">للمتعة والاستكشاف</span>
           <h3 class="p-title">الرحلات والتجارب</h3>
-          <p>احجز مباشرة مع المركز، أو اطلب أن نرشّح لك مدربًا يناسب مستواك.</p>
+          <p>احجز مع المركز على طول، أو خلنا نرشّح لك مدرب يناسب مستواك.</p>
           <ul class="chips" aria-label="أنواع الرحلات">
             <li><a href="#trips">رحلات الغوص <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
             <li><a href="#trips">رحلات الجزر <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
@@ -745,7 +760,7 @@ html.lite #caustics,html.lite #bubbles{display:none}
         <div class="path-body">
           <span class="p-kick">للتعلّم والشهادة</span>
           <h3 class="p-title">التدريب والاعتماد SSI</h3>
-          <p>دورات معتمدة من SSI مع مدربين متخصصين، والمركز يتابع طلبك حتى تصدر شهادتك.</p>
+          <p>دورات معتمدة من SSI مع مدربين متخصصين، والمركز يتابع طلبك لين تطلع شهادتك.</p>
           <ul class="chips" aria-label="التدريب">
             <li><a href="#ssi">الدورات <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
             <li><a href="#team">المدربون <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
@@ -762,9 +777,8 @@ html.lite #caustics,html.lite #bubbles{display:none}
 <section class="sec" id="trips" data-depth="12" data-label="التجارب">
   <div class="wrap trips-top">
     <div>
-      <div class="num">02</div>
-      <h2 class="h2 rv">الرحلات التي يعود لها الناس</h2>
-      <p class="lead rv">السعر يشمل ما هو مكتوب في البطاقة. اختر التاريخ وعدد المشاركين في الخطوة التالية.</p>
+      <h2 class="h2 rv">رحلات الناس ترجع لها مرة ثانية</h2>
+      <p class="lead rv">السعر يشمل كل اللي مكتوب في الكرت. التاريخ وعدد الأشخاص تختارهم في الخطوة الجاية.</p>
       <ul class="promises"><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>إلغاء مجاني قبل 48 ساعة</li><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>المعدات مشمولة</li><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>مجموعات حتى 6 أشخاص</li><li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>الدفع بمدى أو Apple Pay</li></ul>
     </div>
     <div class="rail-ctrl">
@@ -783,17 +797,16 @@ html.lite #caustics,html.lite #bubbles{display:none}
       <figcaption class="cap-on">شاطئ التدريب، أبحر</figcaption>
     </figure>
     <div>
-      <div class="num">03</div>
-      <h2 class="h2 rv">أول مرة تغوص؟<br>هذا طبيعي.</h2>
-      <p class="lead">تجربة الغوص الأولى تبدأ في مياه ضحلة مع مدرب بجانبك طوال الوقت. لا تحتاج شهادة ولا خبرة سابقة.</p>
+      <h2 class="h2 rv">أول مرة تغوص؟<br>عادي، كلنا بدينا كذا.</h2>
+      <p class="lead">أول غوصة تبدأ في مية ضحلة والمدرب جنبك طول الوقت. ما تحتاج شهادة ولا خبرة قبل.</p>
       <div class="offer">
         <a class="btn btn-coral" href="#trips">احجز تجربتك الأولى</a>
-        <span>من <b style="font-family:var(--display);font-size:22px;color:var(--ink)">399</b> ريال، لمدة 3 ساعات، والصور تحت الماء هدية</span>
+        <span>من <b style="font-family:var(--display);font-size:22px;color:var(--ink)">399</b> ريال، 3 ساعات، وصور تحت الماء هدية منا</span>
       </div>
       <dl class="qa">
-        <div><dt>هل يجب أن أجيد السباحة؟</dt><dd>يكفي أن ترتاح في الماء، والمدرب معك طوال التجربة.</dd></div>
-        <div><dt>ما أقل سن؟</dt><dd>تبدأ تجارب الأطفال من 10 سنوات بموافقة ولي الأمر.</dd></div>
-        <div><dt>هل أحتاج فحصًا طبيًا؟</dt><dd>تملأ استبيانًا صحيًا قصيرًا، وبعض الحالات تحتاج موافقة طبيب.</dd></div>
+        <div><dt>لازم أعرف أسبح زين؟</dt><dd>يكفي إنك مرتاح في الماء، والمدرب معك من البداية للنهاية.</dd></div>
+        <div><dt>كم أقل عمر؟</dt><dd>الأطفال يقدرون يجربون من عمر 10 سنين بموافقة ولي الأمر.</dd></div>
+        <div><dt>أحتاج فحص طبي؟</dt><dd>تعبّي استبيان صحي قصير، وبعض الحالات تحتاج موافقة دكتور.</dd></div>
       </dl>
     </div>
   </div>
@@ -804,9 +817,8 @@ html.lite #caustics,html.lite #bubbles{display:none}
   <div class="wrap">
     <div class="ssi-grid">
       <div class="ssi-intro">
-        <div class="num">04</div>
-        <h2 class="h2 rv" >التدريب مع المدرب، والمتابعة علينا</h2>
-        <p class="lead">برامج SSI من أول تجربة حتى المستوى الاحترافي. الأسعار تشمل المواد الرقمية ورسوم الشهادة.</p>
+        <h2 class="h2 rv" >أنت تتدرّب، والمتابعة علينا</h2>
+        <p class="lead">برامج SSI من أول تجربة لين المستوى الاحترافي. الأسعار شاملة المواد الرقمية ورسوم الشهادة.</p>
         <figure class="ssi-photo">
           <img src="img/sinai.jpg" alt="غوّاص يسبح بمحاذاة جدار مرجاني في مياه زرقاء عميقة" loading="lazy" width="1400" height="934">
           <figcaption class="cap-on">جدار شعاب أبحر</figcaption>
@@ -825,14 +837,14 @@ html.lite #caustics,html.lite #bubbles{display:none}
       </div>
     </div>
 
-    <h3 id="how" class="how-title rv">أربع خطوات، والمركز في كل واحدة منها</h3>
+    <h3 id="how" class="how-title rv">أربع خطوات، والمركز معك في كل وحدة</h3>
     <ol class="steps">
-      <li><h3>اختر الدورة</h3><p>تراجع المتطلبات والمواعيد والسعر، وتختار مدربًا أو تطلب ترشيحًا.</p><span class="role"><strong>دور المركز:</strong> يتأكد من أهلية المدرب وتوفّر المقعد.</span></li>
-      <li><h3>يراجع المركز طلبك ويؤكده</h3><p>نراجع بياناتك ونثبّت الموعد قبل تحصيل كامل الرسوم.</p><span class="role"><strong>دور المركز:</strong> يؤكد الحجز ويرسل لك التعليمات.</span></li>
-      <li><h3>استكمل التسجيل على MySSI</h3><p>نرسل لك رابط MySSI الرسمي لإكمال ملفك والتوقيع.</p><span class="role"><strong>دور المركز:</strong> يتابع اكتمال التسجيل ويحفظ رقم طلبك.</span></li>
-      <li><h3>تدرّب واحصل على شهادتك</h3><p>تتدرّب مع مدربك، ثم يُستكمل اعتمادك لدى SSI.</p><span class="role"><strong>دور المركز:</strong> يتابع الاعتماد حتى تصدر الشهادة.</span></li>
+      <li><h3>اختر الدورة</h3><p>تشوف المتطلبات والمواعيد والسعر، وتختار مدرب أو تطلب منا نرشّح لك.</p><span class="role"><strong>دور المركز:</strong> يتأكد من أهلية المدرب وتوفّر المقعد.</span></li>
+      <li><h3>يراجع المركز طلبك ويؤكده</h3><p>نراجع بياناتك ونثبّت الموعد قبل ما تدفع المبلغ كامل.</p><span class="role"><strong>دور المركز:</strong> يؤكد الحجز ويرسل لك التعليمات.</span></li>
+      <li><h3>استكمل التسجيل على MySSI</h3><p>نرسل لك رابط MySSI الرسمي عشان تكمّل ملفك وتوقّع.</p><span class="role"><strong>دور المركز:</strong> يتابع اكتمال التسجيل ويحفظ رقم طلبك.</span></li>
+      <li><h3>تدرّب واحصل على شهادتك</h3><p>تتدرّب مع مدربك، وبعدها يكتمل اعتمادك عند SSI.</p><span class="role"><strong>دور المركز:</strong> يتابع الاعتماد حتى تصدر الشهادة.</span></li>
     </ol>
-    <div class="watch"><p>تتابع حالة طلبك في كل لحظة:</p><span>بانتظار المراجعة</span><span>تمت الموافقة</span><span>جارٍ التسجيل لدى SSI</span><span>مكتمل</span></div>
+    <div class="watch"><p>تقدر تتابع طلبك أول بأول:</p><span>بانتظار المراجعة</span><span>تمت الموافقة</span><span>جارٍ التسجيل لدى SSI</span><span>مكتمل</span></div>
   </div>
 </section>
 
@@ -840,11 +852,11 @@ html.lite #caustics,html.lite #bubbles{display:none}
 <section class="sec" id="team" data-depth="30" data-label="المدربون">
   <div class="wrap">
     <div class="team-top">
-      <div><div class="num">05</div><h2 class="h2 rv" style="margin-bottom:0">الناس الذين ستغوص معهم</h2></div>
+      <div><h2 class="h2 rv" style="margin-bottom:0">المدربين اللي بتغوص معهم</h2></div>
       <a class="tlink" href="#/coaches">كل المدربين <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
     </div>
     <ul class="team" id="teamList"></ul>
-    <p style="margin-top:20px;font-size:14px;color:var(--ink-2)">الحجز يمر عبر المركز دائمًا، ونحن ننسّق مع المدرب.</p>
+    <p style="margin-top:20px;font-size:14px;color:var(--ink-2)">الحجز دايم يمر عن طريق المركز، وحنا ننسّق مع المدرب.</p>
   </div>
 </section>
 
@@ -852,15 +864,14 @@ html.lite #caustics,html.lite #bubbles{display:none}
 <section class="sec" id="safety" data-depth="33" data-label="السلامة" data-calm>
   <div class="wrap why-grid">
     <div>
-      <div class="num">06</div>
-      <h2 class="h2 rv">ما نفعله قبل أن تلمس الماء</h2>
-      <p class="lead">نعمل في جدة منذ 2016، وكل ما هنا تقدر تسأل عنه وتشوفه بنفسك قبل الرحلة.</p>
+      <h2 class="h2 rv">وش نسوي قبل ما تنزل الماء</h2>
+      <p class="lead">نشتغل في جدة من 2016، وكل اللي هنا تقدر تسأل عنه وتشوفه بعينك قبل الرحلة.</p>
       <ol class="facts">
-        <li><div><h3>مدربون معتمدون من SSI</h3><p>نراجع شهادة كل مدرب ومستوى اعتماده، ولا يدرّس إلا ما يحق له تدريسه.</p></div></li>
-        <li><div><h3>تعليمات سلامة قبل كل غوصة</h3><p>إحاطة عن الموقع والعمق والإشارات وخطة الطوارئ، قبل النزول في كل مرة.</p></div></li>
-        <li><div><h3>فحص المعدات</h3><p>تُفحص كل قطعة قبل تسليمها، ويُحفظ سجل الصيانة. صيانة شاملة كل 6 أشهر.</p></div></li>
-        <li><div><h3>مواقع غوص نعرفها في جدة</h3><p>نختار الموقع حسب مستواك وحالة البحر في يومها. شرم أبحر، جزيرة بياضة، حطام ستافونوس.</p></div></li>
-        <li><div><h3>تأمين وتصاريح</h3><p>تأمين حوادث يشمل كل مشارك، وتصاريح بحرية سارية لكل رحلة، وأكسجين إسعافي وحقيبة طوارئ على كل قارب.</p></div></li>
+        <li><div><h3>مدربون معتمدون من SSI</h3><p>نتأكد من شهادة كل مدرب ومستوى اعتماده، وما يدرّس إلا اللي مسموح له فيه.</p></div></li>
+        <li><div><h3>تعليمات سلامة قبل كل غوصة</h3><p>نشرح لك الموقع والعمق والإشارات وخطة الطوارئ قبل كل نزلة.</p></div></li>
+        <li><div><h3>فحص المعدات</h3><p>كل قطعة تنفحص قبل ما نسلّمك إياها، وعندنا سجل صيانة. صيانة شاملة كل 6 شهور.</p></div></li>
+        <li><div><h3>مواقع غوص نعرفها في جدة</h3><p>نختار الموقع على حسب مستواك وحالة البحر ذاك اليوم: شرم أبحر، جزيرة بياضة، حطام ستافونوس.</p></div></li>
+        <li><div><h3>تأمين وتصاريح</h3><p>تأمين حوادث لكل مشارك، وتصاريح بحرية سارية لكل رحلة، وأكسجين وشنطة إسعافات على كل قارب.</p></div></li>
       </ol>
     </div>
     <figure class="why-photo">
@@ -873,16 +884,15 @@ html.lite #caustics,html.lite #bubbles{display:none}
 <!-- ======================= 9. VOICES — 36m ======================= -->
 <section class="sec" id="voices" data-depth="36" data-label="آراء العملاء">
   <div class="wrap">
-    <div class="num">07</div>
-    <h2 class="h2 rv">ماذا قالوا بعد الصعود</h2>
+    <h2 class="h2 rv">وش قالوا بعد ما طلعوا</h2>
     <div class="voices">
       <figure class="v-big">
         <blockquote>كنت خايفة من الماء العميق، وريم ما تركتني لحظة. بعد عشر دقايق نسيت الخوف وصرت أتفرج على السمك. أول مرة، وأكيد مو آخر مرة.</blockquote>
-        <figcaption class="who"><span class="av" data-av="5"></span><span><b>سارة م.</b><small><span class="stars">★★★★★</span> تجربة الغوص الأولى</small></span></figcaption>
+        <figcaption class="who"><span class="av" data-av="6"></span><span><b>سارة م.</b><small><span class="stars">★★★★★</span> تجربة الغوص الأولى</small></span></figcaption>
       </figure>
       <div class="v-side">
         <figure><blockquote>رحلة بياضة كانت مرتبة من أول ما ركبنا القارب لين رجعنا. الأكل حلو والمياه صافية بشكل ما توقعته.</blockquote><figcaption class="who"><span class="av" data-av="4"></span><span><b>خالد ع.</b><small><span class="stars">★★★★★</span> رحلة جزيرة بياضة</small></span></figcaption></figure>
-        <figure><blockquote>كل خطوة في دورة Open Water كانت واضحة، والمركز كان يبلغني وين وصل طلبي لين طلعت الشهادة.</blockquote><figcaption class="who"><span class="av" data-av="6"></span><span><b>يوسف ح.</b><small><span class="stars">★★★★★</span> دورة Open Water</small></span></figcaption></figure>
+        <figure><blockquote>كل خطوة في دورة Open Water كانت واضحة، والمركز كان يبلغني وين وصل طلبي لين طلعت الشهادة.</blockquote><figcaption class="who"><span class="av" data-av="5"></span><span><b>يوسف ح.</b><small><span class="stars">★★★★★</span> دورة Open Water</small></span></figcaption></figure>
       </div>
     </div>
     <figure class="voices-band">
@@ -894,15 +904,15 @@ html.lite #caustics,html.lite #bubbles{display:none}
 <!-- ======================= 10. PARTNERS STRIP — 38m ======================= -->
 <aside class="strip" id="partners" data-depth="38" data-label="الشراكات" aria-label="الشراكات">
   <div class="wrap"><div class="strip-in">
-    <p>فندق، شركة، أو منظم رحلات؟ نصمم معك برنامجًا بحريًا لضيوفك أو فريقك.</p>
-    <a class="btn btn-dark" href="/company-profile/">ناقش شراكة <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <p>عندك فندق أو شركة أو تنظّم رحلات؟ نسوي معك برنامج بحري لضيوفك أو فريقك.</p>
+    <a class="btn btn-dark" href="/company-profile/">خلنا نتكلم شراكة <svg class="arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4m5-5l-5 5 5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
   </div></div>
 </aside>
 
 <!-- ======================= 11. FAQ — 39m ======================= -->
 <section class="sec faq" id="faq" data-depth="39" data-label="أسئلة" data-calm>
   <div class="wrap faq-grid">
-    <div><div class="num">08</div><h2 class="h2 rv">قبل أن تسأل</h2><p class="lead">لم تجد إجابتك؟ راسلنا على واتساب ونرد عليك.</p></div>
+    <div><h2 class="h2 rv">أسئلة تتكرر علينا</h2><p class="lead">ما لقيت جوابك؟ كلمنا واتساب ونرد عليك.</p></div>
     <div id="faqList"></div>
   </div>
 </section>
@@ -912,8 +922,8 @@ html.lite #caustics,html.lite #bubbles{display:none}
 <footer class="foot" id="bottom" data-depth="40" data-label="القاع">
   <div class="wrap">
     <div class="foot-cta">
-      <div><p class="bottom-line">وصلت إلى القاع.</p><p class="foot-lead">هنا هدوء كامل. وإن أردت الصعود ثانية، فالحجز على بُعد ضغطة.</p></div>
-      <div class="foot-cta-btns"><a class="btn btn-coral" href="#qbook">احجز غوصتك الآن</a><a class="btn btn-line" href="#bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3.2 2.3 6 5.5 6.5l1-1.4-1.8-1-1 .8c-1-.5-2-1.4-2.4-2.4l.8-1-1-1.8z" fill="currentColor" stroke="none"/></svg>تكلّم معنا على واتساب</a></div>
+      <div><p class="bottom-line">وصلت القاع.</p><p class="foot-lead">هنا الهدوء كله. ولا تبي تطلع؟ الحجز بضغطة وحدة.</p></div>
+      <div class="foot-cta-btns"><a class="btn btn-coral" href="#qbook">احجز غوصتك</a><a class="btn btn-line" href="#bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3.2 2.3 6 5.5 6.5l1-1.4-1.8-1-1 .8c-1-.5-2-1.4-2.4-2.4l.8-1-1-1.8z" fill="currentColor" stroke="none"/></svg>كلمنا واتساب</a></div>
     </div>
     <div class="foot-main">
       <div class="f-brand">
@@ -950,18 +960,18 @@ html.lite #caustics,html.lite #bubbles{display:none}
           <path d="M600 92c-20 4-34 2-44-6" stroke="rgba(232,241,242,.35)" stroke-width="1.2" fill="none"/>
           <ellipse cx="330" cy="120" rx="34" ry="12" fill="#0b2a3e" stroke="rgba(232,241,242,.35)"/>
           <g font-family="Almarai,sans-serif" font-size="14" fill="#e8f1f2" text-anchor="middle">
-            <circle cx="596" cy="140" r="9" fill="#ff7a5c"/><circle cx="596" cy="140" r="18" fill="none" stroke="#ff7a5c" stroke-opacity=".45"/><text x="680" y="145" text-anchor="start" font-weight="700">أقصى الأعماق</text>
+            <circle cx="596" cy="140" r="9" fill="#00c2fa"/><circle cx="596" cy="140" r="18" fill="none" stroke="#00c2fa" stroke-opacity=".45"/><text x="680" y="145" text-anchor="start" font-weight="700">أقصى الأعماق</text>
             <circle cx="548" cy="86" r="6" fill="#e8f1f2"/><text x="548" y="66">شرم أبحر</text>
             <circle cx="330" cy="120" r="6" fill="#e8f1f2"/><text x="330" y="100">جزيرة بياضة</text>
             <circle cx="430" cy="214" r="6" fill="#e8f1f2"/><text x="430" y="244">حطام ستافونوس</text>
             <text x="200" y="40" font-size="13" fill="rgba(232,241,242,.5)">البحر الأحمر</text><text x="780" y="270" font-size="13" fill="rgba(232,241,242,.6)">جدة</text>
           </g>
-          <g stroke="rgba(255,122,92,.6)" stroke-dasharray="4 6" fill="none"><path d="M588 136C570 110 560 96 552 90"/><path d="M586 142C480 150 380 140 338 124"/><path d="M588 146C540 180 480 200 436 212"/></g>
+          <g stroke="rgba(0,194,250,.6)" stroke-dasharray="4 6" fill="none"><path d="M588 136C570 110 560 96 552 90"/><path d="M586 142C480 150 380 140 338 124"/><path d="M588 146C540 180 480 200 436 212"/></g>
         </svg>
       </div>
       <div class="f-news">
-        <h4>الدفعات الجديدة أولًا</h4>
-        <p>نرسل لك مواعيد الدورات والرحلات الجديدة مرة في الشهر، بدون إزعاج.</p>
+        <h4>أول من يعرف بالدفعات الجديدة</h4>
+        <p>نرسل لك المواعيد الجديدة مرة بالشهر، بدون إزعاج.</p>
         <form class="news-form" onsubmit="event.preventDefault();this.querySelector('button').textContent=document.documentElement.lang==='en'?'Subscribed':'تم الاشتراك';"><input type="email" required placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني"><button class="btn btn-coral btn-sm" type="submit">اشترك</button></form>
         <p class="pay">ندفع بأمان عبر <span>مدى</span><span>Apple Pay</span><span>Visa</span><span>Mastercard</span></p>
       </div>
@@ -1038,63 +1048,56 @@ document.getElementById('rail').innerHTML = trips.map(t => `
 
 /* demo avatars: simple illustrated busts, not real people */
 const AV = [
-  {bg:'#1d6f7a', skin:'#c98e62', hair:'#1f1a17', shirt:'#ff7a5c', style:'short', beard:1},
+  {bg:'#1d6f7a', skin:'#c98e62', hair:'#1f1a17', shirt:'#00c2fa', style:'short', beard:1},
   {bg:'#2a5d84', skin:'#e0b08a', hair:'#3a2a22', shirt:'#e8f1f2', style:'hijab', hijab:'#0f3b52'},
   {bg:'#3b6b5f', skin:'#a8714d', hair:'#141414', shirt:'#0d7f8b', style:'curly', beard:0},
   {bg:'#6a4e7a', skin:'#d9a57c', hair:'#2b201b', shirt:'#d9c7a3', style:'hijab', hijab:'#c45d4a'},
   {bg:'#24607a', skin:'#d29b72', hair:'#1b1512', shirt:'#e8f1f2', style:'short', beard:0},
   {bg:'#7a5a3a', skin:'#e6b892', hair:'#2a1d16', shirt:'#0d7f8b', style:'hijab', hijab:'#e8f1f2'},
-  {bg:'#2f6a55', skin:'#b47b55', hair:'#111', shirt:'#ff7a5c', style:'curly', beard:1},
+  {bg:'#2f6a55', skin:'#b47b55', hair:'#111', shirt:'#00c2fa', style:'curly', beard:1},
   {bg:'#4b5f8a', skin:'#f0c7a2', hair:'#5a3a24', shirt:'#d9c7a3', style:'bun'}
 ];
-const avatar = i => { const a = AV[i % AV.length];
-  const hair = a.style === 'short' ? `<path d="M25 33c-1-12 6-19 15-19s16 7 15 19c-2-6-7-9-15-9s-13 3-15 9z" fill="${a.hair}"/>`
-    : a.style === 'curly' ? `<g fill="${a.hair}"><circle cx="30" cy="22" r="6"/><circle cx="38" cy="18" r="7"/><circle cx="47" cy="20" r="6.5"/><circle cx="53" cy="27" r="5"/><circle cx="26" cy="29" r="5"/></g>`
-    : a.style === 'bun' ? `<g fill="${a.hair}"><circle cx="40" cy="13" r="6"/><path d="M25 35c-1-13 6-20 15-20s16 7 15 20c-3-7-8-10-15-10s-12 3-15 10z"/></g>` : '';
-  const hij = a.style === 'hijab' ? `<path d="M21 38c0-15 8-24 19-24s19 9 19 24v12c0 8-9 12-19 12s-19-4-19-12z" fill="${a.hijab}"/>` : '';
-  const face = a.style === 'hijab' ? `<ellipse cx="40" cy="37" rx="11.5" ry="13.5" fill="${a.skin}"/>` : `<ellipse cx="40" cy="35" rx="14" ry="16" fill="${a.skin}"/>`;
-  const beard = a.beard ? `<path d="M27 37c1 10 6 15 13 15s12-5 13-15c-3 5-7 6-13 6s-10-1-13-6z" fill="${a.hair}"/>` : '';
-  return `<svg viewBox="0 0 80 80" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="80" height="80" fill="${a.bg}"/><path d="M8 80c2-15 15-23 32-23s30 8 32 23z" fill="${a.shirt}"/><rect x="34" y="45" width="12" height="13" rx="4" fill="${a.skin}" opacity=".9"/>${hij}${face}${hair}${beard}<circle cx="35" cy="35" r="1.7" fill="#1b1b1b"/><circle cx="45" cy="35" r="1.7" fill="#1b1b1b"/><path d="M36 42c2.2 2 5.8 2 8 0" stroke="#5a2e22" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`; };
+const avatar = i => `<img class="ph-img" src="img/people/${i < 4 ? 'c' : 'a'}${i}.jpg" alt="" loading="lazy">`; /* free-licence Pexels photos, demo only */
 
 
 /* demo instructor data: public profile only (no certificate numbers) */
 const COACHES = [
   {id:'faisal', first:'فيصل', av:0, name:'كابتن فيصل العمري', role:'مدرب SSI منذ 2014', years:12, certified:640, rate:'4.9', reviews:128,
    spec:['المياه المفتوحة','التحكم في الطفو','الغوص الليلي'], langs:'العربية، الإنجليزية',
-   bio:'بدأ الغوص في شعاب جدة قبل أكثر من 15 عامًا، ويؤمن أن الثقة تبدأ من التحكم في الطفو. يدرّب في مجموعات صغيرة لا تزيد عن 4 طلاب، ويحب أن يرى طالبه يطفو بهدوء فوق الشعاب من أول غوصة مفتوحة.',
+   bio:'بدأ يغوص في شعاب جدة من أكثر من 15 سنة، ويشوف إن الثقة تبدأ من التحكم في الطفو. يدرّب مجموعات صغيرة ما تزيد عن 4 طلاب، ويحب يشوف طالبه طافي بهدوء فوق الشعاب من أول غوصة.',
    levels:[['Open Water Instructor','مدرب المياه المفتوحة'],['Advanced Adventurer Instructor','مدرب الغوص المتقدم'],['Perfect Buoyancy Specialty','تخصص الطفو المثالي'],['Night & Limited Visibility','تخصص الغوص الليلي']],
    courses:[['جرّب الغوص','Try Scuba','يوم واحد','399'],['غوّاص المياه المفتوحة','Open Water Diver','4 أيام','1,850'],['الغوّاص المتقدّم','Advanced Adventurer','3 أيام','1,450'],['الطفو المثالي','Perfect Buoyancy','يوم واحد','650']],
    books:[['حقيبة Open Water الرقمية','SSI Digital Kit','350'],['سجل الغوص الرسمي','SSI Logbook','90']],
    batches:[['9 يناير 2027','غوّاص المياه المفتوحة','شرم أبحر','متاح'],['23 يناير 2027','الغوّاص المتقدّم','حطام ستافونوس','مقاعد قليلة'],['6 فبراير 2027','الطفو المثالي','شرم أبحر','متاح']],
    gallery:['trainA','wall','sinai'],
-   said:[[4,'خالد ع.','فيصل صبور جدًا، وخلاني أتحكم في الطفو قبل ما أنتبه إني تعلمت.','دورة Open Water'],[7,'يوسف ح.','أفضل شيء إن المجموعة صغيرة، فكل واحد ياخذ وقته كامل مع المدرب.','الغوّاص المتقدّم']]},
+   said:[[4,'خالد ع.','فيصل صبور جدًا، وخلاني أتحكم في الطفو قبل ما أنتبه إني تعلمت.','دورة Open Water'],[5,'يوسف ح.','أفضل شيء إن المجموعة صغيرة، فكل واحد ياخذ وقته كامل مع المدرب.','الغوّاص المتقدّم']]},
   {id:'reem', first:'ريم', av:1, name:'ريم الحربي', role:'مدربة SSI منذ 2018', years:8, certified:410, rate:'5.0', reviews:96,
-   spec:['تجربة الغوص الأولى','الناشئون','مجموعات السيدات'], langs:'العربية، الإنجليزية',
-   bio:'متخصصة في أول غوصة. تعرف أن الخوف من الماء العميق طبيعي، فتبدأ معك في الماء الضحل وتشرح كل إشارة قبل النزول. تدرّب الناشئين من عمر 10 سنوات، وتقود مجموعات السيدات في المركز.',
+   spec:['تجربة الغوص الأولى','الناشئون','مجموعات البنات'], langs:'العربية، الإنجليزية',
+   bio:'متخصصة في أول غوصة. تعرف إن الخوف من الماء العميق شي طبيعي، فتبدأ معك في الضحل وتشرح لك كل إشارة قبل النزول. تدرّب الصغار من عمر 10 سنين، ومسؤولة عن مجموعات البنات في المركز.',
    levels:[['Open Water Instructor','مدربة المياه المفتوحة'],['Scuba Rangers Instructor','مدربة برنامج الناشئين'],['Try Scuba Leader','قائدة تجارب الغوص الأولى'],['React Right','الإسعافات الأولية والأكسجين']],
    courses:[['جرّب الغوص','Try Scuba','يوم واحد','399'],['برنامج الناشئين','Scuba Rangers','يومان','900'],['غوّاص المياه المفتوحة','Open Water Diver','4 أيام','1,850']],
    books:[['حقيبة Open Water الرقمية','SSI Digital Kit','350'],['كتيّب الناشئين','Scuba Rangers Kit','220']],
    batches:[['كل سبت','جرّب الغوص','شاطئ التدريب، أبحر','متاح'],['16 يناير 2027','برنامج الناشئين','شرم أبحر','متاح'],['30 يناير 2027','غوّاص المياه المفتوحة (سيدات)','شرم أبحر','مقاعد قليلة']],
    gallery:['trainB','snorkel','anthias'],
-   said:[[5,'سارة م.','كنت خايفة من الماء العميق، وريم ما تركتني لحظة. أول مرة، وأكيد مو آخر مرة.','تجربة الغوص الأولى'],[6,'لينا ح.','بنتي عمرها 11 سنة وصارت تطلب الغوص كل أسبوع.','برنامج الناشئين']]},
+   said:[[6,'سارة م.','كنت خايفة من الماء العميق، وريم ما تركتني لحظة. أول مرة، وأكيد مو آخر مرة.','تجربة الغوص الأولى'],[7,'فهد س.','بنتي عمرها 11 سنة وصارت تطلب الغوص كل أسبوع.','برنامج الناشئين']]},
   {id:'omar', first:'عمر', av:2, name:'عمر باوزير', role:'مدرب مدربين SSI', years:15, certified:870, rate:'4.9', reviews:154,
    spec:['الإنقاذ','مرشد الغوص','الإسعافات الأولية'], langs:'العربية، الإنجليزية، الفرنسية',
-   bio:'يدرّب الغواصين المحترفين والمدربين الجدد. خبرته في الإنقاذ وإدارة الحوادث جعلته مسؤول السلامة في المركز، وهو من يراجع خطة الطوارئ قبل كل رحلة.',
+   bio:'يدرّب الغواصين المحترفين والمدربين الجدد. خبرته في الإنقاذ خلّته مسؤول السلامة في المركز، وهو اللي يراجع خطة الطوارئ قبل كل رحلة.',
    levels:[['Instructor Trainer','مدرب المدربين'],['Stress & Rescue Instructor','مدرب الضغط والإنقاذ'],['Dive Guide Instructor','مدرب مرشد الغوص'],['React Right Instructor','مدرب الإسعافات الأولية']],
    courses:[['الضغط والإنقاذ','Stress & Rescue','3 أيام','1,650'],['الإسعافات الأولية والأكسجين','React Right','يوم واحد','550'],['مرشد الغوص','Dive Guide','6 أسابيع','4,900']],
    books:[['حقيبة الإنقاذ الرقمية','Stress & Rescue Kit','390'],['دليل مرشد الغوص','Dive Guide Kit','650']],
    batches:[['14 يناير 2027','الضغط والإنقاذ','شرم أبحر','متاح'],['1 فبراير 2027','مرشد الغوص','جدة','التسجيل مفتوح']],
    gallery:['boat','deck','wall'],
-   said:[[4,'خالد ع.','دورة الإنقاذ مع عمر غيّرت طريقة تفكيري تحت الماء بالكامل.','الضغط والإنقاذ'],[7,'يوسف ح.','منظم جدًا وكل شيء مكتوب وواضح من أول يوم.','مرشد الغوص']]},
+   said:[[4,'خالد ع.','دورة الإنقاذ مع عمر غيّرت طريقة تفكيري تحت الماء بالكامل.','الضغط والإنقاذ'],[5,'يوسف ح.','منظم جدًا وكل شيء مكتوب وواضح من أول يوم.','مرشد الغوص']]},
   {id:'noura', first:'نورة', av:3, name:'نورة القحطاني', role:'مدربة SSI منذ 2020', years:6, certified:290, rate:'4.8', reviews:71,
    spec:['الغوص المتقدّم','التصوير تحت الماء','النيتروكس'], langs:'العربية، الإنجليزية',
-   bio:'مصورة تحت الماء قبل أن تكون مدربة. تعلّمك كيف تقترب من الحياة البحرية دون أن تلمسها، وكيف تخرج بصور تستحق المشاركة من غوصتك الأولى بالكاميرا.',
+   bio:'مصوّرة تحت الماء قبل ما تصير مدربة. تعلّمك كيف تقرّب من الحياة البحرية بدون ما تلمسها، وتطلع بصور تستاهل تنشرها من أول غوصة بالكاميرا.',
    levels:[['Open Water Instructor','مدربة المياه المفتوحة'],['Photo & Video Specialty','تخصص التصوير تحت الماء'],['Enriched Air Nitrox','تخصص النيتروكس'],['Marine Ecology','البيئة البحرية']],
    courses:[['الغوّاص المتقدّم','Advanced Adventurer','3 أيام','1,450'],['التصوير تحت الماء','Photo & Video','يومان','1,100'],['النيتروكس','Enriched Air Nitrox','يوم واحد','750']],
    books:[['حقيبة التصوير الرقمية','Photo & Video Kit','320'],['حقيبة النيتروكس','Nitrox Kit','280']],
    batches:[['12 يناير 2027','التصوير تحت الماء','جزيرة بياضة','متاح'],['26 يناير 2027','النيتروكس','شرم أبحر','متاح']],
    gallery:['anthias','sinai','snorkel'],
-   said:[[6,'لينا ح.','رجعت بأحلى صور التقطتها في حياتي، ونورة كانت تعدّل لي الإعدادات تحت الماء.','التصوير تحت الماء'],[5,'سارة م.','شرحها للبيئة البحرية خلاني أشوف الشعاب بعين ثانية.','الغوّاص المتقدّم']]}
+   said:[[7,'فهد س.','رجعت بأحلى صور التقطتها في حياتي، ونورة كانت تعدّل لي الإعدادات تحت الماء.','التصوير تحت الماء'],[6,'سارة م.','شرحها للبيئة البحرية خلاني أشوف الشعاب بعين ثانية.','الغوّاص المتقدّم']]}
 ];
 const coachCard = m => `
   <li class="member">
@@ -1121,12 +1124,12 @@ document.getElementById('qbook').addEventListener('submit', e => {
 });
 
 const faq = [
-  ['ما سياسة الإلغاء والاسترداد؟','الإلغاء مجاني حتى 48 ساعة قبل الرحلة مع استرداد كامل. بعدها يُسترد 50%، وإذا ألغينا نحن بسبب الطقس تسترد المبلغ كاملًا أو تختار موعدًا آخر.'],
-  ['ماذا أحضر معي؟','ملابس سباحة، منشفة، واقي شمس صديق للشعاب، وماء. المعدات كاملة متوفرة في المركز ومشمولة في السعر.'],
-  ['ماذا يحدث إذا كان الطقس سيئًا؟','نقرر قبل الرحلة بليلة حسب نشرة البحر، ونرسل لك رسالة على واتساب بموعد بديل أو استرداد كامل.'],
-  ['ما أفضل موسم للغوص في جدة؟','الغوص متاح طوال السنة. أفضل رؤية من مارس إلى يونيو ومن سبتمبر إلى نوفمبر، وحرارة الماء بين 24 و31 درجة.'],
-  ['كيف أدفع؟','بمدى أو Apple Pay أو بطاقة ائتمان. في الدورات تدفع عربون 30%، والباقي بعد تأكيد المركز للموعد.'],
-  ['هل يمكن أن أختار مدربًا معينًا؟','نعم، أو نرشّح لك مدربًا حسب الدورة ولغتك ومواعيدك، والمركز يؤكد الحجز في الحالتين.']
+  ['لو ألغيت، ترجع فلوسي؟','الإلغاء مجاني لين 48 ساعة قبل الرحلة وترجع لك فلوسك كاملة. بعدها نرجّع 50%، ولو ألغينا حنا بسبب الجو ترجع لك كاملة أو تختار موعد ثاني.'],
+  ['وش أجيب معي؟','لبس سباحة، منشفة، واقي شمس ما يضر الشعاب، وموية. المعدات كلها عندنا وداخلة في السعر.'],
+  ['وإذا الجو خربان؟','نقرر الليلة اللي قبل على حسب نشرة البحر، ونرسل لك واتساب بموعد ثاني أو نرجّع لك فلوسك كاملة.'],
+  ['متى أحلى وقت للغوص في جدة؟','الغوص طول السنة. أوضح رؤية من مارس لين يونيو ومن سبتمبر لين نوفمبر، والماء حرارته بين 24 و31 درجة.'],
+  ['كيف أدفع؟','مدى أو Apple Pay أو بطاقة ائتمانية. في الدورات تدفع عربون 30%، والباقي بعد ما نأكد لك الموعد.'],
+  ['أقدر أختار مدرب معيّن؟','أكيد، أو نرشّح لك مدرب على حسب الدورة ولغتك ووقتك، وفي الحالتين المركز هو اللي يأكد الحجز.']
 ];
 document.getElementById('faqList').innerHTML = faq.map(([q,a]) =>
   `<details><summary>${q}<i aria-hidden="true"></i></summary><p class="ans">${a.replace(/\[(.+?)\]/g,'<span class="ph" style="white-space:normal">[$1]</span>')}</p></details>`).join('');
@@ -1259,7 +1262,7 @@ window.__goTo = el => { const head = parseInt(getComputedStyle(root).getProperty
    ========================================================= */
 const cv = document.getElementById('caustics');
 let gl = null, uT, uR, uK, running = true, cvVisible = true;
-if (!lite) {
+if (!lite && !mobile) {
   try { gl = cv.getContext('webgl', {alpha:true, premultipliedAlpha:true, antialias:false}); } catch (e) {}
   if (gl) {
     const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
@@ -1295,7 +1298,7 @@ const TITLE = document.title;
    M. LANGUAGE SWITCH (Arabic ⇄ English, same page)
    Arabic stays the source; English comes from this dictionary.
    ========================================================= */
-const EN = {"م": "m", "السطح": "Surface", "الرحلات": "Trips", "دورات SSI": "SSI courses", "المدربون": "Instructors", "عن المركز": "About us", "الشراكات": "Partnerships", "احجز الآن": "Book now", "من اختيار المدرب حتى الشهادة،": "From choosing your instructor to your certificate,", "نرتّب غوصتك كاملة": "we plan your whole dive", "مركز بحري في جدة يختار لك مدرب SSI المناسب، ويتابع حجزك وتسجيلك وسلامتك خطوة بخطوة.": "A marine center in Jeddah that matches you with the right SSI instructor and follows your booking, registration and safety step by step.", "اختر تجربتك": "Choose your experience", "مرّر لتنزل معنا": "Scroll to dive in", "من 640 تقييم على خرائط جوجل": "from 640 Google Maps reviews", "تحت السطح، كل متر له مدربه وبرنامجه.": "Below the surface, every metre has its instructor and its program.", "من أين تحب أن تبدأ؟": "Where would you like to start?", "جئت لتستمتع بيوم في البحر، أو لتتعلّم وتحصل على شهادة؟ اختر الطريق، ونحن نرتّب الباقي.": "Here for a day at sea, or to learn and get certified? Pick your path and we arrange the rest.", "النشاط": "Activity", "غوص على شعاب أبحر · من 450 ر.س": "Obhur reef dive · from SAR 450", "رحلة جزيرة بياضة · من 350 ر.س": "Bayada Island trip · from SAR 350", "سنوركل فوق الشعاب · من 220 ر.س": "Reef snorkeling · from SAR 220", "غوص حطام ستافونوس · من 650 ر.س": "Staphonos wreck dive · from SAR 650", "تأجير معدات الغوص · من 180 ر.س": "Dive gear rental · from SAR 180", "تجربة الغوص الأولى · من 399 ر.س": "First dive experience · from SAR 399", "دورة SSI": "SSI course", "التاريخ": "Date", "عدد الأشخاص": "Guests", "شخص واحد": "1 person", "شخصان": "2 people", "3 أشخاص": "3 people", "4 أشخاص": "4 people", "5 أشخاص": "5 people", "6 أشخاص": "6 people", "شوف المواعيد المتاحة": "See available times", "تأكيد خلال ساعة على واتساب": "Confirmed within an hour on WhatsApp", "بدون دفع الآن": "No payment now", "إلغاء مجاني قبل 48 ساعة": "Free cancellation up to 48 hours before", "سنة التأسيس في جدة": "founded in Jeddah", "غوصة نظّمناها": "dives organized", "مدرب SSI معتمد": "certified SSI instructors", "تقييم العملاء على جوجل": "Google rating", "شعاب أبحر الشمالية": "North Obhur reefs", "للمتعة والاستكشاف": "For fun and exploring", "الرحلات والتجارب": "Trips & experiences", "احجز مباشرة مع المركز، أو اطلب أن نرشّح لك مدربًا يناسب مستواك.": "Book directly with the center, or ask us to match you with an instructor for your level.", "رحلات الغوص": "Dive trips", "رحلات الجزر": "Island trips", "الأنشطة البحرية": "Water activities", "تأجير المعدات": "Gear rental", "منطقة التدريب، شرم أبحر": "Training area, Sharm Obhur", "للتعلّم والشهادة": "To learn and certify", "التدريب والاعتماد SSI": "SSI training & certification", "دورات معتمدة من SSI مع مدربين متخصصين، والمركز يتابع طلبك حتى تصدر شهادتك.": "SSI-certified courses with specialist instructors, and the center follows your request until your certificate is issued.", "الدورات": "Courses", "الكتب والمواد": "Books & materials", "خطوات التسجيل": "How to register", "الرحلات التي يعود لها الناس": "The trips people come back for", "السعر يشمل ما هو مكتوب في البطاقة. اختر التاريخ وعدد المشاركين في الخطوة التالية.": "The price includes what's on the card. Pick a date and group size in the next step.", "المعدات مشمولة": "Gear included", "مجموعات حتى 6 أشخاص": "Groups of up to 6", "الدفع بمدى أو Apple Pay": "Pay with Mada or Apple Pay", "شرم أبحر": "Sharm Obhur", "الأكثر طلبًا": "Most popular", "غوص على شعاب أبحر": "Obhur reef dive", "5 ساعات": "5 hours", "يشمل: غوصتان، مرشد، أسطوانات وأوزان": "Includes: two dives, guide, tanks and weights", "من": "from", "ريال": "SAR", "احجز": "Book", "جزيرة بياضة": "Bayada Island", "رحلة جزيرة بياضة": "Bayada Island trip", "يوم كامل": "Full day", "يشمل: القارب، معدات السنوركل، غداء": "Includes: boat, snorkel gear, lunch", "سنوركل فوق الشعاب": "Reef snorkeling", "3 ساعات": "3 hours", "يشمل: القارب، المعدات، مرشد": "Includes: boat, gear, guide", "جنوب أبحر": "South Obhur", "للمعتمدين": "Certified divers", "غوص حطام ستافونوس": "Staphonos wreck dive", "6 ساعات": "6 hours", "يشمل: القارب، غوصتان، وجبة خفيفة": "Includes: boat, two dives, snack", "مقر المركز": "Dive center", "تأجير معدات الغوص": "Dive gear rental", "يوم واحد": "1 day", "يشمل: بدلة، منظّم، أسطوانة معبأة": "Includes: wetsuit, regulator, filled tank", "شاطئ التدريب، أبحر": "Training beach, Obhur", "أول مرة تغوص؟": "First time diving?", "هذا طبيعي.": "That's normal.", "تجربة الغوص الأولى تبدأ في مياه ضحلة مع مدرب بجانبك طوال الوقت. لا تحتاج شهادة ولا خبرة سابقة.": "Your first dive starts in shallow water with an instructor beside you the whole time. No certificate or experience needed.", "احجز تجربتك الأولى": "Book your first dive", "ريال، لمدة 3 ساعات، والصور تحت الماء هدية": "SAR for 3 hours, underwater photos included", "هل يجب أن أجيد السباحة؟": "Do I need to be a good swimmer?", "يكفي أن ترتاح في الماء، والمدرب معك طوال التجربة.": "Being comfortable in water is enough, and your instructor stays with you throughout.", "ما أقل سن؟": "What is the minimum age?", "تبدأ تجارب الأطفال من 10 سنوات بموافقة ولي الأمر.": "Kids can try from age 10 with a guardian's consent.", "هل أحتاج فحصًا طبيًا؟": "Do I need a medical check?", "تملأ استبيانًا صحيًا قصيرًا، وبعض الحالات تحتاج موافقة طبيب.": "You fill in a short health form; some conditions need a doctor's approval.", "التدريب مع المدرب، والمتابعة علينا": "You train with the instructor, we handle the rest", "برامج SSI من أول تجربة حتى المستوى الاحترافي. الأسعار تشمل المواد الرقمية ورسوم الشهادة.": "SSI programs from your first try to professional level. Prices include digital materials and certification fees.", "جدار شعاب أبحر": "Obhur reef wall", "جرّب الغوص": "Try Scuba", "يوم واحد · 399 ر.س": "1 day · SAR 399", "التفاصيل": "Details", "غوّاص المياه المفتوحة": "Open Water Diver", "4 أيام · 1,850 ر.س": "4 days · SAR 1,850", "الغوّاص المتقدّم": "Advanced Adventurer", "3 أيام · 1,450 ر.س": "3 days · SAR 1,450", "الضغط والإنقاذ": "Stress & Rescue", "3 أيام · 1,650 ر.س": "3 days · SAR 1,650", "مرشد الغوص": "Dive Guide", "6 أسابيع · 4,900 ر.س": "6 weeks · SAR 4,900", "كل دورات SSI والكتب": "All SSI courses and books", "أربع خطوات، والمركز في كل واحدة منها": "Four steps, with the center in every one", "اختر الدورة": "Choose your course", "تراجع المتطلبات والمواعيد والسعر، وتختار مدربًا أو تطلب ترشيحًا.": "Review the requirements, dates and price, then pick an instructor or ask for a match.", "دور المركز:": "Center's role:", "يتأكد من أهلية المدرب وتوفّر المقعد.": "Checks the instructor is qualified and a seat is free.", "يراجع المركز طلبك ويؤكده": "The center reviews and confirms", "نراجع بياناتك ونثبّت الموعد قبل تحصيل كامل الرسوم.": "We review your details and lock the date before collecting the full fee.", "يؤكد الحجز ويرسل لك التعليمات.": "Confirms the booking and sends instructions.", "استكمل التسجيل على MySSI": "Complete registration on MySSI", "نرسل لك رابط MySSI الرسمي لإكمال ملفك والتوقيع.": "We send you the official MySSI link to complete your profile and sign.", "يتابع اكتمال التسجيل ويحفظ رقم طلبك.": "Tracks your registration and keeps your request number.", "تدرّب واحصل على شهادتك": "Train and get certified", "تتدرّب مع مدربك، ثم يُستكمل اعتمادك لدى SSI.": "You train with your instructor, then SSI completes your certification.", "يتابع الاعتماد حتى تصدر الشهادة.": "Follows up until your certificate is issued.", "تتابع حالة طلبك في كل لحظة:": "Track your request at every stage:", "بانتظار المراجعة": "Awaiting review", "تمت الموافقة": "Approved", "جارٍ التسجيل لدى SSI": "Registering with SSI", "مكتمل": "Complete", "الناس الذين ستغوص معهم": "The people you'll dive with", "كل المدربين": "All instructors", "كابتن فيصل العمري": "Capt. Faisal Al-Omari", "مدرب SSI منذ 2014": "SSI instructor since 2014", "المياه المفتوحة": "Open Water", "التحكم في الطفو": "Buoyancy control", "الغوص الليلي": "Night diving", "اللغات: العربية، الإنجليزية": "Languages: Arabic, English", "عرض الملف": "View profile", "ريم الحربي": "Reem Al-Harbi", "مدربة SSI منذ 2018": "SSI instructor since 2018", "تجربة الغوص الأولى": "First dive", "الناشئون": "Juniors", "مجموعات السيدات": "Women's groups", "عمر باوزير": "Omar Bawazir", "مدرب مدربين SSI": "SSI Instructor Trainer", "الإنقاذ": "Rescue", "الإسعافات الأولية": "First aid", "اللغات: العربية، الإنجليزية، الفرنسية": "Languages: Arabic, English, French", "نورة القحطاني": "Noura Al-Qahtani", "مدربة SSI منذ 2020": "SSI instructor since 2020", "الغوص المتقدّم": "Advanced diving", "التصوير تحت الماء": "Underwater photography", "النيتروكس": "Nitrox", "الحجز يمر عبر المركز دائمًا، ونحن ننسّق مع المدرب.": "Bookings always go through the center, and we coordinate with the instructor.", "ما نفعله قبل أن تلمس الماء": "What we do before you touch the water", "نعمل في جدة منذ 2016، وكل ما هنا تقدر تسأل عنه وتشوفه بنفسك قبل الرحلة.": "We've operated in Jeddah since 2016, and you can ask about and see everything here before your trip.", "مدربون معتمدون من SSI": "SSI-certified instructors", "نراجع شهادة كل مدرب ومستوى اعتماده، ولا يدرّس إلا ما يحق له تدريسه.": "We verify every instructor's certification level, and they only teach what they are certified to teach.", "تعليمات سلامة قبل كل غوصة": "A safety briefing before every dive", "إحاطة عن الموقع والعمق والإشارات وخطة الطوارئ، قبل النزول في كل مرة.": "A briefing on the site, depth, signals and emergency plan before every descent.", "فحص المعدات": "Equipment checks", "تُفحص كل قطعة قبل تسليمها، ويُحفظ سجل الصيانة. صيانة شاملة كل 6 أشهر.": "Every item is checked before handover and logged. Full service every 6 months.", "مواقع غوص نعرفها في جدة": "Jeddah dive sites we know well", "نختار الموقع حسب مستواك وحالة البحر في يومها. شرم أبحر، جزيرة بياضة، حطام ستافونوس.": "We pick the site for your level and the day's sea conditions: Sharm Obhur, Bayada Island, the Staphonos wreck.", "تأمين وتصاريح": "Insurance & permits", "تأمين حوادث يشمل كل مشارك، وتصاريح بحرية سارية لكل رحلة، وأكسجين إسعافي وحقيبة طوارئ على كل قارب.": "Accident insurance for every guest, valid marine permits for every trip, and emergency oxygen and a first-aid kit on every boat.", "تجهيز الأسطوانات على القارب قبل الرحلة": "Tanks prepared on the boat before the trip", "ماذا قالوا بعد الصعود": "What they said after surfacing", "كنت خايفة من الماء العميق، وريم ما تركتني لحظة. بعد عشر دقايق نسيت الخوف وصرت أتفرج على السمك. أول مرة، وأكيد مو آخر مرة.": "I was scared of deep water, and Reem never left my side. Ten minutes in I forgot the fear and was watching the fish. My first time, and definitely not my last.", "سارة م.": "Sara M.", "رحلة بياضة كانت مرتبة من أول ما ركبنا القارب لين رجعنا. الأكل حلو والمياه صافية بشكل ما توقعته.": "The Bayada trip was well organized from boarding to return. Great food and the water was clearer than I expected.", "خالد ع.": "Khaled A.", "كل خطوة في دورة Open Water كانت واضحة، والمركز كان يبلغني وين وصل طلبي لين طلعت الشهادة.": "Every step of the Open Water course was clear, and the center kept me updated until my certificate came through.", "يوسف ح.": "Youssef H.", "دورة Open Water": "Open Water course", "فندق، شركة، أو منظم رحلات؟ نصمم معك برنامجًا بحريًا لضيوفك أو فريقك.": "Hotel, company or tour operator? We'll design a marine program for your guests or team.", "ناقش شراكة": "Discuss a partnership", "قبل أن تسأل": "Before you ask", "لم تجد إجابتك؟ راسلنا على واتساب ونرد عليك.": "Didn't find your answer? Message us on WhatsApp and we'll reply.", "ما سياسة الإلغاء والاسترداد؟": "What is the cancellation and refund policy?", "الإلغاء مجاني حتى 48 ساعة قبل الرحلة مع استرداد كامل. بعدها يُسترد 50%، وإذا ألغينا نحن بسبب الطقس تسترد المبلغ كاملًا أو تختار موعدًا آخر.": "Cancellation is free up to 48 hours before the trip with a full refund. After that, 50% is refunded. If we cancel for weather, you get a full refund or a new date.", "ماذا أحضر معي؟": "What should I bring?", "ملابس سباحة، منشفة، واقي شمس صديق للشعاب، وماء. المعدات كاملة متوفرة في المركز ومشمولة في السعر.": "Swimwear, a towel, reef-safe sunscreen and water. All gear is available at the center and included in the price.", "ماذا يحدث إذا كان الطقس سيئًا؟": "What happens if the weather is bad?", "نقرر قبل الرحلة بليلة حسب نشرة البحر، ونرسل لك رسالة على واتساب بموعد بديل أو استرداد كامل.": "We decide the night before based on the marine forecast and message you on WhatsApp with a new date or a full refund.", "ما أفضل موسم للغوص في جدة؟": "When is the best season to dive in Jeddah?", "الغوص متاح طوال السنة. أفضل رؤية من مارس إلى يونيو ومن سبتمبر إلى نوفمبر، وحرارة الماء بين 24 و31 درجة.": "Diving runs all year. Visibility is best from March to June and September to November, with water between 24 and 31°C.", "كيف أدفع؟": "How do I pay?", "بمدى أو Apple Pay أو بطاقة ائتمان. في الدورات تدفع عربون 30%، والباقي بعد تأكيد المركز للموعد.": "With Mada, Apple Pay or a credit card. For courses you pay a 30% deposit, and the rest once the center confirms your date.", "هل يمكن أن أختار مدربًا معينًا؟": "Can I choose a specific instructor?", "نعم، أو نرشّح لك مدربًا حسب الدورة ولغتك ومواعيدك، والمركز يؤكد الحجز في الحالتين.": "Yes, or we'll match one to your course, language and schedule. The center confirms the booking either way.", "وصلت إلى القاع.": "You've reached the seabed.", "هنا هدوء كامل. وإن أردت الصعود ثانية، فالحجز على بُعد ضغطة.": "It's perfectly calm down here. When you're ready to surface, booking is one tap away.", "احجز غوصتك الآن": "Book your dive now", "تكلّم معنا على واتساب": "Chat with us on WhatsApp", "مركز بحري في جدة يرتّب رحلات الغوص والأنشطة البحرية، ويربطك بمدربي SSI المعتمدين من اختيار الدورة حتى الشهادة.": "A Jeddah marine center that organizes dive trips and water activities, and connects you with certified SSI instructors from choosing a course to certification.", "مركز SSI معتمد": "SSI-certified center", "تأمين لكل مشارك": "Every guest insured", "منذ 2016": "Since 2016", "السنوركل": "Snorkeling", "أول غوصة": "First dive", "التدريب": "Training", "تواصل": "Contact", "واتساب": "WhatsApp", "البريد": "Email", "العنوان": "Address", "طريق الملك عبدالعزيز، أبحر الشمالية، جدة": "King Abdulaziz Rd, North Obhur, Jeddah", "السبت – الخميس": "Saturday – Thursday", "7 ص – 6 م": "7 am – 6 pm", "الجمعة": "Friday", "1 ظ – 6 م": "1 pm – 6 pm", "أقصى الأعماق": "Max Deep", "حطام ستافونوس": "Staphonos wreck", "البحر الأحمر": "Red Sea", "جدة": "Jeddah", "الدفعات الجديدة أولًا": "New dates first", "نرسل لك مواعيد الدورات والرحلات الجديدة مرة في الشهر، بدون إزعاج.": "We email new course and trip dates once a month. No spam.", "اشترك": "Subscribe", "ندفع بأمان عبر": "Secure payment with", "مدى": "Mada", "© 2026 أقصى الأعماق.": "© 2026 Max Deep.", "الأسماء والأرقام والآراء في هذه النسخة بيانات تجريبية للعرض.": "Names, figures and reviews in this version are demo data.", "الإلغاء والاسترداد": "Cancellation & refunds", "الخصوصية": "Privacy", "الشروط": "Terms", "الصفحة الرئيسية": "Home", "أقصى الأعماق، الصفحة الرئيسية": "Max Deep, home", "القائمة الرئيسية": "Main menu", "فتح القائمة": "Open menu", "القائمة": "Menu", "إغلاق القائمة": "Close menu", "اختر مسارك": "Your path", "حجز سريع": "Quick booking", "أرقام المركز": "Center figures", "قوارب صغيرة راسية فوق شعاب مرجانية في مياه فيروزية صافية، تصوير من الأعلى": "Small boats moored over coral reefs in clear turquoise water, aerial view", "أنواع الرحلات": "Trip types", "مجموعة غوّاصين بمعدات كاملة في مياه ضحلة يستمعون لتعليمات المدرب": "A group of fully equipped divers in shallow water listening to their instructor", "التجارب": "Experiences", "الرحلة السابقة": "Previous trip", "الرحلة التالية": "Next trip", "الرحلات، مرّر أفقيًا": "Trips, scroll sideways", "جدار مرجاني ملوّن ينحدر نحو المياه العميقة": "A colorful coral wall dropping into deep water", "شخص يسبح بقناع سنوركل قرب شاطئ صخري ومياه صافية": "A snorkeler near a rocky shore in clear water", "سبّاح سنوركل فوق شعاب ضحلة في مياه فيروزية": "A snorkeler over shallow reef in turquoise water", "قارب مطاطي عليه غوّاصون يستعدون للنزول في البحر": "Divers on an inflatable boat preparing to enter the sea", "منظّمات تنفس وأسطوانات غوص مصفوفة على قارب": "Regulators and dive tanks lined up on a boat", "مدرب يشرح لمجموعة مبتدئين في الماء الضحل قبل أول نزول": "An instructor briefing beginners in shallow water before their first descent", "برامج SSI": "SSI programs", "غوّاص يسبح بمحاذاة جدار مرجاني في مياه زرقاء عميقة": "A diver swimming along a coral wall in deep blue water", "السلامة": "Safety", "أسطوانات غوص مثبتة على سطح قارب قبل الرحلة": "Dive tanks secured on a boat deck before a trip", "آراء العملاء": "Reviews", "سرب من أسماك الأنثياس البرتقالية فوق شعاب مرجانية": "A school of orange anthias over a coral reef", "أسئلة": "FAQ", "القاع": "Seabed", "حساباتنا": "Our accounts", "إنستغرام": "Instagram", "إكس": "X", "تيك توك": "TikTok", "يوتيوب": "YouTube", "خريطة تقريبية لمواقع الغوص حول جدة": "Approximate map of dive sites around Jeddah", "بريدك الإلكتروني": "Your email", "السياسات": "Policies", "تواصل معنا على واتساب": "Contact us on WhatsApp", "الرئيسية": "Home", "مدربو أقصى الأعماق": "Max Deep instructors", "كل مدرب معتمد من SSI، ويدرّب ضمن تخصصه فقط. اختر المدرب، أو اطلب من المركز أن يرشّح لك الأنسب.": "Every instructor is SSI-certified and teaches only within their specialty. Pick an instructor, or ask the center to match you.", "اطلب ترشيحًا": "Ask for a match", "الكل": "All", "الحجز يمر عبر المركز دائمًا": "Bookings always go through the center", "نتحقق من اعتماد المدرب للدورة التي تختارها، ونرتّب الموعد والمعدات والموقع، ونتابع تسجيلك حتى الشهادة.": "We verify the instructor is certified for your course, arrange the date, gear and site, and follow your registration through to certification.", "مسار التصفح": "Breadcrumb", "تصفية حسب التخصص": "Filter by specialty", "صورة رمزية، تُستبدل بصورة المدرب": "Placeholder portrait, to be replaced with a real photo", "بدأ الغوص في شعاب جدة قبل أكثر من 15 عامًا، ويؤمن أن الثقة تبدأ من التحكم في الطفو. يدرّب في مجموعات صغيرة لا تزيد عن 4 طلاب، ويحب أن يرى طالبه يطفو بهدوء فوق الشعاب من أول غوصة مفتوحة.": "Faisal started diving Jeddah's reefs over 15 years ago and believes confidence starts with buoyancy control. He teaches small groups of no more than 4 students and loves seeing them hover calmly over the reef on their first open-water dive.", "سنة خبرة": "years of experience", "طالب حصل على شهادته": "students certified", "دورات يقدّمها": "courses offered", "اطلب ترشيحًا من المركز": "Ask the center for a match", "المركز يشرف على طلبك من البداية للنهاية": "The center oversees your request from start to finish", "المدرب يركّز على تدريبك، والمركز يراجع أهليتك والموعد، ويؤكد الحجز، ويتابع تسجيلك في MySSI حتى تصدر شهادتك.": "Your instructor focuses on training you. The center checks your eligibility and dates, confirms the booking, and follows your MySSI registration until your certificate is issued.", "الاعتمادات ومستويات التدريب": "Certifications & teaching levels", "مدرب المياه المفتوحة": "Open Water Instructor", "مدرب الغوص المتقدم": "Advanced Adventurer Instructor", "تخصص الطفو المثالي": "Perfect Buoyancy specialty", "تخصص الغوص الليلي": "Night diving specialty", "لغات التدريب": "Teaching languages", "العربية، الإنجليزية": "Arabic, English", "مواقع التدريب": "Training sites", "شرم أبحر، حطام ستافونوس": "Sharm Obhur, Staphonos wreck", "سجّل الآن": "Enroll now", "4 أيام": "4 days", "3 أيام": "3 days", "الطفو المثالي": "Perfect Buoyancy", "الدفعات القادمة": "Upcoming classes", "متاح": "Open", "احجز مقعدك": "Reserve a seat", "مقاعد قليلة": "Few seats left", "حقيبة Open Water الرقمية": "Open Water digital kit", "سجل الغوص الرسمي": "Official dive logbook", "من التدريب": "From training", "مقطع من التدريب": "Training clip", "تقييمات الطلاب": "Student reviews", "فيصل صبور جدًا، وخلاني أتحكم في الطفو قبل ما أنتبه إني تعلمت.": "Faisal is very patient. I had my buoyancy under control before I realized I'd learned it.", "أفضل شيء إن المجموعة صغيرة، فكل واحد ياخذ وقته كامل مع المدرب.": "The best part is the small group, so everyone gets real time with the instructor.", "اختر الدورة، ونحن نؤكد الموعد معك خلال ساعة على واتساب.": "Pick a course and we'll confirm your date within an hour on WhatsApp.", "مقطع من تدريب تحت الماء": "Underwater training clip", "متخصصة في أول غوصة. تعرف أن الخوف من الماء العميق طبيعي، فتبدأ معك في الماء الضحل وتشرح كل إشارة قبل النزول. تدرّب الناشئين من عمر 10 سنوات، وتقود مجموعات السيدات في المركز.": "Reem specializes in first dives. She knows fear of deep water is normal, so she starts in the shallows and explains every signal before you descend. She teaches juniors from age 10 and leads the center's women's groups.", "مدربة المياه المفتوحة": "Open Water Instructor", "مدربة برنامج الناشئين": "Scuba Rangers Instructor", "قائدة تجارب الغوص الأولى": "Try Scuba Leader", "الإسعافات الأولية والأكسجين": "First aid & oxygen", "شاطئ التدريب، أبحر، شرم أبحر": "Training beach Obhur, Sharm Obhur", "برنامج الناشئين": "Scuba Rangers", "يومان": "2 days", "كل سبت": "Every Saturday", "غوّاص المياه المفتوحة (سيدات)": "Open Water Diver (women)", "كتيّب الناشئين": "Scuba Rangers kit", "كنت خايفة من الماء العميق، وريم ما تركتني لحظة. أول مرة، وأكيد مو آخر مرة.": "I was scared of deep water and Reem never left my side. My first time, and definitely not my last.", "بنتي عمرها 11 سنة وصارت تطلب الغوص كل أسبوع.": "My 11-year-old daughter now asks to dive every week.", "لينا ح.": "Lina H.", "يدرّب الغواصين المحترفين والمدربين الجدد. خبرته في الإنقاذ وإدارة الحوادث جعلته مسؤول السلامة في المركز، وهو من يراجع خطة الطوارئ قبل كل رحلة.": "Omar trains professional divers and new instructors. His rescue and incident-management experience makes him the center's safety lead, and he reviews the emergency plan before every trip.", "مدرب المدربين": "Instructor Trainer", "مدرب الضغط والإنقاذ": "Stress & Rescue Instructor", "مدرب مرشد الغوص": "Dive Guide Instructor", "مدرب الإسعافات الأولية": "React Right Instructor", "العربية، الإنجليزية، الفرنسية": "Arabic, English, French", "شرم أبحر، جدة": "Sharm Obhur, Jeddah", "6 أسابيع": "6 weeks", "التسجيل مفتوح": "Enrollment open", "حقيبة الإنقاذ الرقمية": "Stress & Rescue digital kit", "دليل مرشد الغوص": "Dive Guide manual", "دورة الإنقاذ مع عمر غيّرت طريقة تفكيري تحت الماء بالكامل.": "The rescue course with Omar completely changed how I think underwater.", "منظم جدًا وكل شيء مكتوب وواضح من أول يوم.": "Very organized, with everything written down and clear from day one.", "مصورة تحت الماء قبل أن تكون مدربة. تعلّمك كيف تقترب من الحياة البحرية دون أن تلمسها، وكيف تخرج بصور تستحق المشاركة من غوصتك الأولى بالكاميرا.": "Noura was an underwater photographer before she was an instructor. She teaches you to approach marine life without touching it, and to come back with photos worth sharing from your first camera dive.", "تخصص التصوير تحت الماء": "Photo & Video specialty", "تخصص النيتروكس": "Nitrox specialty", "البيئة البحرية": "Marine ecology", "جزيرة بياضة، شرم أبحر": "Bayada Island, Sharm Obhur", "حقيبة التصوير الرقمية": "Photo & Video digital kit", "حقيبة النيتروكس": "Nitrox kit", "رجعت بأحلى صور التقطتها في حياتي، ونورة كانت تعدّل لي الإعدادات تحت الماء.": "I came back with the best photos I've ever taken, and Noura adjusted my settings underwater.", "شرحها للبيئة البحرية خلاني أشوف الشعاب بعين ثانية.": "Her explanations of marine ecology made me see the reef differently.", "أقصى الأعماق | رحلات غوص ودورات SSI في جدة": "Max Deep | Dive trips and SSI courses in Jeddah", "English": "English", "تم الاشتراك": "Subscribed"};
+const EN = {"م": "m", "السطح": "Surface", "الرحلات": "Trips", "دورات SSI": "SSI courses", "المدربون": "Instructors", "عن المركز": "About us", "الشراكات": "Partnerships", "احجز الآن": "Book now", "من اختيار المدرب لين تستلم شهادتك،": "From choosing your instructor to your certificate,", "حنا نرتّب لك الغوصة كاملة": "we plan your whole dive", "مركز بحري في جدة، نختار لك مدرب SSI اللي يناسبك، ونتابع حجزك وتسجيلك وسلامتك خطوة بخطوة.": "A marine center in Jeddah that matches you with the right SSI instructor and follows your booking, registration and safety step by step.", "اختر تجربتك": "Choose your experience", "انزل معنا": "Scroll to dive in", "من 640 تقييم على خرائط جوجل": "from 640 Google Maps reviews", "تحت السطح، كل متر له مدربه وبرنامجه.": "Below the surface, every metre has its instructor and its program.", "وش ودّك تبدأ فيه؟": "Where would you like to start?", "جاي تستانس بيوم في البحر، ولا تبي تتعلّم وتاخذ شهادة؟ اختار طريقك، والباقي علينا.": "Here for a day at sea, or to learn and get certified? Pick your path and we arrange the rest.", "النشاط": "Activity", "غوص على شعاب أبحر · من 450 ر.س": "Obhur reef dive · from SAR 450", "رحلة جزيرة بياضة · من 350 ر.س": "Bayada Island trip · from SAR 350", "سنوركل فوق الشعاب · من 220 ر.س": "Reef snorkeling · from SAR 220", "غوص حطام ستافونوس · من 650 ر.س": "Staphonos wreck dive · from SAR 650", "تأجير معدات الغوص · من 180 ر.س": "Dive gear rental · from SAR 180", "تجربة الغوص الأولى · من 399 ر.س": "First dive experience · from SAR 399", "دورة SSI": "SSI course", "التاريخ": "Date", "عدد الأشخاص": "Guests", "شخص واحد": "1 person", "شخصان": "2 people", "3 أشخاص": "3 people", "4 أشخاص": "4 people", "5 أشخاص": "5 people", "6 أشخاص": "6 people", "شوف المواعيد": "See available times", "نأكد لك خلال ساعة على الواتساب": "Confirmed within an hour on WhatsApp", "ما تدفع شي الحين": "No payment now", "إلغاء مجاني قبل 48 ساعة": "Free cancellation up to 48 hours before", "سنة التأسيس في جدة": "founded in Jeddah", "غوصة نظّمناها": "dives organized", "مدرب SSI معتمد": "certified SSI instructors", "تقييم العملاء على جوجل": "Google rating", "شعاب أبحر الشمالية": "North Obhur reefs", "للمتعة والاستكشاف": "For fun and exploring", "الرحلات والتجارب": "Trips & experiences", "احجز مع المركز على طول، أو خلنا نرشّح لك مدرب يناسب مستواك.": "Book directly with the center, or ask us to match you with an instructor for your level.", "رحلات الغوص": "Dive trips", "رحلات الجزر": "Island trips", "الأنشطة البحرية": "Water activities", "تأجير المعدات": "Gear rental", "منطقة التدريب، شرم أبحر": "Training area, Sharm Obhur", "للتعلّم والشهادة": "To learn and certify", "التدريب والاعتماد SSI": "SSI training & certification", "دورات معتمدة من SSI مع مدربين متخصصين، والمركز يتابع طلبك لين تطلع شهادتك.": "SSI-certified courses with specialist instructors, and the center follows your request until your certificate is issued.", "الدورات": "Courses", "الكتب والمواد": "Books & materials", "خطوات التسجيل": "How to register", "رحلات الناس ترجع لها مرة ثانية": "The trips people come back for", "السعر يشمل كل اللي مكتوب في الكرت. التاريخ وعدد الأشخاص تختارهم في الخطوة الجاية.": "The price includes what's on the card. Pick a date and group size in the next step.", "المعدات مشمولة": "Gear included", "مجموعات حتى 6 أشخاص": "Groups of up to 6", "الدفع بمدى أو Apple Pay": "Pay with Mada or Apple Pay", "شرم أبحر": "Sharm Obhur", "الأكثر طلبًا": "Most popular", "غوص على شعاب أبحر": "Obhur reef dive", "5 ساعات": "5 hours", "يشمل: غوصتان، مرشد، أسطوانات وأوزان": "Includes: two dives, guide, tanks and weights", "من": "from", "ريال": "SAR", "احجز": "Book", "جزيرة بياضة": "Bayada Island", "رحلة جزيرة بياضة": "Bayada Island trip", "يوم كامل": "Full day", "يشمل: القارب، معدات السنوركل، غداء": "Includes: boat, snorkel gear, lunch", "سنوركل فوق الشعاب": "Reef snorkeling", "3 ساعات": "3 hours", "يشمل: القارب، المعدات، مرشد": "Includes: boat, gear, guide", "جنوب أبحر": "South Obhur", "للمعتمدين": "Certified divers", "غوص حطام ستافونوس": "Staphonos wreck dive", "6 ساعات": "6 hours", "يشمل: القارب، غوصتان، وجبة خفيفة": "Includes: boat, two dives, snack", "مقر المركز": "Dive center", "تأجير معدات الغوص": "Dive gear rental", "يوم واحد": "1 day", "يشمل: بدلة، منظّم، أسطوانة معبأة": "Includes: wetsuit, regulator, filled tank", "شاطئ التدريب، أبحر": "Training beach, Obhur", "أول مرة تغوص؟": "First time diving?", "عادي، كلنا بدينا كذا.": "That's normal.", "أول غوصة تبدأ في مية ضحلة والمدرب جنبك طول الوقت. ما تحتاج شهادة ولا خبرة قبل.": "Your first dive starts in shallow water with an instructor beside you the whole time. No certificate or experience needed.", "احجز تجربتك الأولى": "Book your first dive", "ريال، 3 ساعات، وصور تحت الماء هدية منا": "SAR for 3 hours, underwater photos included", "لازم أعرف أسبح زين؟": "Do I need to be a good swimmer?", "يكفي إنك مرتاح في الماء، والمدرب معك من البداية للنهاية.": "Being comfortable in water is enough, and your instructor stays with you throughout.", "كم أقل عمر؟": "What is the minimum age?", "الأطفال يقدرون يجربون من عمر 10 سنين بموافقة ولي الأمر.": "Kids can try from age 10 with a guardian's consent.", "أحتاج فحص طبي؟": "Do I need a medical check?", "تعبّي استبيان صحي قصير، وبعض الحالات تحتاج موافقة دكتور.": "You fill in a short health form; some conditions need a doctor's approval.", "أنت تتدرّب، والمتابعة علينا": "You train with the instructor, we handle the rest", "برامج SSI من أول تجربة لين المستوى الاحترافي. الأسعار شاملة المواد الرقمية ورسوم الشهادة.": "SSI programs from your first try to professional level. Prices include digital materials and certification fees.", "جدار شعاب أبحر": "Obhur reef wall", "جرّب الغوص": "Try Scuba", "يوم واحد · 399 ر.س": "1 day · SAR 399", "التفاصيل": "Details", "غوّاص المياه المفتوحة": "Open Water Diver", "4 أيام · 1,850 ر.س": "4 days · SAR 1,850", "الغوّاص المتقدّم": "Advanced Adventurer", "3 أيام · 1,450 ر.س": "3 days · SAR 1,450", "الضغط والإنقاذ": "Stress & Rescue", "3 أيام · 1,650 ر.س": "3 days · SAR 1,650", "مرشد الغوص": "Dive Guide", "6 أسابيع · 4,900 ر.س": "6 weeks · SAR 4,900", "كل دورات SSI والكتب": "All SSI courses and books", "أربع خطوات، والمركز معك في كل وحدة": "Four steps, with the center in every one", "اختر الدورة": "Choose your course", "تشوف المتطلبات والمواعيد والسعر، وتختار مدرب أو تطلب منا نرشّح لك.": "Review the requirements, dates and price, then pick an instructor or ask for a match.", "دور المركز:": "Center's role:", "يتأكد من أهلية المدرب وتوفّر المقعد.": "Checks the instructor is qualified and a seat is free.", "يراجع المركز طلبك ويؤكده": "The center reviews and confirms", "نراجع بياناتك ونثبّت الموعد قبل ما تدفع المبلغ كامل.": "We review your details and lock the date before collecting the full fee.", "يؤكد الحجز ويرسل لك التعليمات.": "Confirms the booking and sends instructions.", "استكمل التسجيل على MySSI": "Complete registration on MySSI", "نرسل لك رابط MySSI الرسمي عشان تكمّل ملفك وتوقّع.": "We send you the official MySSI link to complete your profile and sign.", "يتابع اكتمال التسجيل ويحفظ رقم طلبك.": "Tracks your registration and keeps your request number.", "تدرّب واحصل على شهادتك": "Train and get certified", "تتدرّب مع مدربك، وبعدها يكتمل اعتمادك عند SSI.": "You train with your instructor, then SSI completes your certification.", "يتابع الاعتماد حتى تصدر الشهادة.": "Follows up until your certificate is issued.", "تقدر تتابع طلبك أول بأول:": "Track your request at every stage:", "بانتظار المراجعة": "Awaiting review", "تمت الموافقة": "Approved", "جارٍ التسجيل لدى SSI": "Registering with SSI", "مكتمل": "Complete", "المدربين اللي بتغوص معهم": "The people you'll dive with", "كل المدربين": "All instructors", "كابتن فيصل العمري": "Capt. Faisal Al-Omari", "مدرب SSI منذ 2014": "SSI instructor since 2014", "المياه المفتوحة": "Open Water", "التحكم في الطفو": "Buoyancy control", "الغوص الليلي": "Night diving", "اللغات: العربية، الإنجليزية": "Languages: Arabic, English", "عرض الملف": "View profile", "ريم الحربي": "Reem Al-Harbi", "مدربة SSI منذ 2018": "SSI instructor since 2018", "تجربة الغوص الأولى": "First dive", "الناشئون": "Juniors", "مجموعات البنات": "Women's groups", "عمر باوزير": "Omar Bawazir", "مدرب مدربين SSI": "SSI Instructor Trainer", "الإنقاذ": "Rescue", "الإسعافات الأولية": "First aid", "اللغات: العربية، الإنجليزية، الفرنسية": "Languages: Arabic, English, French", "نورة القحطاني": "Noura Al-Qahtani", "مدربة SSI منذ 2020": "SSI instructor since 2020", "الغوص المتقدّم": "Advanced diving", "التصوير تحت الماء": "Underwater photography", "النيتروكس": "Nitrox", "الحجز دايم يمر عن طريق المركز، وحنا ننسّق مع المدرب.": "Bookings always go through the center, and we coordinate with the instructor.", "وش نسوي قبل ما تنزل الماء": "What we do before you touch the water", "نشتغل في جدة من 2016، وكل اللي هنا تقدر تسأل عنه وتشوفه بعينك قبل الرحلة.": "We've operated in Jeddah since 2016, and you can ask about and see everything here before your trip.", "مدربون معتمدون من SSI": "SSI-certified instructors", "نتأكد من شهادة كل مدرب ومستوى اعتماده، وما يدرّس إلا اللي مسموح له فيه.": "We verify every instructor's certification level, and they only teach what they are certified to teach.", "تعليمات سلامة قبل كل غوصة": "A safety briefing before every dive", "نشرح لك الموقع والعمق والإشارات وخطة الطوارئ قبل كل نزلة.": "A briefing on the site, depth, signals and emergency plan before every descent.", "فحص المعدات": "Equipment checks", "كل قطعة تنفحص قبل ما نسلّمك إياها، وعندنا سجل صيانة. صيانة شاملة كل 6 شهور.": "Every item is checked before handover and logged. Full service every 6 months.", "مواقع غوص نعرفها في جدة": "Jeddah dive sites we know well", "نختار الموقع على حسب مستواك وحالة البحر ذاك اليوم: شرم أبحر، جزيرة بياضة، حطام ستافونوس.": "We pick the site for your level and the day's sea conditions: Sharm Obhur, Bayada Island, the Staphonos wreck.", "تأمين وتصاريح": "Insurance & permits", "تأمين حوادث لكل مشارك، وتصاريح بحرية سارية لكل رحلة، وأكسجين وشنطة إسعافات على كل قارب.": "Accident insurance for every guest, valid marine permits for every trip, and emergency oxygen and a first-aid kit on every boat.", "تجهيز الأسطوانات على القارب قبل الرحلة": "Tanks prepared on the boat before the trip", "وش قالوا بعد ما طلعوا": "What they said after surfacing", "كنت خايفة من الماء العميق، وريم ما تركتني لحظة. بعد عشر دقايق نسيت الخوف وصرت أتفرج على السمك. أول مرة، وأكيد مو آخر مرة.": "I was scared of deep water, and Reem never left my side. Ten minutes in I forgot the fear and was watching the fish. My first time, and definitely not my last.", "سارة م.": "Sara M.", "رحلة بياضة كانت مرتبة من أول ما ركبنا القارب لين رجعنا. الأكل حلو والمياه صافية بشكل ما توقعته.": "The Bayada trip was well organized from boarding to return. Great food and the water was clearer than I expected.", "خالد ع.": "Khaled A.", "كل خطوة في دورة Open Water كانت واضحة، والمركز كان يبلغني وين وصل طلبي لين طلعت الشهادة.": "Every step of the Open Water course was clear, and the center kept me updated until my certificate came through.", "يوسف ح.": "Youssef H.", "دورة Open Water": "Open Water course", "عندك فندق أو شركة أو تنظّم رحلات؟ نسوي معك برنامج بحري لضيوفك أو فريقك.": "Hotel, company or tour operator? We'll design a marine program for your guests or team.", "خلنا نتكلم شراكة": "Discuss a partnership", "أسئلة تتكرر علينا": "Before you ask", "ما لقيت جوابك؟ كلمنا واتساب ونرد عليك.": "Didn't find your answer? Message us on WhatsApp and we'll reply.", "لو ألغيت، ترجع فلوسي؟": "What is the cancellation and refund policy?", "الإلغاء مجاني لين 48 ساعة قبل الرحلة وترجع لك فلوسك كاملة. بعدها نرجّع 50%، ولو ألغينا حنا بسبب الجو ترجع لك كاملة أو تختار موعد ثاني.": "Cancellation is free up to 48 hours before the trip with a full refund. After that, 50% is refunded. If we cancel for weather, you get a full refund or a new date.", "وش أجيب معي؟": "What should I bring?", "لبس سباحة، منشفة، واقي شمس ما يضر الشعاب، وموية. المعدات كلها عندنا وداخلة في السعر.": "Swimwear, a towel, reef-safe sunscreen and water. All gear is available at the center and included in the price.", "وإذا الجو خربان؟": "What happens if the weather is bad?", "نقرر الليلة اللي قبل على حسب نشرة البحر، ونرسل لك واتساب بموعد ثاني أو نرجّع لك فلوسك كاملة.": "We decide the night before based on the marine forecast and message you on WhatsApp with a new date or a full refund.", "متى أحلى وقت للغوص في جدة؟": "When is the best season to dive in Jeddah?", "الغوص طول السنة. أوضح رؤية من مارس لين يونيو ومن سبتمبر لين نوفمبر، والماء حرارته بين 24 و31 درجة.": "Diving runs all year. Visibility is best from March to June and September to November, with water between 24 and 31°C.", "كيف أدفع؟": "How do I pay?", "مدى أو Apple Pay أو بطاقة ائتمانية. في الدورات تدفع عربون 30%، والباقي بعد ما نأكد لك الموعد.": "With Mada, Apple Pay or a credit card. For courses you pay a 30% deposit, and the rest once the center confirms your date.", "أقدر أختار مدرب معيّن؟": "Can I choose a specific instructor?", "أكيد، أو نرشّح لك مدرب على حسب الدورة ولغتك ووقتك، وفي الحالتين المركز هو اللي يأكد الحجز.": "Yes, or we'll match one to your course, language and schedule. The center confirms the booking either way.", "وصلت القاع.": "You've reached the seabed.", "هنا الهدوء كله. ولا تبي تطلع؟ الحجز بضغطة وحدة.": "It's perfectly calm down here. When you're ready to surface, booking is one tap away.", "احجز غوصتك": "Book your dive now", "كلمنا واتساب": "Chat with us on WhatsApp", "مركز بحري في جدة يرتّب رحلات الغوص والأنشطة البحرية، ويربطك بمدربي SSI المعتمدين من اختيار الدورة حتى الشهادة.": "A Jeddah marine center that organizes dive trips and water activities, and connects you with certified SSI instructors from choosing a course to certification.", "مركز SSI معتمد": "SSI-certified center", "تأمين لكل مشارك": "Every guest insured", "منذ 2016": "Since 2016", "السنوركل": "Snorkeling", "أول غوصة": "First dive", "التدريب": "Training", "تواصل": "Contact", "واتساب": "WhatsApp", "البريد": "Email", "العنوان": "Address", "طريق الملك عبدالعزيز، أبحر الشمالية، جدة": "King Abdulaziz Rd, North Obhur, Jeddah", "السبت – الخميس": "Saturday – Thursday", "7 ص – 6 م": "7 am – 6 pm", "الجمعة": "Friday", "1 ظ – 6 م": "1 pm – 6 pm", "أقصى الأعماق": "Max Deep", "حطام ستافونوس": "Staphonos wreck", "البحر الأحمر": "Red Sea", "جدة": "Jeddah", "أول من يعرف بالدفعات الجديدة": "New dates first", "نرسل لك المواعيد الجديدة مرة بالشهر، بدون إزعاج.": "We email new course and trip dates once a month. No spam.", "اشترك": "Subscribe", "ندفع بأمان عبر": "Secure payment with", "مدى": "Mada", "© 2026 أقصى الأعماق.": "© 2026 Max Deep.", "الأسماء والأرقام والآراء في هذه النسخة بيانات تجريبية للعرض.": "Names, figures and reviews in this version are demo data.", "الإلغاء والاسترداد": "Cancellation & refunds", "الخصوصية": "Privacy", "الشروط": "Terms", "الصفحة الرئيسية": "Home", "أقصى الأعماق، الصفحة الرئيسية": "Max Deep, home", "القائمة الرئيسية": "Main menu", "فتح القائمة": "Open menu", "القائمة": "Menu", "إغلاق القائمة": "Close menu", "اختر مسارك": "Your path", "حجز سريع": "Quick booking", "أرقام المركز": "Center figures", "قوارب صغيرة راسية فوق شعاب مرجانية في مياه فيروزية صافية، تصوير من الأعلى": "Small boats moored over coral reefs in clear turquoise water, aerial view", "أنواع الرحلات": "Trip types", "مجموعة غوّاصين بمعدات كاملة في مياه ضحلة يستمعون لتعليمات المدرب": "A group of fully equipped divers in shallow water listening to their instructor", "التجارب": "Experiences", "الرحلة السابقة": "Previous trip", "الرحلة التالية": "Next trip", "الرحلات، مرّر أفقيًا": "Trips, scroll sideways", "جدار مرجاني ملوّن ينحدر نحو المياه العميقة": "A colorful coral wall dropping into deep water", "شخص يسبح بقناع سنوركل قرب شاطئ صخري ومياه صافية": "A snorkeler near a rocky shore in clear water", "سبّاح سنوركل فوق شعاب ضحلة في مياه فيروزية": "A snorkeler over shallow reef in turquoise water", "قارب مطاطي عليه غوّاصون يستعدون للنزول في البحر": "Divers on an inflatable boat preparing to enter the sea", "منظّمات تنفس وأسطوانات غوص مصفوفة على قارب": "Regulators and dive tanks lined up on a boat", "مدرب يشرح لمجموعة مبتدئين في الماء الضحل قبل أول نزول": "An instructor briefing beginners in shallow water before their first descent", "برامج SSI": "SSI programs", "غوّاص يسبح بمحاذاة جدار مرجاني في مياه زرقاء عميقة": "A diver swimming along a coral wall in deep blue water", "السلامة": "Safety", "أسطوانات غوص مثبتة على سطح قارب قبل الرحلة": "Dive tanks secured on a boat deck before a trip", "آراء العملاء": "Reviews", "سرب من أسماك الأنثياس البرتقالية فوق شعاب مرجانية": "A school of orange anthias over a coral reef", "أسئلة": "FAQ", "القاع": "Seabed", "حساباتنا": "Our accounts", "إنستغرام": "Instagram", "إكس": "X", "تيك توك": "TikTok", "يوتيوب": "YouTube", "خريطة تقريبية لمواقع الغوص حول جدة": "Approximate map of dive sites around Jeddah", "بريدك الإلكتروني": "Your email", "السياسات": "Policies", "تواصل معنا على واتساب": "Contact us on WhatsApp", "الرئيسية": "Home", "مدربو أقصى الأعماق": "Max Deep instructors", "كل مدرب معتمد من SSI ويدرّب في تخصصه بس. اختار مدربك، أو خل المركز يرشّح لك الأنسب.": "Every instructor is SSI-certified and teaches only within their specialty. Pick an instructor, or ask the center to match you.", "اطلب ترشيحًا": "Ask for a match", "الكل": "All", "الحجز يمر عبر المركز دائمًا": "Bookings always go through the center", "نتأكد إن المدرب معتمد للدورة اللي اخترتها، ونرتّب الموعد والمعدات والموقع، ونتابع تسجيلك لين الشهادة.": "We verify the instructor is certified for your course, arrange the date, gear and site, and follow your registration through to certification.", "مسار التصفح": "Breadcrumb", "تصفية حسب التخصص": "Filter by specialty", "صورة للعرض فقط": "Placeholder portrait, to be replaced with a real photo", "بدأ يغوص في شعاب جدة من أكثر من 15 سنة، ويشوف إن الثقة تبدأ من التحكم في الطفو. يدرّب مجموعات صغيرة ما تزيد عن 4 طلاب، ويحب يشوف طالبه طافي بهدوء فوق الشعاب من أول غوصة.": "Faisal started diving Jeddah's reefs over 15 years ago and believes confidence starts with buoyancy control. He teaches small groups of no more than 4 students and loves seeing them hover calmly over the reef on their first open-water dive.", "سنة خبرة": "years of experience", "طالب حصل على شهادته": "students certified", "دورات يقدّمها": "courses offered", "اطلب ترشيحًا من المركز": "Ask the center for a match", "المركز ماسك طلبك من أوله لآخره": "The center oversees your request from start to finish", "المدرب يركّز على تدريبك، والمركز يراجع أهليتك والموعد ويأكد الحجز، ويتابع تسجيلك في MySSI لين تطلع شهادتك.": "Your instructor focuses on training you. The center checks your eligibility and dates, confirms the booking, and follows your MySSI registration until your certificate is issued.", "الاعتمادات ومستويات التدريب": "Certifications & teaching levels", "مدرب المياه المفتوحة": "Open Water Instructor", "مدرب الغوص المتقدم": "Advanced Adventurer Instructor", "تخصص الطفو المثالي": "Perfect Buoyancy specialty", "تخصص الغوص الليلي": "Night diving specialty", "لغات التدريب": "Teaching languages", "العربية، الإنجليزية": "Arabic, English", "مواقع التدريب": "Training sites", "شرم أبحر، حطام ستافونوس": "Sharm Obhur, Staphonos wreck", "سجّل الآن": "Enroll now", "4 أيام": "4 days", "3 أيام": "3 days", "الطفو المثالي": "Perfect Buoyancy", "الدفعات القادمة": "Upcoming classes", "متاح": "Open", "احجز مقعدك": "Reserve a seat", "مقاعد قليلة": "Few seats left", "حقيبة Open Water الرقمية": "Open Water digital kit", "سجل الغوص الرسمي": "Official dive logbook", "من التدريب": "From training", "مقطع من التدريب": "Training clip", "تقييمات الطلاب": "Student reviews", "فيصل صبور جدًا، وخلاني أتحكم في الطفو قبل ما أنتبه إني تعلمت.": "Faisal is very patient. I had my buoyancy under control before I realized I'd learned it.", "أفضل شيء إن المجموعة صغيرة، فكل واحد ياخذ وقته كامل مع المدرب.": "The best part is the small group, so everyone gets real time with the instructor.", "اختار الدورة، ونأكد معك الموعد خلال ساعة على الواتساب.": "Pick a course and we'll confirm your date within an hour on WhatsApp.", "مقطع من تدريب تحت الماء": "Underwater training clip", "متخصصة في أول غوصة. تعرف إن الخوف من الماء العميق شي طبيعي، فتبدأ معك في الضحل وتشرح لك كل إشارة قبل النزول. تدرّب الصغار من عمر 10 سنين، ومسؤولة عن مجموعات البنات في المركز.": "Reem specializes in first dives. She knows fear of deep water is normal, so she starts in the shallows and explains every signal before you descend. She teaches juniors from age 10 and leads the center's women's groups.", "مدربة المياه المفتوحة": "Open Water Instructor", "مدربة برنامج الناشئين": "Scuba Rangers Instructor", "قائدة تجارب الغوص الأولى": "Try Scuba Leader", "الإسعافات الأولية والأكسجين": "First aid & oxygen", "شاطئ التدريب، أبحر، شرم أبحر": "Training beach Obhur, Sharm Obhur", "برنامج الناشئين": "Scuba Rangers", "يومان": "2 days", "كل سبت": "Every Saturday", "غوّاص المياه المفتوحة (سيدات)": "Open Water Diver (women)", "كتيّب الناشئين": "Scuba Rangers kit", "كنت خايفة من الماء العميق، وريم ما تركتني لحظة. أول مرة، وأكيد مو آخر مرة.": "I was scared of deep water and Reem never left my side. My first time, and definitely not my last.", "بنتي عمرها 11 سنة وصارت تطلب الغوص كل أسبوع.": "My 11-year-old daughter now asks to dive every week.", "لينا ح.": "Lina H.", "يدرّب الغواصين المحترفين والمدربين الجدد. خبرته في الإنقاذ خلّته مسؤول السلامة في المركز، وهو اللي يراجع خطة الطوارئ قبل كل رحلة.": "Omar trains professional divers and new instructors. His rescue and incident-management experience makes him the center's safety lead, and he reviews the emergency plan before every trip.", "مدرب المدربين": "Instructor Trainer", "مدرب الضغط والإنقاذ": "Stress & Rescue Instructor", "مدرب مرشد الغوص": "Dive Guide Instructor", "مدرب الإسعافات الأولية": "React Right Instructor", "العربية، الإنجليزية، الفرنسية": "Arabic, English, French", "شرم أبحر، جدة": "Sharm Obhur, Jeddah", "6 أسابيع": "6 weeks", "التسجيل مفتوح": "Enrollment open", "حقيبة الإنقاذ الرقمية": "Stress & Rescue digital kit", "دليل مرشد الغوص": "Dive Guide manual", "دورة الإنقاذ مع عمر غيّرت طريقة تفكيري تحت الماء بالكامل.": "The rescue course with Omar completely changed how I think underwater.", "منظم جدًا وكل شيء مكتوب وواضح من أول يوم.": "Very organized, with everything written down and clear from day one.", "مصوّرة تحت الماء قبل ما تصير مدربة. تعلّمك كيف تقرّب من الحياة البحرية بدون ما تلمسها، وتطلع بصور تستاهل تنشرها من أول غوصة بالكاميرا.": "Noura was an underwater photographer before she was an instructor. She teaches you to approach marine life without touching it, and to come back with photos worth sharing from your first camera dive.", "تخصص التصوير تحت الماء": "Photo & Video specialty", "تخصص النيتروكس": "Nitrox specialty", "البيئة البحرية": "Marine ecology", "جزيرة بياضة، شرم أبحر": "Bayada Island, Sharm Obhur", "حقيبة التصوير الرقمية": "Photo & Video digital kit", "حقيبة النيتروكس": "Nitrox kit", "رجعت بأحلى صور التقطتها في حياتي، ونورة كانت تعدّل لي الإعدادات تحت الماء.": "I came back with the best photos I've ever taken, and Noura adjusted my settings underwater.", "شرحها للبيئة البحرية خلاني أشوف الشعاب بعين ثانية.": "Her explanations of marine ecology made me see the reef differently.", "أقصى الأعماق | رحلات غوص ودورات SSI في جدة": "Max Deep | Dive trips and SSI courses in Jeddah", "English": "English", "تم الاشتراك": "Subscribed"};
 const MONTHS = {'يناير':'January','فبراير':'February'}, FIRST = {'فيصل':'Faisal','ريم':'Reem','عمر':'Omar','نورة':'Noura'};
 let LANG = localStorage.getItem('md-lang') === 'en' ? 'en' : 'ar';
 const tk = k => EN[k] || k;
@@ -1304,7 +1307,7 @@ const RX = [
   [/^(\d+) (يناير|فبراير) (\d{4})$/, (m, d, mo, y) => `${MONTHS[mo]} ${d}, ${y}`],
   [/^ملف (.+)$/, (m, n) => `${tk(n)} profile`], [/^الدورات المتاحة مع (.+)$/, (m, n) => `Courses with ${tk(n)}`],
   [/^جاهز تبدأ مع (.+)؟$/, (m, n) => `Ready to start with ${tk(n)}?`], [/^لقطة من تدريب (.+)$/, (m, n) => `Training with ${tk(n)}`],
-  [/^سجّل في دورة مع (.+)$/, (m, n) => `Enroll with ${FIRST[n] || n}`]
+  [/^سجّل مع (.+)$/, (m, n) => `Enroll with ${FIRST[n] || n}`]
 ];
 const t = str => { if (LANG !== 'en') return str; const k = str.trim(); if (EN[k]) return EN[k]; for (const [r, f] of RX) if (r.test(k)) return k.replace(r, f); return str; };
 window.__t = t;
@@ -1350,7 +1353,7 @@ function coachPage(c) {
   return `
   <nav class="cv-crumbs" aria-label="مسار التصفح"><a href="#top">الرئيسية</a> / <a href="#/coaches">المدربون</a> / <span>${c.name}</span></nav>
   <section class="cv-hero">
-    <figure class="cv-portrait">${avatar(c.av)}<span class="badge">SSI</span><figcaption class="cap-on">صورة رمزية، تُستبدل بصورة المدرب</figcaption></figure>
+    <figure class="cv-portrait">${avatar(c.av)}<span class="badge">SSI</span><figcaption class="cap-on">صورة للعرض فقط</figcaption></figure>
     <div class="cv-info">
       <span class="cv-role">${c.role}</span>
       <h1>${c.name}</h1>
@@ -1362,10 +1365,10 @@ function coachPage(c) {
         <li><b>${c.rate} <span class="stars" aria-hidden="true">★</span></b><span>${c.reviews} تقييم</span></li>
         <li><b>${c.courses.length}</b><span>دورات يقدّمها</span></li>
       </ul>
-      <div class="cv-cta"><a class="btn btn-coral" href="#cv-courses">سجّل في دورة مع ${c.first} ${arrow}</a><a class="btn btn-line" href="#qbook">اطلب ترشيحًا من المركز</a></div>
+      <div class="cv-cta"><a class="btn btn-coral" href="#cv-courses">سجّل مع ${c.first} ${arrow}</a><a class="btn btn-line" href="#qbook">اطلب ترشيحًا من المركز</a></div>
     </div>
   </section>
-  <div class="cv-center"><span class="ic">${ic.shield}</span><div><b>المركز يشرف على طلبك من البداية للنهاية</b><p>المدرب يركّز على تدريبك، والمركز يراجع أهليتك والموعد، ويؤكد الحجز، ويتابع تسجيلك في MySSI حتى تصدر شهادتك.</p></div></div>
+  <div class="cv-center"><span class="ic">${ic.shield}</span><div><b>المركز ماسك طلبك من أوله لآخره</b><p>المدرب يركّز على تدريبك، والمركز يراجع أهليتك والموعد ويأكد الحجز، ويتابع تسجيلك في MySSI لين تطلع شهادتك.</p></div></div>
 
   <section class="cv-sec"><h2>الاعتمادات ومستويات التدريب</h2>
     <div class="cv-grid2">
@@ -1397,17 +1400,17 @@ function coachPage(c) {
     <div class="cv-reviews">${c.said.map(([av, n, q, t]) => `<figure><blockquote>${q}</blockquote><figcaption class="who"><span class="av">${avatar(av)}</span><span><b>${n}</b><small><span class="stars">★★★★★</span> ${t}</small></span></figcaption></figure>`).join('')}</div>
   </section>
 
-  <div class="cv-end"><div><h2>جاهز تبدأ مع ${c.name}؟</h2><p>اختر الدورة، ونحن نؤكد الموعد معك خلال ساعة على واتساب.</p></div><a class="btn btn-dark" href="#cv-courses">اختر الدورة ${arrow}</a></div>`;
+  <div class="cv-end"><div><h2>جاهز تبدأ مع ${c.name}؟</h2><p>اختار الدورة، ونأكد معك الموعد خلال ساعة على الواتساب.</p></div><a class="btn btn-dark" href="#cv-courses">اختر الدورة ${arrow}</a></div>`;
 }
 function coachesPage(f) {
   const tags = ['الكل', ...new Set(COACHES.flatMap(c => c.spec))].slice(0, 7);
   const list = f && f !== 'الكل' ? COACHES.filter(c => c.spec.includes(f)) : COACHES;
   return `
   <nav class="cv-crumbs" aria-label="مسار التصفح"><a href="#top">الرئيسية</a> / <span>المدربون</span></nav>
-  <div class="cv-list-head"><div><h1>مدربو أقصى الأعماق</h1><p>كل مدرب معتمد من SSI، ويدرّب ضمن تخصصه فقط. اختر المدرب، أو اطلب من المركز أن يرشّح لك الأنسب.</p></div><a class="btn btn-line" href="#qbook">اطلب ترشيحًا</a></div>
+  <div class="cv-list-head"><div><h1>مدربو أقصى الأعماق</h1><p>كل مدرب معتمد من SSI ويدرّب في تخصصه بس. اختار مدربك، أو خل المركز يرشّح لك الأنسب.</p></div><a class="btn btn-line" href="#qbook">اطلب ترشيحًا</a></div>
   <div class="cv-filter" role="group" aria-label="تصفية حسب التخصص">${tags.map(t => `<button type="button" data-f="${t}" aria-pressed="${(f || 'الكل') === t}">${t}</button>`).join('')}</div>
   <ul class="cv-list">${list.map(coachCard).join('')}</ul>
-  <div class="cv-center"><span class="ic">${ic.shield}</span><div><b>الحجز يمر عبر المركز دائمًا</b><p>نتحقق من اعتماد المدرب للدورة التي تختارها، ونرتّب الموعد والمعدات والموقع، ونتابع تسجيلك حتى الشهادة.</p></div></div>`;
+  <div class="cv-center"><span class="ic">${ic.shield}</span><div><b>الحجز يمر عبر المركز دائمًا</b><p>نتأكد إن المدرب معتمد للدورة اللي اخترتها، ونرتّب الموعد والمعدات والموقع، ونتابع تسجيلك لين الشهادة.</p></div></div>`;
 }
 let cvFilter = null;
 function openCoach(html) {
