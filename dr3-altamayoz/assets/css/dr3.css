@@ -1572,10 +1572,11 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
 .toc__toggle[aria-expanded="true"] svg:last-child{transform:rotate(180deg)}
 .toc__list{list-style:none;margin:0;padding:0 var(--s-2) var(--s-3);display:none;max-height:60vh;overflow:auto}
 .toc__toggle[aria-expanded="true"]+.toc__list{display:block}
-.toc__list a{display:flex;gap:var(--s-2);padding:8px var(--s-3);border-radius:var(--r-sm);font-size:.9rem;line-height:1.6;color:var(--c-ink-2);text-decoration:none;border-inline-start:2px solid transparent}
+.toc__list a{display:flex;gap:var(--s-2);padding:8px var(--s-3);border-radius:var(--r-sm);font-size:.9rem;line-height:1.6;color:var(--c-ink-2);text-decoration:none}
 .toc__list a .num{font-size:12px;color:var(--c-muted);padding-top:2px;flex-shrink:0}
 .toc__list a:hover{background:var(--c-cream)}
-.toc__list a.is-on{color:var(--c-ink);font-weight:700;background:var(--c-cream);border-inline-start-color:var(--c-accent)}
+.toc__list a.is-on{color:var(--c-ink);font-weight:700;background:var(--c-cream)}
+.toc__list a.is-on .num{color:var(--c-accent)}
 @media (min-width:1024px){.toc__toggle{pointer-events:none}.toc__toggle svg:last-child{display:none}.toc__list{display:block;max-height:none}}
 .side-cta{display:grid;gap:var(--s-3);padding:var(--s-5);border-radius:var(--r-lg);background:var(--c-ink);color:#fff}
 .side-cta__ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:var(--c-accent)}
