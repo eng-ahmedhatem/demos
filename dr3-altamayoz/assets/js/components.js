@@ -225,10 +225,10 @@
             <span class="pcard__body">
               <span class="pcard__title" data-field="title">${ph(p.gov, 'المحافظة', 'PROJECT_GOV')}</span>
               <span class="pcard__facts">
-                <span><svg aria-hidden="true"><use href="#i-ruler"/></svg>${ph(p.area, 320, 'PROJECT_AREA', true)} م²</span>
-                <span><svg aria-hidden="true"><use href="#i-layers"/></svg>${prod ? prod.name : p.product}</span>
+                <span><svg aria-hidden="true"><use href="#icon-ruler"/></svg>${ph(p.area, 320, 'PROJECT_AREA', true)} م²</span>
+                <span><svg aria-hidden="true"><use href="#icon-layers"/></svg>${prod ? prod.name : p.product}</span>
               </span>
-              <span class="pcard__more">شوف المشروع <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              <span class="pcard__more">شوف المشروع <svg aria-hidden="true"><use href="#icon-arrow"/></svg></span>
             </span></button></li>`;
         }
         return `<li class="proj" data-cat="${p.cat}"><div class="proj__media">${media}</div><div class="proj__meta">${meta}</div></li>`;
@@ -288,7 +288,7 @@
       const list = $('[data-v-list]', root), panel = $('[data-v-panel]', root), bars = $('[data-v-bars]', root);
       const pad = n => String(n).padStart(2, '0');
       const plain = n => n.replace(/^(م\.|أ\/|م\/|د\.|أ\.)\s*/, '');
-      const icon = t => /مزرعة|دواجن/.test(t) ? 'i-feather' : /مخزن|مصنع|جمالون|هنجر/.test(t) ? 'i-factory' : /فيلا|بيت|روف/.test(t) ? 'i-house' : 'i-layers';
+      const icon = t => /مزرعة|دواجن/.test(t) ? 'icon-feather' : /مخزن|مصنع|جمالون|هنجر/.test(t) ? 'icon-factory' : /فيلا|بيت|روف/.test(t) ? 'icon-house' : 'icon-layers';
       list.innerHTML = items.map((t, i) => `<li data-item><button type="button" role="tab" id="v-tab-${i}" aria-controls="v-panel" aria-selected="false" data-v="${i}">
           <span class="voices__mono" aria-hidden="true">${plain(t.name).charAt(0)}</span>
           <span class="voices__li"><b data-field="name">${t.name}</b><span data-field="projectType"><svg aria-hidden="true"><use href="#${icon(t.projectType || '')}"/></svg>${[t.projectType, t.gov].filter(Boolean).join(' · ')}</span></span></button></li>`).join('');
@@ -358,7 +358,7 @@
         : `<p class="prod__price"><span>يبدأ من</span><b>${ph(p.priceFrom, p.priceFromSample, 'product.priceFrom', true)}</b><span>ج / ${p.priceUnit}</span></p>`;
       const cta = isMain
         ? `<a class="btn btn-ink btn-sm prod__cta" href="calculator.html?type=${p.type}&origin=${p.origin}" data-event="click_calc_card_${p.slug}">احسب بالنوع ده</a>`
-        : `<a class="btn btn-wa btn-sm prod__cta" href="${waLink('retail', 'السلام عليكم، محتاج سعر ' + p.name)}" target="_blank" rel="noopener" data-event="click_whatsapp_product_${p.slug}"><svg aria-hidden="true"><use href="#i-wa"/></svg>اسأل عن السعر</a>`;
+        : `<a class="btn btn-wa btn-sm prod__cta" href="${waLink('retail', 'السلام عليكم، محتاج سعر ' + p.name)}" target="_blank" rel="noopener" data-event="click_whatsapp_product_${p.slug}"><svg aria-hidden="true"><use href="#icon-wa"/></svg>اسأل عن السعر</a>`;
       return `<li class="prod prod--${p.type}${p.origin ? ' prod--' + p.origin : ''}">
         <a class="prod__visual" href="template-product.html?p=${p.slug}" data-slug="/product/${p.slug}/" tabindex="-1" aria-hidden="true">
           ${p.origin ? `<span class="prod__origin">${ORIGIN_N[p.origin]}</span>` : ''}
@@ -373,7 +373,7 @@
             <div><dt>الضمان</dt><dd>${ph(p.warrantyYears, S.warrantyYears, 'product.warrantyYears', true)} سنين</dd></div></dl>` : ''}
           ${p.bestFor ? `<p class="prod__best">الأنسب لـ ${p.bestFor}</p>` : ''}
           <div class="prod__foot">${price}
-            <div class="prod__actions">${cta}<a class="prod__more" href="template-product.html?p=${p.slug}" data-slug="/product/${p.slug}/" aria-label="تفاصيل ${p.name}"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+            <div class="prod__actions">${cta}<a class="prod__more" href="template-product.html?p=${p.slug}" data-slug="/product/${p.slug}/" aria-label="تفاصيل ${p.name}"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
           </div>
         </div></li>`;
     }

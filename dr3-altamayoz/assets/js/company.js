@@ -84,10 +84,10 @@
       let dlg = $('#lightbox');
       if (!dlg) {
         document.body.insertAdjacentHTML('beforeend', `<dialog class="lb" id="lightbox" aria-label="عرض الصورة">
-          <button class="icon-btn lb__x" type="button" data-close aria-label="اقفل"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+          <button class="icon-btn lb__x" type="button" data-close aria-label="اقفل"><svg aria-hidden="true"><use href="#icon-x"/></svg></button>
           <figure class="lb__fig"><img alt="" data-lb-img><figcaption data-lb-cap></figcaption></figure>
-          <button class="lb__nav lb__prev" type="button" data-lb="-1" aria-label="الصورة السابقة"><svg aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
-          <button class="lb__nav lb__next" type="button" data-lb="1" aria-label="الصورة التالية"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></dialog>`);
+          <button class="lb__nav lb__prev" type="button" data-lb="-1" aria-label="الصورة السابقة"><svg aria-hidden="true"><use href="#icon-arrow-r"/></svg></button>
+          <button class="lb__nav lb__next" type="button" data-lb="1" aria-label="الصورة التالية"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></button></dialog>`);
         dlg = $('#lightbox');
         $('[data-close]', dlg).addEventListener('click', () => dlg.close());
         dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
@@ -128,19 +128,19 @@
         const evWa = ctx === 'about' ? `click_whatsapp_about_${key}` : `click_whatsapp_contact_${key}`;
         const map = b.mapImage
           ? `<img src="${b.mapImage}" alt="موقع ${b.name} على الخريطة" width="640" height="360" loading="lazy" decoding="async">`
-          : `<span class="branch__mapph"${DEMO ? ` data-placeholder="MAP_${key.toUpperCase()}"` : ''}>${MAP_SVG}<span class="branch__pin"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span class="branch__maptag">افتح في خرائط جوجل</span></span>`;
+          : `<span class="branch__mapph"${DEMO ? ` data-placeholder="MAP_${key.toUpperCase()}"` : ''}>${MAP_SVG}<span class="branch__pin"><svg aria-hidden="true"><use href="#icon-pin"/></svg></span><span class="branch__maptag">افتح في خرائط جوجل</span></span>`;
         return `<article class="branch" data-item>
           <a class="branch__map" href="${mapUrl}" target="_blank" rel="noopener" aria-label="موقع ${b.name} على خرائط جوجل" data-event="${evDir}" data-field="map">${map}</a>
           <div class="branch__body">
             <p class="branch__role" data-field="role">${b.role}</p>
             <h3 class="branch__name" data-field="title">${b.name}</h3>
             <ul class="branch__facts">
-              <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-field="address">${b.address == null ? flag(addr, addrK) : addr}</span></li>
-              <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span data-field="hours">${ph(C.company.hours, S.hours, 'HOURS')}</span></li>
+              <li><svg aria-hidden="true"><use href="#icon-pin"/></svg><span data-field="address">${b.address == null ? flag(addr, addrK) : addr}</span></li>
+              <li><svg aria-hidden="true"><use href="#icon-clock"/></svg><span data-field="hours">${ph(C.company.hours, S.hours, 'HOURS')}</span></li>
             </ul>
             <div class="branch__ctas">
-              <a class="btn btn-ink btn-sm" href="${mapUrl}" target="_blank" rel="noopener" data-event="${evDir}">الاتجاهات <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="btn btn-wa btn-sm" href="${wa}" target="_blank" rel="noopener" data-event="${evWa}"><svg aria-hidden="true"><use href="#i-wa"/></svg> واتساب الفرع</a>
+              <a class="btn btn-ink btn-sm" href="${mapUrl}" target="_blank" rel="noopener" data-event="${evDir}">الاتجاهات <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+              <a class="btn btn-wa btn-sm" href="${wa}" target="_blank" rel="noopener" data-event="${evWa}"><svg aria-hidden="true"><use href="#icon-wa"/></svg> واتساب الفرع</a>
             </div>
           </div></article>`;
       }).join('');
@@ -235,7 +235,7 @@
       if (!list.length) { hideSection(root); return; }
       const demo = !real.length;
       root.innerHTML = list.map((c, k) => `<li class="cert-card" data-item${demo ? ' data-placeholder="CERTIFICATES"' : ''}>
-        <span class="cert-card__seal" aria-hidden="true"><svg><use href="#i-shield"/></svg></span>
+        <span class="cert-card__seal" aria-hidden="true"><svg><use href="#icon-shield"/></svg></span>
         <h3 class="cert-card__title" data-field="title">${c.name}</h3>
         <dl class="cert-card__facts">
           ${c.issuer ? `<div><dt>الجهة</dt><dd data-field="issuer">${c.issuer}</dd></div>` : ''}

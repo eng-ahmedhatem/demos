@@ -24,9 +24,9 @@
     const card = p => `<li class="bcard bcard--${tone(p.cat)}" data-item><a class="bcard__a" href="${href(p)}" data-event="click_blog_post">
         <span class="bcard__media">${media(p)}<span class="bcard__cat" data-field="category">${p.cat}</span></span>
         <span class="bcard__body">
-          <time class="bcard__date" datetime="${p.date}" data-field="date"><svg aria-hidden="true"><use href="#i-calendar"/></svg>${df.format(p.d)}</time>
+          <time class="bcard__date" datetime="${p.date}" data-field="date"><svg aria-hidden="true"><use href="#icon-calendar"/></svg>${df.format(p.d)}</time>
           <span class="bcard__title" data-field="title">${p.title}</span>
-          <span class="bcard__more">اقرأ المقال <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <span class="bcard__more">اقرأ المقال <svg aria-hidden="true"><use href="#icon-arrow"/></svg></span>
         </span></a></li>`;
     window.DR3.postCard = card;
 
@@ -46,7 +46,7 @@
           <span class="feature__body"><span class="feature__k">أحدث مقال</span>
             <span class="feature__title" data-field="title">${latest.title}</span>
             <span class="feature__meta"><span class="bcard__cat bcard__cat--inline">${latest.cat}</span><time datetime="${latest.date}">${df.format(latest.d)}</time></span>
-            <span class="btn btn-primary btn-sm">اقرأ المقال <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></a>`;
+            <span class="btn btn-primary btn-sm">اقرأ المقال <svg aria-hidden="true"><use href="#icon-arrow"/></svg></span></span></a>`;
 
       /* controls from the data */
       $('[data-bcats]', root).innerHTML = [['all', 'الكل', POSTS.length], ...CATS.map(c => [c, c, POSTS.filter(p => p.cat === c).length])]
@@ -133,8 +133,8 @@
         const sorted = [...POSTS].sort((a, b) => b.d - a.d);
         const cur = sorted.findIndex(p => p.title === $('.post-head__title').textContent.trim());
         const newer = sorted[cur - 1], older = sorted[cur + 1];
-        nav.innerHTML = [older && `<a class="post-nav__a" href="${href(older)}" rel="prev"><span class="post-nav__k">${'<svg aria-hidden="true"><use href="#i-arrow-r"/></svg>'} المقال الأقدم</span><span class="post-nav__t">${older.title}</span></a>`,
-          newer && `<a class="post-nav__a post-nav__a--next" href="${href(newer)}" rel="next"><span class="post-nav__k">المقال الأحدث <svg aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="post-nav__t">${newer.title}</span></a>`].filter(Boolean).join('');
+        nav.innerHTML = [older && `<a class="post-nav__a" href="${href(older)}" rel="prev"><span class="post-nav__k">${'<svg aria-hidden="true"><use href="#icon-arrow-r"/></svg>'} المقال الأقدم</span><span class="post-nav__t">${older.title}</span></a>`,
+          newer && `<a class="post-nav__a post-nav__a--next" href="${href(newer)}" rel="next"><span class="post-nav__k">المقال الأحدث <svg aria-hidden="true"><use href="#icon-arrow"/></svg></span><span class="post-nav__t">${newer.title}</span></a>`].filter(Boolean).join('');
       }
     }
 

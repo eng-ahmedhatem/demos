@@ -114,7 +114,7 @@
     /* P8 FAQ */
     const list = FAQ[p.type], sec = $('[data-product-faq]');
     if (sec && list) {
-      $('[data-faq-list]', sec).innerHTML = list.map(([q, a], i) => `<details data-item${i ? '' : ' open'}><summary>${q}<span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p class="ans">${a}</p></details>`).join('');
+      $('[data-faq-list]', sec).innerHTML = list.map(([q, a], i) => `<details data-item${i ? '' : ' open'}><summary>${q}<span class="pm" aria-hidden="true"><svg><use href="#icon-plus"/></svg></span></summary><p class="ans">${a}</p></details>`).join('');
       sec.hidden = false;
     }
   }

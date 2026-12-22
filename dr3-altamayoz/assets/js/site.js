@@ -104,7 +104,7 @@
   function waMenuHTML(source) {
     return '<p class="wa-menu__title">ابعت لمين؟</p>' + WA_DEPTS.map(d =>
       `<a href="${waLink(d.dept, d.text)}" target="_blank" rel="noopener" data-event="click_whatsapp_${source === 'float' ? 'float_' + d.dept : source}" data-dept="${d.dept}">
-        <svg aria-hidden="true"><use href="#i-wa"/></svg><span>${d.label}<small>${d.hint}</small></span></a>`).join('');
+        <svg aria-hidden="true"><use href="#icon-wa"/></svg><span>${d.label}<small>${d.hint}</small></span></a>`).join('');
   }
   function waRouting() {
     const fl = $('[data-component="wa-float"]');
@@ -312,9 +312,9 @@
       menu.innerHTML = ps.map(p => `<li><a class="mega__card" href="template-product.html?p=${p.slug}" data-slug="/product/${p.slug}/">
           <span class="mega__layers" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i style="height:${i < p.layers ? 100 : 25}%"></i>`).join('')}</span>
           <b>${p.name}</b><span class="mega__price">${p.layers} ${p.layers > 2 ? 'طبقات' : 'طبقة'} · يبدأ من <b>${ph(p.priceFrom, p.priceFromSample, 'product.priceFrom', true)}</b> ج / ${p.priceUnit}</span></a></li>`).join('')
-        + `<li class="mega__side"><a href="${type === 'tile' ? 'category-tiles.html' : 'category-sheets.html'}">${type === 'tile' ? 'قرميد بلاستيك' : 'بديل الصاج'} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`
-        + (extra ? `<a href="template-product.html?p=${extra.slug}" data-slug="/product/${extra.slug}/">${extra.name} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>` : '')
-        + `<a href="calculator.html" data-event="click_calc_header">حاسبة الأسقف <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>`;
+        + `<li class="mega__side"><a href="${type === 'tile' ? 'category-tiles.html' : 'category-sheets.html'}">${type === 'tile' ? 'قرميد بلاستيك' : 'بديل الصاج'} <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>`
+        + (extra ? `<a href="template-product.html?p=${extra.slug}" data-slug="/product/${extra.slug}/">${extra.name} <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>` : '')
+        + `<a href="calculator.html" data-event="click_calc_header">حاسبة الأسقف <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a></li>`;
     });
   }
 

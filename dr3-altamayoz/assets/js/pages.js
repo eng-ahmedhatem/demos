@@ -87,7 +87,7 @@
         const res = r(el.value), box = el.closest('.field'), msg = box.querySelector('.msg');
         const ok = res === true;
         box.classList.toggle('is-error', !ok); el.setAttribute('aria-invalid', !ok);
-        msg.hidden = ok; msg.innerHTML = ok ? '' : `<svg aria-hidden="true"><use href="#i-alert"/></svg>${res}`;
+        msg.hidden = ok; msg.innerHTML = ok ? '' : `<svg aria-hidden="true"><use href="#icon-alert"/></svg>${res}`;
         return ok;
       }
       form.addEventListener('focusout', e => { if (e.target.name && e.target.value) check(e.target); });

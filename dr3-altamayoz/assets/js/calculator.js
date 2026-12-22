@@ -210,7 +210,7 @@
           if (msg) {
             const show = (e && box.dataset.touched === '1') ? e : (!e && w ? w : '');
             msg.hidden = !show;
-            msg.innerHTML = show ? `<svg aria-hidden="true"><use href="#i-alert"/></svg>${show}` : '';
+            msg.innerHTML = show ? `<svg aria-hidden="true"><use href="#icon-alert"/></svg>${show}` : '';
           }
         });
       }
@@ -249,7 +249,7 @@
             cmpBox.innerHTML = ORIGINS.map(o => {
               const pr = product(s.type, o.k), rr = compute(Object.assign({}, s, { origin: o.k }), pr), sel = o.k === s.origin;
               return `<div class="cmpc${sel ? ' is-selected' : ''}">
-                <p class="cmpc__name">${o.n}${sel ? '<span class="cmpc__tag"><svg aria-hidden="true"><use href="#i-check"/></svg>المختار</span>' : ''}</p>
+                <p class="cmpc__name">${o.n}${sel ? '<span class="cmpc__tag"><svg aria-hidden="true"><use href="#icon-check"/></svg>المختار</span>' : ''}</p>
                 ${rr.ok ? `<p class="cmpc__n"><b class="num">${fmt(rr.sheets)}</b> لوح</p>
                 <p class="cmpc__p"><span class="num">${fmt(rr.min)}</span>–<span class="num">${fmt(rr.max)}</span> ج</p>
                 <p class="cmpc__w">ضمان <span class="num">${rr.warranty}</span> سنين</p>` : '<p class="cmpc__w">اسأل عن السعر</p>'}
@@ -260,6 +260,7 @@
         if (!r.ok) { if (bar) bar.classList.remove('is-ready'); return; }
         const set = (k, html) => { const el = $(`[data-r="${k}"]`, root); if (el) el.innerHTML = html; };
         set('sheets', `<span class="num">${fmt(r.sheets)}</span>`);
+        if (s.roof !== 'area' && !root.dataset.optTracked) { root.dataset.optTracked = '1'; track('use_calc_length_optimizer', { L: r.L }); }
         set('length', s.roof === 'area' ? `<span class="num">${r.L}</span> م` : `اخترنا لك طول <span class="num">${r.L}</span> م${r.custom ? ' (مقاس مخصوص)' : ''} — هالك <span class="num">${Math.round(r.waste * 100)}</span>%`);
         set('caps', `<span class="num">${fmt(r.caps)}</span>`);
         set('side', `<span class="num">${fmt(r.side)}</span>`);
@@ -308,7 +309,7 @@
         if (!r.ok) { const f = $('[data-field-for]', root); if (f) { $$('[data-field-for]', root).forEach(b => b.dataset.touched = '1'); render(); $('input', f)?.focus(); } return; }
         if (!s.gov) {
           const box = $('[data-field-for="gov"]', root); box.classList.add('is-error');
-          const msg = $('.msg', box); msg.hidden = false; msg.innerHTML = `<svg aria-hidden="true"><use href="#i-alert"/></svg>${MSG.gov}`;
+          const msg = $('.msg', box); msg.hidden = false; msg.innerHTML = `<svg aria-hidden="true"><use href="#icon-alert"/></svg>${MSG.gov}`;
           gov.focus(); gov.scrollIntoView({ block: 'center', behavior: D.reduced ? 'auto' : 'smooth' }); return;
         }
         let aud = null; try { aud = localStorage.getItem('dr3_audience'); } catch (e) { /* storage off */ }
