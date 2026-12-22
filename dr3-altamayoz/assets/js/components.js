@@ -218,17 +218,38 @@
         const media = `${p.stock ? '<span class="stock__src">من الإنترنت</span>' : ''}${p.img ? `<img src="${p.img}" alt="${alt}" width="640" height="480" loading="lazy" decoding="async" data-fallback>` : `<div class="ph-media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span>صورة مشروع حقيقي — ${CAT[p.cat]}</span></div>`}`;
         const meta = `<span class="proj__gov">${ph(p.gov, 'المحافظة', 'PROJECT_GOV')}</span>
           <span class="proj__facts">${ph(p.area, 320, 'PROJECT_AREA', true)} م² · ${p.product}</span>`;
-        return modal
-          ? `<li class="proj" data-cat="${p.cat}" data-item><button class="proj__btn" type="button" data-proj="${i}" aria-haspopup="dialog"><div class="proj__media">${media}<span class="proj__open" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></div><div class="proj__meta"><span class="proj__cat">${CAT[p.cat]}</span>${meta}</div></button></li>`
-          : `<li class="proj" data-cat="${p.cat}"><div class="proj__media">${media}</div><div class="proj__meta">${meta}</div></li>`;
+        if (modal) {
+          const prod = C.products.find(x => x.slug === p.productSlug);
+          return `<li class="pcard${i === 0 ? ' pcard--lead' : ''}" data-cat="${p.cat}" data-item><button class="pcard__btn" type="button" data-proj="${i}" aria-haspopup="dialog">
+            <span class="pcard__media">${media}<span class="pcard__cat">${CAT[p.cat]}</span></span>
+            <span class="pcard__body">
+              <span class="pcard__title" data-field="title">${ph(p.gov, 'المحافظة', 'PROJECT_GOV')}</span>
+              <span class="pcard__facts">
+                <span><svg aria-hidden="true"><use href="#i-ruler"/></svg>${ph(p.area, 320, 'PROJECT_AREA', true)} م²</span>
+                <span><svg aria-hidden="true"><use href="#i-layers"/></svg>${prod ? prod.name : p.product}</span>
+              </span>
+              <span class="pcard__more">شوف المشروع <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </span></button></li>`;
+        }
+        return `<li class="proj" data-cat="${p.cat}"><div class="proj__media">${media}</div><div class="proj__meta">${meta}</div></li>`;
       }).join('');
       const empty = $('[data-proj-empty]', root);
+      if (modal) $$('[data-filter]', root).forEach(b => {   /* count per type, from the data */
+        const k = b.dataset.filter, n = k === 'all' ? items.length : items.filter(p => p.cat === k).length;
+        if (!b.querySelector('.chip__n') && b.closest('[data-filters]')) b.insertAdjacentHTML('beforeend', ` <span class="chip__n num">${n}</span>`);
+        if (n === 0 && k !== 'all' && b.closest('[data-filters]')) b.disabled = true;
+      });
       /* the home audience band says "factories" for factories + farms */
       const match = (cat, li) => cat === 'all' || li.dataset.cat === cat || (root.dataset.urlFilter !== '1' && cat === 'factories' && li.dataset.cat === 'farms');
       const filter = cat => {
         $$('[data-filters] [data-filter], .filters [data-filter]', root).forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === cat));
-        let n = 0; $$('.proj', grid).forEach(li => { li.hidden = !match(cat, li); if (!li.hidden) n++; });
+        let n = 0; $$('.proj, .pcard', grid).forEach(li => { li.hidden = !match(cat, li); if (!li.hidden) n++; });
         if (empty) empty.hidden = n > 0;
+        const vis = $$('.pcard', grid).filter(li => !li.hidden);   /* first visible card leads the grid */
+        /* pick the lead shape that fills complete rows of 3: n%3==1 → full-width lead, n%3==0 → 2×2 lead, else no lead */
+        const n3 = vis.length % 3, shape = vis.length < 3 ? '' : n3 === 1 ? 'pcard--lead' : n3 === 0 ? 'pcard--big' : '';
+        $$('.pcard', grid).forEach(li => li.classList.remove('pcard--lead', 'pcard--big'));
+        if (shape && vis[0]) vis[0].classList.add(shape);
       };
       root.addEventListener('click', e => { const b = e.target.closest('[data-filter]'); if (b) filter(b.dataset.filter); });
       bus.addEventListener('audience', e => filter(e.detail.filter));

@@ -126,20 +126,23 @@
 
 
 <main id="main">
-<!-- ===== W1: Short hero ===== -->
-<section id="page-head" class="page-head page-head--wide" data-section="page-head">
-  <div class="container">
-    <nav class="crumbs" aria-label="مسار الصفحة"><ol><li><a href="index.html">الرئيسية</a></li><li><span aria-current="page">سابقة الأعمال</span></li></ol></nav>
-    <h1 class="page-head__title" style="margin-top:var(--s-4)" data-field="title">أسقف ركّبناها</h1>
-    <p class="page-head__sub t-lead" data-field="text">مع كل مشروع: المحافظة، والمساحة، ونوع الألواح. اختار نوع المشروع اللي شبه مشروعك.</p>
+<!-- ===== W1: Short hero (text + collage of the first project photos from config) ===== -->
+<section id="page-head" class="page-head proj-hero" data-section="page-head">
+  <div class="container proj-hero__grid">
+    <div>
+      <nav class="crumbs" aria-label="مسار الصفحة"><ol><li><a href="index.html">الرئيسية</a></li><li><span aria-current="page">سابقة الأعمال</span></li></ol></nav>
+      <h1 class="page-head__title" style="margin-top:var(--s-4)" data-field="title">أسقف ركّبناها</h1>
+      <p class="page-head__sub t-lead" data-field="text">مع كل مشروع: المحافظة، والمساحة، ونوع الألواح. اختار نوع المشروع اللي شبه مشروعك.</p>
+    </div>
+    <div class="collage" data-collage aria-hidden="true"></div>
   </div>
 </section>
 
 <!-- ===== W2: Filter + C10 grid + project modal (empty state: the 6 current photos) ===== -->
 <section id="projects" class="section section--tight-top" data-section="projects">
   <div class="container" data-component="projects" data-modal="1" data-url-filter="1">
-    <div class="filters" role="group" aria-label="فلتر المشاريع" data-filters><button class="chip" type="button" data-filter="all" aria-pressed="true" data-event="use_projects_filter">الكل</button><button class="chip" type="button" data-filter="homes" aria-pressed="false" data-event="use_projects_filter">بيوت وفلل</button><button class="chip" type="button" data-filter="factories" aria-pressed="false" data-event="use_projects_filter">مصانع وهناجر</button><button class="chip" type="button" data-filter="farms" aria-pressed="false" data-event="use_projects_filter">مزارع</button><button class="chip" type="button" data-filter="pergolas" aria-pressed="false" data-event="use_projects_filter">برجولات ومظلات</button></div>
-    <ul class="proj-grid proj-grid--page" data-projects-grid data-repeater="projects"></ul>
+    <div class="proj-bar"><div class="filters" role="group" aria-label="فلتر المشاريع" data-filters><button class="chip" type="button" data-filter="all" aria-pressed="true" data-event="use_projects_filter">الكل</button><button class="chip" type="button" data-filter="homes" aria-pressed="false" data-event="use_projects_filter">بيوت وفلل</button><button class="chip" type="button" data-filter="factories" aria-pressed="false" data-event="use_projects_filter">مصانع وهناجر</button><button class="chip" type="button" data-filter="farms" aria-pressed="false" data-event="use_projects_filter">مزارع</button><button class="chip" type="button" data-filter="pergolas" aria-pressed="false" data-event="use_projects_filter">برجولات ومظلات</button></div></div>
+    <ul class="proj-grid--page" data-projects-grid data-repeater="projects"></ul>
     <p class="proj-empty" data-proj-empty hidden>مفيش مشاريع من النوع ده لسه. <button type="button" class="link-btn" data-filter="all">اعرض الكل</button></p>
     <!-- empty state (no detailed projects yet) -->
     <div class="legacy" data-legacy hidden>

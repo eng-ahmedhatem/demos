@@ -136,7 +136,7 @@
 </section>
 <!-- ===== Form (§4) — Forminator in WordPress ===== -->
 <section id="inspection-form" class="section section--tight-top" data-section="inspection-form">
-  <div class="container contact-grid">
+  <div class="container insp-grid">
     <form class="form-card" data-component="inspection-form" method="post" action="{{FORM_ENDPOINT}}" novalidate>
       <div class="field"><label for="f-name">الاسم</label><input class="input" id="f-name" name="name" type="text" autocomplete="name" required><p class="msg" hidden></p></div>
       <div class="field"><label for="f-phone">رقم الموبايل</label><input class="input num" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="^01[0125][0-9]{8}$" required style="text-align:right"><p class="msg" hidden></p></div>
@@ -144,7 +144,10 @@
       <button class="btn btn-primary" type="submit" data-event="submit_inspection_form">احجز المعاينة</button>
       <div class="form-fail" data-form-fail hidden role="alert"><p>حصلت مشكلة في الإرسال. جرّب تاني أو كلمنا على واتساب.</p><a class="btn btn-wa btn-sm" href="https://wa.me/201002020182" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> واتساب</a></div>
     </form>
-    <div><a class="btn btn-ghost" href="https://wa.me/201002020182" target="_blank" rel="noopener" data-event="click_whatsapp_inspection"><svg aria-hidden="true"><use href="#i-wa"/></svg> أو ابعت صور السقف على واتساب</a></div>
+    <aside class="insp-vis">
+      <span class="insp-vis__art" data-roof-art="gable" data-mat="tile" aria-hidden="true"></span>
+      <a class="btn btn-wa" data-wa-dept="retail" href="https://wa.me/201002020182" target="_blank" rel="noopener" data-event="click_whatsapp_inspection"><svg aria-hidden="true"><use href="#i-wa"/></svg> أو ابعت صور السقف على واتساب</a>
+    </aside>
   </div>
 </section>
 </main>

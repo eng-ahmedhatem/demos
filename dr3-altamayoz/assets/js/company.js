@@ -164,6 +164,15 @@
       t.addEventListener('input', () => { out.textContent = t.value.length; });
     });
 
+    /* ---------- W1: hero collage — first 3 project photos from config (decorative) ---------- */
+    $$('[data-collage]').forEach(box => {
+      const ps = C.media.projects.filter(p => p.img && (!p.demo || DEMO)).slice(0, 3);
+      if (ps.length < 3) { box.remove(); box.closest('.proj-hero__grid')?.classList.add('is-solo'); return; }
+      box.innerHTML = ps.map((p, k) => `<figure class="collage__item collage__item--${k + 1} stock"><img src="${p.img}" alt="" width="640" height="480" decoding="async" data-fallback>${p.stock ? '<figcaption class="stock__src">من الإنترنت</figcaption>' : ''}</figure>`).join('')
+        + '<span class="collage__tape" aria-hidden="true"></span>';
+      window.DR3.watchImages(box);
+    });
+
     /* ---------- W2: project modal ---------- */
     const pdlg = $('#project-dlg');
     if (pdlg) {

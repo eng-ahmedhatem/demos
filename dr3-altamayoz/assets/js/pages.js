@@ -6,7 +6,7 @@
   'use strict';
   document.addEventListener('DOMContentLoaded', () => {
     const D = window.DR3; if (!D) return;
-    const { C, $, $$, fmt, ph, track } = D;
+    const reduced = !!window.DR3.reduced; const { C, $, $$, fmt, ph, track } = D;
     const ON = { eg: 'مصري', tr: 'تركي', kr: 'كوري' };
 
     /* ---------- prices table (3.5) ---------- */
@@ -20,9 +20,9 @@
       const f = { origin: 'all', t: 'all', L: 'all' };
       function render() {
         body.innerHTML = rows.filter(r => (f.origin === 'all' || r.p.origin === f.origin) && (f.t === 'all' || +f.t === r.t) && (f.L === 'all' || +f.L === r.L)).map(r => `<tr data-item>
-          <th scope="row"><a href="template-product.html?p=${r.p.slug}">${r.p.name}</a></th><td>${ON[r.p.origin]}</td><td><span class="num">${r.t}</span> مم</td><td><span class="num">${r.L}</span> م</td>
-          <td><span class="num">${r.p.layers}</span></td><td class="ptab__price">${r.v == null ? 'اسأل عن السعر' : (r.p.calc.sample ? `<span class="num" data-placeholder="PRICE">${fmt(r.v)}</span>` : `<span class="num">${fmt(r.v)}</span>`)}</td><td>${r.p.priceUnit}</td>
-          <td><a class="btn btn-ghost btn-sm" href="calculator.html?type=${type}&origin=${r.p.origin}&t=${r.t}" data-event="click_calc_price_row">احسب لسقفك</a></td></tr>`).join('');
+          <th scope="row"><a href="template-product.html?p=${r.p.slug}">${r.p.name}</a></th><td data-label="المنشأ">${ON[r.p.origin]}</td><td data-label="السُمك"><span class="num">${r.t}</span> مم</td><td data-label="الطول"><span class="num">${r.L}</span> م</td>
+          <td data-label="الطبقات"><span class="num">${r.p.layers}</span></td><td class="ptab__price" data-label="السعر (ج)">${r.v == null ? 'اسأل عن السعر' : (r.p.calc.sample ? `<span class="num" data-placeholder="PRICE">${fmt(r.v)}</span>` : `<span class="num">${fmt(r.v)}</span>`)}</td><td data-label="الوحدة">${r.p.priceUnit}</td>
+          <td class="ptab__cta"><a class="btn btn-ghost btn-sm" href="calculator.html?type=${type}&origin=${r.p.origin}&t=${r.t}" data-event="click_calc_price_row">احسب لسقفك</a></td></tr>`).join('');
       }
       root.addEventListener('click', e => {
         const b = e.target.closest('[data-f]'); if (!b) return;
@@ -42,14 +42,34 @@
         out.hidden = !g; if (!g) return;
         $('[data-ship-cost]', out).innerHTML = g.cost == null ? `<span class="num" data-placeholder="SHIP_COST">${fmt(g.costSample)}</span>` : `<span class="num">${fmt(g.cost)}</span>`;
         $('[data-ship-days]', out).innerHTML = `<span class="num" data-placeholder="SHIP_DAYS">${g.days}</span>`;
+        $$('[data-ship-row]').forEach(r => r.classList.toggle('is-on', r.dataset.shipRow === g.gov));
         track('use_shipping_lookup', {});
       });
+      /* all governorates at a glance — same config table; clicking a row fills the lookup */
+      const all = $('[data-ship-all]');
+      if (all) {
+        all.innerHTML = C.shipping.map(g => `<li data-item><button type="button" class="ship-row" data-ship-row="${g.gov}">
+          <span class="ship-row__gov" data-field="title">${g.gov}</span>
+          <span class="ship-row__cost">${g.cost == null ? `<span class="num" data-placeholder="SHIP_COST">${fmt(g.costSample)}</span>` : `<span class="num">${fmt(g.cost)}</span>`} ج</span>
+          <span class="ship-row__days"><span class="num">${g.days}</span> أيام</span></button></li>`).join('');
+        all.addEventListener('click', e => { const b = e.target.closest('[data-ship-row]'); if (!b) return; sel.value = b.dataset.shipRow; sel.dispatchEvent(new Event('change')); root.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); });
+      }
     }
 
     /* ---------- warranty per product type (3.7) ---------- */
     function initWarrantyTable(root) {
-      $('tbody', root).innerHTML = C.products.filter(p => p.origin).map(p => `<tr data-item><th scope="row">${p.name}</th><td>${ph(p.warrantyYears, C._samples.warrantyYears, 'product.warrantyYears', true)} سنين</td></tr>`).join('');
+      const ps = C.products.filter(p => p.origin);
+      const yrs = p => p.warrantyYears ?? C._samples.warrantyYears;
+      const max = Math.max(...ps.map(yrs));
+      const body = p => `<span class="wcard__vis" aria-hidden="true">${window.DR3.productVisual ? window.DR3.productVisual(p) : ''}</span>
+          <h3 class="wcard__name" data-field="title">${p.name}</h3>
+          <p class="wcard__yrs"><b>${ph(p.warrantyYears, C._samples.warrantyYears, 'product.warrantyYears', true)}</b> سنين</p>
+          <span class="wcard__bar" aria-hidden="true"><i style="--w:${(yrs(p) / max * 100).toFixed(0)}%"></i></span>`;
+      if (root.tagName === 'UL') root.innerHTML = ps.map(p => `<li class="wcard wcard--${p.type}" data-item>${body(p)}</li>`).join('');
+      else $('tbody', root).innerHTML = ps.map(p => `<tr data-item><th scope="row">${p.name}</th><td>${ph(p.warrantyYears, C._samples.warrantyYears, 'product.warrantyYears', true)} سنين</td></tr>`).join('');
     }
+    /* decorative isometric roof (inspection page) */
+    $$('[data-roof-art]').forEach(el => { if (window.DR3.roofDrawing) el.innerHTML = window.DR3.roofDrawing(el.dataset.roofArt, el.dataset.mat || 'tile', null, false); });
 
     /* ---------- inspection form (§4) ---------- */
     function initForm(form) {
