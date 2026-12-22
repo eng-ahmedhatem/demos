@@ -17,6 +17,7 @@ window.DR3_CONFIG = {
     layerReinf: 'بتزود مقاومة الصدمات', layerInner: 'سطح ناعم من تحت ومقاوم للرطوبة',
     audioLocation: 'المكان',
     projectsCount: 1200, foundedYear: 2010, taxId: '000-000-000', callbackTime: 'ساعتين',
+    projectTitle: 'اسم المشروع', projectDate: 'الشهر والسنة', projectStory: 'وصف المشروع: العميل كان محتاج إيه، وركّبنا إيه، وإزاي خلصنا.',
     otherServices: ['أسوار خرسانية جاهزة', 'تشطيب واجهات'],
     faqShowroom: 'إجابة: هل في معرض في البساتين تقدر تشوف فيه الألواح؟',
     exportRows: { countries: '[الدول اللي بنصدّر لها]', moq: '[الحد الأدنى]', incoterms: '[FOB / CIF]', payment: '[طرق الدفع]', leadTime: '[مدة التجهيز]' },
@@ -129,14 +130,17 @@ window.DR3_CONFIG = {
       { poster: 'https://images.pexels.com/photos/37623622/pexels-photo-37623622.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, video: null, type: null, gov: null, demo: true },
       { poster: 'https://images.pexels.com/photos/32050401/pexels-photo-32050401.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, video: null, type: null, gov: null, demo: true }
     ],
-    /* projects: cat = homes | factories | farms | pergolas. Modal fields: gallery[] (extra photos), productSlug (calculator preset), thickness, color, days (PROJECT_DAYS) */
+    /* projects: cat = homes | factories | farms | pergolas.
+       Modal + single page (template-project.html?p=index) fields:
+       title (PROJECT_TITLE), date ('YYYY-MM'), gov, area, product, productSlug (calculator preset), thickness, color, days (PROJECT_DAYS),
+       story: [] (paragraphs — what the client needed, what we installed), gallery: [] (extra photos). null/empty → hidden on the live site. */
     projects: [
-      { cat: 'homes', img: 'https://dr3-altamayoz.com/wp-content/uploads/2025/12/%D8%B3%D8%A7%D8%A8%D9%82%D8%A9-%D8%A7%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%B1%D9%85%D9%8A%D8%AF-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D9%83.webp', gov: null, area: null, product: 'قرميد بلاستيك', productSlug: 'tile-tr', thickness: null, color: null, days: null, gallery: [], demo: true },
-      { cat: 'factories', img: 'https://dr3-altamayoz.com/wp-content/uploads/2025/12/%D8%B3%D8%A7%D8%A8%D9%82%D8%A9-%D8%A7%D8%B9%D9%85%D8%A7%D9%84-%D8%A8%D8%AF%D9%8A%D9%84-%D8%A7%D9%84%D8%B5%D8%A7%D8%AC.webp', gov: null, area: null, product: 'بديل صاج UPVC', productSlug: 'upvc-kr', thickness: null, color: null, days: null, gallery: [], demo: true },
-      { cat: 'pergolas', img: 'https://images.pexels.com/photos/28720913/pexels-photo-28720913.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, gov: null, area: null, product: 'قرميد بلاستيك', productSlug: 'tile-eg', thickness: null, color: null, days: null, gallery: [], demo: true },
-      { cat: 'farms', img: 'https://images.pexels.com/photos/18275847/pexels-photo-18275847.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, gov: null, area: null, product: 'بديل صاج UPVC', productSlug: 'upvc-eg', thickness: null, color: null, days: null, gallery: [], demo: true },
-      { cat: 'homes', img: 'https://images.pexels.com/photos/31763541/pexels-photo-31763541.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, gov: null, area: null, product: 'قرميد بلاستيك', productSlug: 'tile-kr', thickness: null, color: null, days: null, gallery: [], demo: true },
-      { cat: 'factories', img: 'https://images.pexels.com/photos/38340835/pexels-photo-38340835.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, gov: null, area: null, product: 'بديل صاج UPVC', productSlug: 'upvc-tr', thickness: null, color: null, days: null, gallery: [], demo: true }
+      { cat: 'homes', img: 'https://dr3-altamayoz.com/wp-content/uploads/2025/12/%D8%B3%D8%A7%D8%A8%D9%82%D8%A9-%D8%A7%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%B1%D9%85%D9%8A%D8%AF-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D9%83.webp', gov: null, area: null, product: 'قرميد بلاستيك', productSlug: 'tile-tr', thickness: null, color: null, days: null, title: null, date: null, story: [], gallery: [], demo: true },
+      { cat: 'factories', img: 'https://dr3-altamayoz.com/wp-content/uploads/2025/12/%D8%B3%D8%A7%D8%A8%D9%82%D8%A9-%D8%A7%D8%B9%D9%85%D8%A7%D9%84-%D8%A8%D8%AF%D9%8A%D9%84-%D8%A7%D9%84%D8%B5%D8%A7%D8%AC.webp', gov: null, area: null, product: 'بديل صاج UPVC', productSlug: 'upvc-kr', thickness: null, color: null, days: null, title: null, date: null, story: [], gallery: [], demo: true },
+      { cat: 'pergolas', img: 'https://images.pexels.com/photos/28720913/pexels-photo-28720913.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, gov: null, area: null, product: 'قرميد بلاستيك', productSlug: 'tile-eg', thickness: null, color: null, days: null, title: null, date: null, story: [], gallery: [], demo: true },
+      { cat: 'farms', img: 'https://images.pexels.com/photos/18275847/pexels-photo-18275847.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, gov: null, area: null, product: 'بديل صاج UPVC', productSlug: 'upvc-eg', thickness: null, color: null, days: null, title: null, date: null, story: [], gallery: [], demo: true },
+      { cat: 'homes', img: 'https://images.pexels.com/photos/31763541/pexels-photo-31763541.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, gov: null, area: null, product: 'قرميد بلاستيك', productSlug: 'tile-kr', thickness: null, color: null, days: null, title: null, date: null, story: [], gallery: [], demo: true },
+      { cat: 'factories', img: 'https://images.pexels.com/photos/38340835/pexels-photo-38340835.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, gov: null, area: null, product: 'بديل صاج UPVC', productSlug: 'upvc-tr', thickness: null, color: null, days: null, title: null, date: null, story: [], gallery: [], demo: true }
     ],
     /* W2 empty state: the photos on the current projects page (6). Two URLs are known; add the other four from the live page. */
     legacyProjectImages: [

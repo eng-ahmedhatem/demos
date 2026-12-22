@@ -295,7 +295,7 @@ const COLORS=[
  ['--c-cream','#F4EEE3','خلفية الصفحة',''],
  ['--c-cream-2','#EBE2D2','أسطح غاطسة','Chips وخانات وخلفيات ثانوية'],
  ['--c-paper','#FFFDF9','أسطح مرفوعة','كروت وحقول'],
- ['--c-accent','#E8772E','CTA أساسي بس','النص عليه كحلي · 5.3:1'],
+ ['--c-accent','#C9A24B','CTA أساسي بس','النص عليه كحلي · 6.5:1'],
  ['--c-wa','#25D366','واتساب بس','النص عليه #062417 · 8.3:1'],
  ['--c-measure','#4F7FB0','قياس ورسومات','خطوط أبعاد وأيقونات (مش نص)'],
  ['--c-sky','#8FB8E6','تفاصيل على الكحلي','7.6:1 على الكحلي'],
@@ -303,7 +303,7 @@ const COLORS=[
  ['--c-error','#B42318','خطأ','6.5:1 على الأبيض'],
  ['--c-success','#1E7A46','نجاح','5.3:1 على الأبيض'],
 ];
-const light=['#F4EEE3','#EBE2D2','#FFFDF9','#25D366','#E8772E','#8FB8E6'];
+const light=['#F4EEE3','#EBE2D2','#FFFDF9','#25D366','#C9A24B','#8FB8E6'];
 document.getElementById('swatches').innerHTML=COLORS.map(([v,h,n,u])=>`
  <div class="sw"><div class="chip-c" style="background:${h};color:${light.includes(h)?'#082441':'#fff'}">${h==='#F4EEE3'?'<span style="opacity:.6">الصفحة</span>':''}</div>
  <div class="meta"><b>${n}</b><code>${v} · ${h}</code><span>${u}</span></div></div>`).join('');

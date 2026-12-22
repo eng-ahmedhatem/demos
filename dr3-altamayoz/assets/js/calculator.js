@@ -138,7 +138,7 @@
         return g;
       };
       const gap = 6, total = s.roof === 'gable' ? slopeH * 2 + gap : slopeH;
-      const ridge = s.roof === 'gable' ? `<line x1="-4" x2="${W + 4}" y1="${slopeH + gap / 2}" y2="${slopeH + gap / 2}" stroke="#E8772E" stroke-width="0"/><line x1="-4" x2="${W + 4}" y1="${slopeH + gap / 2}" y2="${slopeH + gap / 2}" stroke="#082441" stroke-width="3"/>` : '';
+      const ridge = s.roof === 'gable' ? `<line x1="-4" x2="${W + 4}" y1="${slopeH + gap / 2}" y2="${slopeH + gap / 2}" stroke="#C9A24B" stroke-width="0"/><line x1="-4" x2="${W + 4}" y1="${slopeH + gap / 2}" y2="${slopeH + gap / 2}" stroke="#082441" stroke-width="3"/>` : '';
       return `<svg viewBox="-8 -8 ${W + 16} ${total + 16}" role="img" aria-label="رسمة توزيع ${r.sheets} لوح على سقف ${ROOF[s.roof]}">
         <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="rgba(255,255,255,.35)"/><line y2="6" stroke="#082441" stroke-width="1.2" opacity=".55"/></pattern></defs>
         ${slope(0, false)}${s.roof === 'gable' ? slope(slopeH + gap, true) : ''}${ridge}</svg>`;

@@ -52,6 +52,8 @@
     $$('[data-p="totalWidth"]').forEach(el => el.innerHTML = p.calc ? ph(null, p.calc.totalWidth, 'totalWidth', true) + ' م' : '—');
     $$('[data-p="effWidth"]').forEach(el => el.innerHTML = p.calc ? ph(null, p.calc.effectiveWidth, 'effectiveWidth', true) + ' م' : '—');
     $$('[data-p="lengths"]').forEach(el => el.innerHTML = p.availableLengths.map(l => `<span class="num">${l}</span>`).join(' · ') + ' م');
+    $$('[data-p="thicksHl"]').forEach(el => el.innerHTML = `<span class="hl-list" dir="ltr">${p.thicknesses.map(t => `<span class="num">${t}</span>`).join('')}</span><small>مم</small>`);
+    $$('[data-p="lengthsHl"]').forEach(el => el.innerHTML = `<span class="hl-list" dir="ltr">${p.availableLengths.map(t => `<span class="num">${t}</span>`).join('')}</span><small>م</small>`);
     $$('[data-p="thicks"]').forEach(el => el.innerHTML = p.thicknesses.map(t => `<span class="num">${t}</span>`).join(' · ') + ' مم');
     $$('[data-p="weight"]').forEach(el => el.innerHTML = '<span data-placeholder="WEIGHT">حسب السُمك</span>');
     $$('[data-p="colors"]').forEach(el => el.textContent = (p.colors || []).map(c => c.n).join('، '));
@@ -160,4 +162,17 @@
     });
     renderBuy();
   });
+
+  /* ---------- sticky section nav: active link + FAQ link only when the FAQ shows ---------- */
+  document.addEventListener('DOMContentLoaded', () => (function initPdpNav(root) {
+    if (!root || root.dataset.init) return; root.dataset.init = '1';
+    const faq = $('[data-product-faq]'), faqLi = $('[data-pdp-nav-faq]', root);
+    if (faq && faqLi) faqLi.hidden = faq.hidden;
+    const links = $$('a[href^="#"]', root).filter(a => { const t = document.querySelector(a.getAttribute('href')); return t && !t.hidden && !a.closest('[hidden]'); });
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('is-on', on); if (on) a.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+    }), { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(a => io.observe(document.querySelector(a.getAttribute('href'))));
+  })($('[data-component="pdp-nav"]')));
 })();

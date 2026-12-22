@@ -98,15 +98,16 @@
       dlg.onkeydown = e => { if (e.key === 'ArrowLeft') show(i + 1); if (e.key === 'ArrowRight') show(i - 1); };
       return k => { show(k); dlg.showModal(); };
     }
+    window.DR3.lightbox = lightbox;
     $$('[data-component="about-gallery"]').forEach(root => {
       const items = (C.about.gallery || []).slice(0, 6), grid = $('[data-gallery]', root);
       if (!items.length) {
         if (!DEMO) { hideSection(root); return; }
         const caps = ['ألواح متخزنة بالمقاسات', 'تحميل عربية', 'الفريق في موقع تركيب', 'ألواح قرميد متخزنة', 'رصّ الألواح قبل الشحن', 'مدخل المخزن'];
-        grid.innerHTML = caps.map((c, k) => `<li class="gallery__item${k === 0 ? ' gallery__item--wide' : ''}" data-item data-placeholder="ABOUT_GALLERY">${phBox('صورة حقيقية: ' + c)}</li>`).join('');
+        grid.innerHTML = caps.map((c, k) => `<li class="pgal__item${k === 0 ? ' pgal__item--wide' : ''}" data-item data-placeholder="ABOUT_GALLERY">${phBox('صورة حقيقية: ' + c)}</li>`).join('');
         return;
       }
-      grid.innerHTML = items.map((g, k) => `<li class="gallery__item${k === 0 ? ' gallery__item--wide' : ''}" data-item><button type="button" data-g="${k}" aria-label="كبّر الصورة: ${g.caption}">
+      grid.innerHTML = items.map((g, k) => `<li class="pgal__item${k === 0 ? ' pgal__item--wide' : ''}" data-item><button type="button" data-g="${k}" aria-label="كبّر الصورة: ${g.caption}">
         <img src="${g.src}" alt="${g.caption}" width="800" height="600" loading="lazy" decoding="async" data-fallback data-field="image"></button></li>`).join('');
       const open = lightbox(items);
       grid.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) { open(+b.dataset.g); track('use_about_gallery'); } });
@@ -194,6 +195,7 @@
         $('[data-pd-facts]', pdlg).innerHTML = facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
         const q = new URLSearchParams(); if (prod) { q.set('type', prod.type); if (prod.origin) q.set('origin', prod.origin); }
         $('[data-pd-calc]', pdlg).href = 'calculator.html' + (q.toString() ? '?' + q : '');
+        const pg = $('[data-pd-page]', pdlg); if (pg) pg.href = 'template-project.html?p=' + b.dataset.proj;
         window.DR3.watchImages(pdlg);
         pdlg.showModal(); $('[data-pd-gallery]', pdlg).scrollLeft = 0;
         track('use_project_open');

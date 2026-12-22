@@ -206,7 +206,7 @@
         const legacy = $('[data-legacy]', root), imgs = C.media.legacyProjectImages || [];
         if (legacy && imgs.length) {
           $$('[data-filters], [data-projects-grid]', root).forEach(el => el.remove());
-          $('[data-legacy-grid]', legacy).innerHTML = imgs.map(src => `<li class="gallery__item"><img src="${src}" alt="سقف ركّبته درع التميز" width="640" height="480" loading="lazy" decoding="async" data-fallback></li>`).join('');
+          $('[data-legacy-grid]', legacy).innerHTML = imgs.map(src => `<li class="pgal__item"><img src="${src}" alt="سقف ركّبته درع التميز" width="640" height="480" loading="lazy" decoding="async" data-fallback></li>`).join('');
           legacy.hidden = false; window.DR3.watchImages(legacy); return;
         }
         (root.closest('[data-hide-if-empty]') || root).remove(); return;

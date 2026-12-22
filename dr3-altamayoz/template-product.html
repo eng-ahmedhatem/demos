@@ -98,6 +98,62 @@
 .pbar .btn{min-height:48px;padding:0 var(--s-4)}
 @media (min-width:1024px){.pbar{display:none}}
 @media (max-width:1023px){body{padding-bottom:var(--bar-h)}}
+/* ---- v2: stronger product top ---- */
+.pdp{background:linear-gradient(180deg,var(--c-paper) 0%,var(--c-cream) 100%)}
+@media (min-width:1024px){
+  .pdp__grid{grid-template-columns:1.25fr 1fr;gap:var(--s-9);margin-top:var(--s-6)}
+  .gallery{grid-template-columns:84px 1fr;align-items:start}
+  .gallery__thumbs{grid-column:1;grid-row:1;grid-template-columns:1fr;gap:var(--s-2);position:sticky;top:calc(var(--header-h) + var(--s-4))}
+  .gallery__track{grid-column:2;grid-row:1}
+  .gallery__slide{aspect-ratio:4/5}
+  .pdp__info{padding:var(--s-7);border-radius:var(--r-lg);background:var(--c-paper);box-shadow:var(--sh-2)}
+}
+.gallery__track{position:relative}
+.gallery__slide--product{background:radial-gradient(90% 70% at 50% 35%,#FFFDF9 0%,var(--c-cream) 60%,#E7DCC7 100%)}
+.gallery__thumb{transition:border-color var(--d-ui),transform var(--d-ui)}
+.gallery__thumb:hover{transform:translateY(-2px)}
+.gallery__thumb[aria-current="true"]{border-color:var(--c-accent)}
+.pdp__title{text-wrap:balance}
+.pdp__pricebox{display:grid;gap:var(--s-2);padding:var(--s-4) var(--s-5);border-radius:var(--r-lg);background:var(--c-cream);position:relative;overflow:hidden}
+.pdp__pricebox::after{content:"";position:absolute;inset-inline:0;bottom:0;height:8px;opacity:.6;
+  background:repeating-linear-gradient(90deg,var(--c-accent) 0 1.5px,transparent 1.5px 12px) bottom/100% 5px no-repeat,repeating-linear-gradient(90deg,var(--c-accent) 0 1.5px,transparent 1.5px 60px) bottom/100% 8px no-repeat}
+.pdp__unitnote{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-2)}
+.pdp__upd{display:inline-flex;align-items:center;gap:6px}
+.pdp__upd svg{width:14px;height:14px}
+.pdp__panel{display:grid;gap:var(--s-4);padding-block:var(--s-2)}
+.pdp__panel .chip[aria-pressed="true"],.pdp__panel [aria-checked="true"].chip{box-shadow:0 0 0 2px var(--c-accent)}
+.pdp__trust{list-style:none;margin:0;padding:var(--s-4) 0 0;display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);border-top:1px solid var(--c-line);font-size:var(--fs-small);color:var(--c-ink-2)}
+.pdp__trust li,.pdp__trust a{display:inline-flex;align-items:center;gap:6px;color:inherit}
+.pdp__trust a{min-height:32px;font-weight:600;color:var(--c-ink)}
+.pdp__trust svg{width:18px;height:18px;color:var(--c-gold-text)}
+.order{background:linear-gradient(160deg,#0d3159,var(--c-ink))}
+/* highlights band */
+.pdp-hl{background:var(--c-ink);color:#fff;padding-block:var(--s-7);position:relative;overflow:hidden}
+.pdp-hl::before{content:"";position:absolute;inset:0;opacity:.12;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath d='M0 18 H18 L30 6 H54 L66 18 H90 L102 6 H120' fill='none' stroke='%238FB8E6' stroke-width='1.2'/%3E%3C/svg%3E") repeat left center/120px 24px}
+.pdp-hl__list{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s-6) var(--s-4)}
+.pdp-hl__list li{display:grid;gap:var(--s-2);padding-inline-start:var(--s-4);border-inline-start:2px solid rgba(201,162,75,.55)}
+.pdp-hl__k{font-family:var(--f-display);font-weight:800;font-size:clamp(2.25rem,1.6rem + 2.2vw,3.25rem);line-height:1;color:#fff;justify-self:start}
+.pdp-hl__k small{font-size:.45em;color:var(--c-on-ink-2)}
+.pdp-hl__k--sm{font-size:clamp(1.25rem,1rem + 1vw,1.75rem);line-height:1.3}
+.pdp-hl__l{font-size:.9375rem;color:var(--c-on-ink-2)}
+@media (min-width:1024px){.pdp-hl__list{grid-template-columns:repeat(4,1fr)}}
+/* sticky section nav */
+.pdp-nav{position:sticky;top:var(--header-h);z-index:30;background:rgba(255,253,249,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--c-line)}
+.pdp-nav__list{list-style:none;margin:0;padding:0;display:flex;gap:var(--s-1,4px);overflow-x:auto;scrollbar-width:none}
+.pdp-nav__list::-webkit-scrollbar{display:none}
+.pdp-nav__list li{flex-shrink:0}
+.pdp-nav__list li[hidden]{display:none}
+.pdp-nav__list a{display:flex;align-items:center;min-height:52px;padding:0 var(--s-4);font-weight:600;font-size:.9375rem;color:var(--c-ink-2);text-decoration:none;position:relative;white-space:nowrap}
+.pdp-nav__list a::after{content:"";position:absolute;inset-inline:var(--s-4);bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--c-accent);transform:scaleX(0);transition:transform var(--d-ui) var(--ease-out)}
+.pdp-nav__list a:hover{color:var(--c-ink)}
+.pdp-nav__list a.is-on{color:var(--c-ink)}
+.pdp-nav__list a.is-on::after{transform:none}
+.pdp-sec{scroll-margin-top:calc(var(--header-h) + 60px)}
+.pdp-sec__title::before{content:"";display:block;width:44px;height:8px;margin-bottom:var(--s-3);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 8'%3E%3Cpath d='M0 6h7l3-4h9l3 4h7l3-4h9l3 4' fill='none' stroke='%23C9A24B' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat}
+.pdp-hl__k--sm{display:flex;align-items:baseline;gap:8px}
+.hl-list{display:inline-flex;gap:6px}
+.hl-list .num+.num::before{content:"";display:inline-block;width:5px;height:5px;margin-inline-end:6px;border-radius:50%;background:var(--c-accent);vertical-align:middle}
 </style>
 <!-- JSON-LD (sample product). WordPress: WooCommerce / Rank Math output Product + Offer per product -->
 <script type="application/ld+json">
@@ -191,7 +247,7 @@
     </nav>
     <div class="site-header__end">
       <a class="site-header__tel" data-cfg-href="tel" href="tel:+201002020182" data-event="click_call_header"><span class="tel-ico"><svg aria-hidden="true"><use href="#icon-phone"/></svg></span><span class="num" data-cfg="phoneDisplay">0100 202 0182</span></a>
-      <a class="btn btn-primary btn-sm site-header__cta" href="calculator.html" data-event="click_calc_header">احسب سقفك</a>
+      <a class="btn btn-primary btn-sm site-header__cta" href="calculator.html" data-event="click_calc_header"><svg aria-hidden="true"><use href="#icon-ruler"/></svg>احسب سقفك</a>
       <a class="icon-btn" data-cfg-href="tel" href="tel:+201002020182" aria-label="اتصل بنا" data-event="click_call_header"><svg aria-hidden="true"><use href="#icon-phone"/></svg></a>
       <button class="icon-btn" type="button" aria-label="افتح القائمة" data-drawer-open aria-controls="drawer"><svg aria-hidden="true"><use href="#icon-menu"/></svg></button>
     </div>
@@ -253,18 +309,15 @@
       <div class="pdp__info">
         <div class="pdp__kicker"><span class="badge badge-layers" data-main-only><svg aria-hidden="true"><use href="#icon-layers"/></svg><span data-p="layers"></span> طبقات</span><span class="badge badge-soft" data-p="origin"></span></div>
         <h1 class="pdp__title" data-p="h1" data-field="title">قرميد بلاستيك تركي 3 طبقات</h1>
-        <div>
+        <div class="pdp__pricebox">
           <p class="pdp__price" data-price-wrap>يبدأ من <b data-p="price"></b> جنيه / <span data-p="unit"></span></p>
-          <p class="pdp__unitnote"><span data-placeholder="UNIT_NOTE">السعر للوح الكامل</span></p>
+          <p class="pdp__unitnote"><span data-placeholder="UNIT_NOTE">السعر للوح الكامل</span><span class="pdp__upd"><svg aria-hidden="true"><use href="#icon-calendar"/></svg>آخر تحديث <span data-cfg="pricesUpdated"></span></span></p>
         </div>
+        <div class="pdp__panel" data-main-only>
         <div class="pdp__opt" data-main-only><span class="pdp__opt-lbl">السُمك</span><div class="pdp__chips" role="group" aria-label="السُمك" data-variants-t></div></div>
         <div class="pdp__opt" data-main-only><span class="pdp__opt-lbl">الطول</span><div class="pdp__chips" role="group" aria-label="الطول" data-variants-l></div></div>
         <div class="pdp__opt" data-main-only><span class="pdp__opt-lbl">اللون: <b data-p="colorName"></b></span><div class="pdp__swatches" role="group" aria-label="اللون" data-variants-c></div></div>
-        <ul class="facts" data-main-only>
-          <li><svg aria-hidden="true"><use href="#icon-layers"/></svg><span>طبقات حماية</span><b data-p="layers"></b></li>
-          <li><svg aria-hidden="true"><use href="#icon-shield"/></svg><span>ضمان</span><b><span data-p="warranty"></span> سنين</b></li>
-          <li><svg aria-hidden="true"><use href="#icon-house"/></svg><span>الأنسب لـ</span><b data-p="best"></b></li>
-        </ul>
+        </div>
         <div class="pdp__ctas">
           <a class="btn btn-primary" href="#calc" data-event="click_calc_product_tile-tr" data-main-only>احسب الكمية لسقفك <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
           <a class="btn btn-ghost" href="#order" data-event="click_whatsapp_product_tile-tr" data-source="ask">اسأل على واتساب</a>
@@ -278,10 +331,39 @@
           <p class="order__total" data-p="orderTotal"></p>
           <a class="btn btn-wa btn-block" href="#" target="_blank" rel="noopener" data-order data-event="click_whatsapp_product_tile-tr"><svg aria-hidden="true"><use href="#icon-wa"/></svg> اطلب على واتساب</a>
         </div>
+        <ul class="pdp__trust" data-repeater="product-trust">
+          <li data-item><svg aria-hidden="true"><use href="#icon-truck"/></svg><span data-field="text">بنوصّل لكل محافظات مصر</span></li>
+          <li data-item><svg aria-hidden="true"><use href="#icon-shield"/></svg><span data-field="text">ضمان <span data-p="warranty"></span> سنين</span></li>
+          <li data-item><a href="inspection.html" data-slug="/طلب-معاينة/" data-event="click_inspection_product"><svg aria-hidden="true"><use href="#icon-ruler"/></svg><span data-field="link">اطلب معاينة</span></a></li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
+
+<!-- ===== Highlights (from the product data) ===== -->
+<section id="highlights" class="pdp-hl on-ink" data-section="highlights" data-main-only>
+  <div class="container">
+    <ul class="pdp-hl__list" data-repeater="highlights">
+      <li data-item><span class="pdp-hl__k num" data-p="layers"></span><span class="pdp-hl__l">طبقات حماية</span></li>
+      <li data-item><span class="pdp-hl__k"><span data-p="warranty"></span><small> سنين</small></span><span class="pdp-hl__l">ضمان ضد عيوب الصناعة</span></li>
+      <li data-item><span class="pdp-hl__k pdp-hl__k--sm" data-p="thicksHl"></span><span class="pdp-hl__l">السُمك</span></li>
+      <li data-item><span class="pdp-hl__k pdp-hl__k--sm" data-p="lengthsHl"></span><span class="pdp-hl__l">الطول</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== Section nav (sticky) ===== -->
+<nav class="pdp-nav" aria-label="أقسام المنتج" data-component="pdp-nav">
+  <div class="container"><ul class="pdp-nav__list">
+    <li data-main-only><a href="#calc">احسب الكمية</a></li>
+    <li><a href="#specs">المواصفات</a></li>
+    <li data-main-only><a href="#color-preview">اللون على السقف</a></li>
+    <li data-main-only><a href="#inside">جوه اللوح</a></li>
+    <li data-main-only><a href="#compare-mini">المقارنة</a></li>
+    <li data-pdp-nav-faq hidden><a href="#product-faq">الأسئلة</a></li>
+  </ul></div>
+</nav>
 
 <!-- ===== P3: Calculator inline (C1 inline, synced with P2) ===== -->
 <section id="calc" class="pdp-sec section--paper" data-section="calc" data-main-only>
