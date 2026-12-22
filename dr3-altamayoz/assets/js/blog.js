@@ -21,11 +21,12 @@
     const media = p => p.img ? `<img src="${p.img}" alt="${esc(p.title)}" width="800" height="500" loading="lazy" decoding="async" data-fallback>` : art(p.cat);
     /* prototype: every card opens the article template; in WordPress each card uses its own permalink (p.url) */
     const href = () => 'blog-post.html';
-    const card = p => `<li class="bcard bcard--${tone(p.cat)}" data-item><a class="bcard__a" href="${href(p)}" data-event="click_blog_post">
+    const hl = (t, q) => { if (!q || typeof q !== 'string') return t; const n = norm(q); const nt = norm(t); const i = nt.indexOf(n); return i < 0 ? t : t.slice(0, i) + '<mark>' + t.slice(i, i + q.length) + '</mark>' + t.slice(i + q.length); };
+    const card = (p, q) => `<li class="bcard bcard--${tone(p.cat)}" data-item><a class="bcard__a" href="${href(p)}" data-event="click_blog_post">
         <span class="bcard__media">${media(p)}<span class="bcard__cat" data-field="category">${p.cat}</span></span>
         <span class="bcard__body">
           <time class="bcard__date" datetime="${p.date}" data-field="date"><svg aria-hidden="true"><use href="#icon-calendar"/></svg>${df.format(p.d)}</time>
-          <span class="bcard__title" data-field="title">${p.title}</span>
+          <span class="bcard__title" data-field="title">${hl(p.title, q)}</span>
           <span class="bcard__more">اقرأ المقال <svg aria-hidden="true"><use href="#icon-arrow"/></svg></span>
         </span></a></li>`;
     window.DR3.postCard = card;
@@ -39,14 +40,28 @@
       const u = new URLSearchParams(location.search);
       ['q', 'cat', 'year', 'sort', 'view'].forEach(k => { if (u.get(k)) st[k] = u.get(k); });
 
-      /* featured: latest post */
-      const feat = $('[data-blog-featured]'), latest = [...POSTS].sort((a, b) => b.d - a.d)[0];
-      if (feat && latest) feat.innerHTML = `<a class="feature__a" href="${href(latest)}" data-event="click_blog_featured">
-          <span class="feature__media">${media(latest)}</span>
-          <span class="feature__body"><span class="feature__k">أحدث مقال</span>
-            <span class="feature__title" data-field="title">${latest.title}</span>
-            <span class="feature__meta"><span class="bcard__cat bcard__cat--inline">${latest.cat}</span><time datetime="${latest.date}">${df.format(latest.d)}</time></span>
-            <span class="btn btn-primary btn-sm">اقرأ المقال <svg aria-hidden="true"><use href="#icon-arrow"/></svg></span></span></a>`;
+      /* magazine top: latest post large + the next two */
+      const byDate = [...POSTS].sort((a, b) => b.d - a.d), mag = $('[data-blog-mag]');
+      if (mag && byDate.length) {
+        const [lead, ...rest] = byDate.slice(0, 3);
+        mag.innerHTML = `<a class="mag__lead" href="${href(lead)}" data-event="click_blog_featured">
+            <span class="mag__media">${media(lead)}</span>
+            <span class="mag__body"><span class="feature__k">أحدث مقال</span>
+              <span class="mag__title" data-field="title">${lead.title}</span>
+              <span class="feature__meta"><span class="bcard__cat bcard__cat--inline">${lead.cat}</span><time datetime="${lead.date}">${df.format(lead.d)}</time></span>
+              <span class="btn btn-primary btn-sm">اقرأ المقال <svg aria-hidden="true"><use href="#icon-arrow"/></svg></span></span></a>
+          <div class="mag__side">${rest.map(p => `<a class="mag__item" href="${href(p)}" data-event="click_blog_post">
+            <span class="mag__thumb">${media(p)}</span>
+            <span class="mag__ibody"><span class="mag__icat">${p.cat}</span><span class="mag__ititle">${p.title}</span><time datetime="${p.date}">${df.format(p.d)}</time></span></a>`).join('')}</div>`;
+      }
+      const bstat = $('[data-bstat]'); if (bstat) bstat.innerHTML = `<b class="num">${POSTS.length}</b> مقال في <b class="num">${CATS.length}</b> أقسام`;
+      /* sidebar */
+      const sc = $('[data-bside-cats]');
+      if (sc) sc.innerHTML = CATS.map(c => `<li><button type="button" data-bcat="${c}"><span class="bside__dot bside__dot--${tone(c)}"></span>${c}<span class="num">${POSTS.filter(p => p.cat === c).length}</span></button></li>`).join('');
+      const sl = $('[data-bside-latest]');
+      if (sl) sl.innerHTML = byDate.slice(0, 4).map((p, k) => `<li><a href="${href(p)}"><span class="bside__n num">${String(k + 1).padStart(2, '0')}</span><span>${p.title}<time datetime="${p.date}">${df.format(p.d)}</time></span></a></li>`).join('');
+      /* "/" focuses search */
+      document.addEventListener('keydown', e => { if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); } });
 
       /* controls from the data */
       $('[data-bcats]', root).innerHTML = [['all', 'الكل', POSTS.length], ...CATS.map(c => [c, c, POSTS.filter(p => p.cat === c).length])]
@@ -69,14 +84,20 @@
         const r = list(), vis = r.slice(0, shown);
         q.value = st.q; year.value = st.year; sort.value = st.sort;
         $$('[data-bcat]', root).forEach(b => b.setAttribute('aria-pressed', b.dataset.bcat === st.cat));
+        const act = []; if (st.q) act.push(['q', `«${esc(st.q)}»`]); if (st.cat !== 'all') act.push(['cat', st.cat]); if (st.year !== 'all') act.push(['year', st.year]);
+        $('[data-bactive]', root).innerHTML = act.map(([k, t]) => `<button type="button" class="bactive__chip" data-bclear="${k}" aria-label="شيل الفلتر ${t}">${t}<svg aria-hidden="true"><use href="#icon-x"/></svg></button>`).join('');
         $$('[data-bview]', root).forEach(b => b.setAttribute('aria-pressed', b.dataset.bview === st.view));
         grid.classList.toggle('bgrid--list', st.view === 'list');
-        grid.innerHTML = vis.map(card).join('');
+        grid.innerHTML = vis.map(p => card(p, st.q.trim())).join('');
+        $('[data-bshown]', root).innerHTML = r.length ? `عرض <b class="num">${vis.length}</b> من <b class="num">${r.length}</b>` : '';
+        $('[data-bshown-bar]', root).style.transform = `scaleX(${r.length ? vis.length / r.length : 0})`;
+        $('.bmore', root).hidden = !r.length;
         $('[data-bcount]', root).innerHTML = `<b class="num">${r.length}</b> ${r.length === 1 ? 'مقال' : 'مقالات'}${st.q ? ` عن «${esc(st.q)}»` : ''}`;
         const filtered = st.q || st.cat !== 'all' || st.year !== 'all';
         $$('[data-breset]', root).forEach(b => b.hidden = !filtered && b.closest('[data-bempty]') == null);
         $('[data-bempty]', root).hidden = r.length > 0;
         $('[data-bmore]', root).hidden = r.length <= shown;
+        $$('[data-bmore]', root).forEach(b => b.parentElement.classList.toggle('is-done', r.length <= shown));
         $('[data-bclear-q]', root).hidden = !st.q;
         window.DR3.watchImages(grid);
         sync();
@@ -88,8 +109,9 @@
       year.addEventListener('change', () => { st.year = year.value; render(true); });
       sort.addEventListener('change', () => { st.sort = sort.value; render(true); });
       root.addEventListener('click', e => {
-        const c = e.target.closest('[data-bcat]'); if (c) { st.cat = c.dataset.bcat; render(true); return; }
+        const c = e.target.closest('[data-bcat]'); if (c) { st.cat = st.cat === c.dataset.bcat && c.closest('.bside') ? 'all' : c.dataset.bcat; render(true); if (c.closest('.bside')) root.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); return; }
         const v = e.target.closest('[data-bview]'); if (v) { st.view = v.dataset.bview; render(false); return; }
+        const x = e.target.closest('[data-bclear]'); if (x) { const k = x.dataset.bclear; st[k] = k === 'q' ? '' : 'all'; render(true); return; }
         if (e.target.closest('[data-breset]')) { Object.assign(st, { q: '', cat: 'all', year: 'all' }); render(true); return; }
         if (e.target.closest('[data-bmore]')) { const before = shown; shown += PAGE; render(false); const first = grid.children[before]; if (first) first.querySelector('a').focus({ preventScroll: true }); }
       });
@@ -143,7 +165,7 @@
       const cur = ($('.post-head__title') || {}).textContent;
       const r = POSTS.filter(p => p.cat === ul.dataset.cat && p.title !== (cur || '').trim()).sort((a, b) => b.d - a.d).slice(0, 3);
       if (!r.length) { (ul.closest('[data-hide-if-empty]') || ul).remove(); return; }
-      ul.innerHTML = r.map(card).join(''); window.DR3.watchImages(ul);
+      ul.innerHTML = r.map(p => card(p)).join(''); window.DR3.watchImages(ul);
     });
 
     /* share links */

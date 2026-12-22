@@ -37,6 +37,12 @@
     if (k.pricePerMeter) return { v: k.pricePerMeter[String(state.t)], u: 'متر طولي' };
     return { v: k.pricePerSheet[`${state.t}|${state.L}`], u: 'لوح' };
   };
+  /* price of one sheet for any thickness × length (option cards show it) */
+  const priceFor = (t, L) => {
+    if (!isMain) return null; const k = p.calc;
+    if (k.pricePerMeter) { const v = k.pricePerMeter[String(t)]; return v == null ? null : v * L; }
+    return k.pricePerSheet[`${t}|${L}`] ?? null;
+  };
   const colorHex = () => ((p.colors || []).find(c => c.n === state.color) || {}).c;
 
   /* ---------- fill static fields ---------- */
@@ -66,6 +72,9 @@
     $$('[data-v-l]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.vL === +state.L));
     $$('[data-v-color]').forEach(b => b.setAttribute('aria-pressed', b.dataset.vColor === state.color));
     $$('[data-p="colorName"]').forEach(el => el.textContent = state.color);
+    const pr = v => v == null ? 'اسأل' : `<span class="num">${fmt(Math.round(v))}</span> ج`;
+    $$('[data-vp-t]').forEach(el => el.innerHTML = pr(priceFor(+el.dataset.vpT, state.L)));
+    $$('[data-vp-l]').forEach(el => el.innerHTML = pr(priceFor(state.t, +el.dataset.vpL)));
     const u = unit();
     $$('[data-p="price"]').forEach(el => el.innerHTML = u && u.v != null ? (p.calc.sample ? `<span class="num" data-placeholder="PRICE">${fmt(Math.round(u.v))}</span>` : `<span class="num">${fmt(Math.round(u.v))}</span>`) : 'اسأل عن السعر');
     $$('[data-p="unit"]').forEach(el => el.textContent = u ? u.u : '');
@@ -124,8 +133,8 @@
   document.addEventListener('DOMContentLoaded', () => {
     fill(); pageData();
     const tBox = $('[data-variants-t]'), lBox = $('[data-variants-l]'), cBox = $('[data-variants-c]');
-    if (tBox) tBox.innerHTML = p.thicknesses.map(t => `<button class="chip" type="button" data-v-t="${t}"><span class="num">${t}</span> مم</button>`).join('');
-    if (lBox) lBox.innerHTML = p.availableLengths.map(l => `<button class="chip" type="button" data-v-l="${l}"><span class="num">${l}</span> م</button>`).join('');
+    if (tBox) tBox.innerHTML = p.thicknesses.map(t => `<button class="vopt" type="button" data-v-t="${t}"><span class="vopt__v"><span class="num">${t}</span> مم</span><span class="vopt__p" data-vp-t="${t}"></span></button>`).join('');
+    if (lBox) lBox.innerHTML = p.availableLengths.map(l => `<button class="vopt" type="button" data-v-l="${l}"><span class="vopt__v"><span class="num">${l}</span> م</span><span class="vopt__p" data-vp-l="${l}"></span></button>`).join('');
     $$('[data-variants-c]').forEach(box => box.innerHTML = (p.colors || []).map(c => `<button class="swatch" type="button" style="--sw:${c.c}" data-v-color="${c.n}" aria-label="${c.n}"></button>`).join(''));
 
     /* gallery: thumbs + swipe (scroll-snap) */

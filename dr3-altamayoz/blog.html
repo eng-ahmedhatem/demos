@@ -137,24 +137,28 @@
 
 
 <main id="main">
-<!-- ===== Blog head + featured (latest) post ===== -->
+<!-- ===== Blog head: magazine top (latest 3) ===== -->
 <section id="page-head" class="page-head blog-head" data-section="page-head">
   <div class="container">
     <nav class="crumbs" aria-label="مسار الصفحة"><ol><li><a href="index.html">الرئيسية</a></li><li><span aria-current="page">المقالات</span></li></ol></nav>
-    <h1 class="u-mt4 page-head__title" data-field="title">المقالات</h1>
-    <div class="feature" data-blog-featured></div>
+    <div class="blog-head__row">
+      <h1 class="page-head__title u-mt4" data-field="title">المقالات</h1>
+      <p class="blog-head__count" data-bstat></p>
+    </div>
+    <div class="mag" data-blog-mag></div>
   </div>
 </section>
 
-<!-- ===== Filters + posts (search · category · year · sort · view) — state is kept in the URL ===== -->
+<!-- ===== Filters + posts + sticky sidebar — filter state is kept in the URL ===== -->
 <section id="posts" class="section section--tight-top" data-section="posts" data-hide-if-empty>
   <div class="container" data-component="blog">
     <div class="btools" data-btools>
-      <div class="btools__row">
+      <div class="btools__card">
         <form class="bsearch" role="search" data-bsearch>
           <label class="sr-only" for="b-q">ابحث في المقالات</label>
           <svg aria-hidden="true"><use href="#icon-search"/></svg>
           <input class="bsearch__in" id="b-q" name="q" type="search" placeholder="ابحث في المقالات…" autocomplete="off" data-event="use_blog_search">
+          <kbd class="bsearch__kbd" aria-hidden="true">/</kbd>
           <button class="bsearch__clear" type="button" data-bclear-q aria-label="امسح البحث" hidden><svg aria-hidden="true"><use href="#icon-x"/></svg></button>
         </form>
         <div class="btools__end">
@@ -168,18 +172,47 @@
       </div>
       <div class="bcats" role="group" aria-label="الأقسام" data-bcats></div>
     </div>
-    <p class="bstatus" aria-live="polite"><span data-bcount></span><button class="link-btn" type="button" data-breset hidden>امسح الفلاتر</button></p>
-    <ul class="bgrid" data-bgrid data-repeater="posts"></ul>
-    <div class="bempty" data-bempty hidden>
-      <span class="bempty__art" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-search"/></svg></span>
-      <p>مفيش مقالات بالبحث ده.</p>
-      <button class="btn btn-ghost btn-sm" type="button" data-breset>امسح الفلاتر</button>
+
+    <div class="blayout">
+      <div class="blayout__main">
+        <div class="bstatus" aria-live="polite">
+          <span data-bcount></span>
+          <span class="bactive" data-bactive></span>
+          <button class="link-btn" type="button" data-breset hidden>امسح الفلاتر</button>
+        </div>
+        <ul class="bgrid" data-bgrid data-repeater="posts"></ul>
+        <div class="bempty" data-bempty hidden>
+          <span class="bempty__art" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-search"/></svg></span>
+          <p>مفيش مقالات بالبحث ده.</p>
+          <button class="btn btn-ghost btn-sm" type="button" data-breset>امسح الفلاتر</button>
+        </div>
+        <div class="bmore">
+          <p class="bmore__k" data-bshown></p>
+          <span class="bmore__bar" aria-hidden="true"><i data-bshown-bar></i></span>
+          <button class="btn btn-ghost" type="button" data-bmore data-event="use_blog_load_more">اعرض مقالات أكتر</button>
+        </div>
+      </div>
+      <aside class="bside">
+        <div class="bside__box">
+          <p class="bside__k">الأقسام</p>
+          <ul class="bside__cats" data-bside-cats></ul>
+        </div>
+        <div class="bside__box">
+          <p class="bside__k">أحدث المقالات</p>
+          <ol class="bside__latest" data-bside-latest></ol>
+        </div>
+        <div class="side-cta on-ink">
+          <span class="side-cta__ico"><svg aria-hidden="true"><use href="#icon-ruler"/></svg></span>
+          <p class="side-cta__k">حاسبة الأسقف</p>
+          <p class="side-cta__p">اكتب مقاسات سقفك وقارن بين المصري والتركي والكوري، وابعت الحسبة كاملة على واتساب.</p>
+          <a class="btn btn-primary btn-sm" href="calculator.html" data-event="click_calc_blog_side">احسب سقفك الآن <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </aside>
     </div>
-    <div class="bmore"><button class="btn btn-ghost" type="button" data-bmore data-event="use_blog_load_more">اعرض مقالات أكتر</button></div>
   </div>
 </section>
 <!-- ===== S12: Final CTA (C8) ===== -->
-<div class="u-ink u-mt6 profile" data-component="profile" aria-hidden="true"></div>
+<div class="profile" data-component="profile" aria-hidden="true" style="color:var(--c-ink);margin-top:var(--s-6)"></div>
 <section id="final-cta" class="final-cta on-ink" data-section="final-cta">
   <figure class="stock final-cta__bg" aria-hidden="true"><img src="https://images.pexels.com/photos/12319412/pexels-photo-12319412.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" width="1600" height="1067" loading="lazy" decoding="async"><figcaption class="stock__src">من الإنترنت</figcaption></figure>
   <div class="container final-cta__inner">

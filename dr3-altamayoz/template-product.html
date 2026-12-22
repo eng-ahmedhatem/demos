@@ -154,6 +154,32 @@
 .pdp-hl__k--sm{display:flex;align-items:baseline;gap:8px}
 .hl-list{display:inline-flex;gap:6px}
 .hl-list .num+.num::before{content:"";display:inline-block;width:5px;height:5px;margin-inline-end:6px;border-radius:50%;background:var(--c-accent);vertical-align:middle}
+/* v3: sticky sides fill the empty column while the long side scrolls */
+@media (min-width:1024px){
+  .pdp__info{position:static}
+  .gallery{position:sticky;top:calc(var(--header-h) + var(--s-4))}
+  .specs-wrap{display:grid;grid-template-columns:380px minmax(0,1fr);gap:var(--s-8);align-items:start}
+  .specs-side{position:sticky;top:calc(var(--header-h) + 72px)}
+}
+.specs-card{display:grid;gap:var(--s-3);justify-items:start;padding:var(--s-5);border-radius:var(--r-lg);background:var(--c-paper);box-shadow:var(--sh-1)}
+.specs-card__vis{display:grid;place-items:center;width:100%;padding:var(--s-6) var(--s-4);border-radius:var(--r-sm);background:linear-gradient(rgba(8,36,65,.05) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,rgba(8,36,65,.05) 1px,transparent 1px) 0 0/20px 20px,var(--c-cream)}
+.specs-card__vis svg{width:100%;height:auto;overflow:visible}
+.specs-card__name{margin:0;font-family:var(--f-display);font-weight:800;font-size:1.25rem}
+.specs__k{display:inline-flex;align-items:center;gap:10px}
+.specs th svg{width:18px;height:18px;color:var(--c-gold-text);flex-shrink:0}
+.specs th,.specs td{padding-block:var(--s-4)}
+.specs tbody tr{transition:background-color var(--d-ui)}
+.specs tbody tr:hover{background:var(--c-cream)}
+@media (max-width:1023px){.specs-card{display:none}}
+/* option cards: value + price of one sheet */
+.pdp__chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--s-2)}
+.vopt{display:grid;gap:2px;justify-items:start;min-height:60px;padding:var(--s-2) var(--s-3);border:1.5px solid var(--c-line);border-radius:var(--r-sm);background:var(--c-paper);color:var(--c-ink);font:inherit;text-align:start;cursor:pointer;
+  transition:border-color var(--d-ui),box-shadow var(--d-ui),background-color var(--d-ui)}
+.vopt:hover{border-color:var(--c-line-strong)}
+.vopt__v{font-weight:700}
+.vopt__p{font-size:12px;color:var(--c-muted)}
+.vopt[aria-pressed="true"]{border-color:var(--c-ink);background:var(--c-ink);color:#fff;box-shadow:0 0 0 3px rgba(201,162,75,.45)}
+.vopt[aria-pressed="true"] .vopt__p{color:var(--c-accent)}
 </style>
 <!-- JSON-LD (sample product). WordPress: WooCommerce / Rank Math output Product + Offer per product -->
 <script type="application/ld+json">
@@ -508,18 +534,25 @@
 
 <!-- ===== P4: المواصفات ===== -->
 <section id="specs" class="pdp-sec" data-section="specs">
-  <div class="container">
-    <h2 class="pdp-sec__title">المواصفات</h2>
+  <div class="container specs-wrap">
+    <aside class="specs-side">
+      <h2 class="pdp-sec__title">المواصفات</h2>
+      <div class="specs-card" data-main-only>
+        <span class="specs-card__vis" data-p="visual" aria-hidden="true"></span>
+        <p class="specs-card__name" data-p="h1"></p>
+        <a class="btn btn-ghost btn-sm" href="#inside">جوه اللوح <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      </div>
+    </aside>
     <table class="specs" data-repeater="specs">
       <tbody>
-        <tr data-item><th scope="row">الطول</th><td data-p="lengths"></td></tr>
-        <tr data-item data-main-only><th scope="row">العرض الكلي</th><td data-p="totalWidth"></td></tr>
-        <tr data-item data-main-only><th scope="row">العرض الفعّال بعد الركوب</th><td data-p="effWidth"></td></tr>
-        <tr data-item data-main-only><th scope="row">السُمك</th><td data-p="thicks"></td></tr>
-        <tr data-item data-main-only><th scope="row">عدد الطبقات</th><td data-p="layers"></td></tr>
-        <tr data-item><th scope="row">الوزن</th><td data-p="weight"></td></tr>
-        <tr data-item><th scope="row">بلد المنشأ</th><td data-p="origin"></td></tr>
-        <tr data-item data-main-only><th scope="row">الألوان</th><td data-p="colors"></td></tr>
+        <tr data-item><th scope="row"><span class="specs__k"><svg aria-hidden="true"><use href="#icon-ruler"/></svg>الطول</span></th><td data-p="lengths"></td></tr>
+        <tr data-item data-main-only><th scope="row"><span class="specs__k"><svg aria-hidden="true"><use href="#icon-ruler"/></svg>العرض الكلي</span></th><td data-p="totalWidth"></td></tr>
+        <tr data-item data-main-only><th scope="row"><span class="specs__k"><svg aria-hidden="true"><use href="#icon-layers"/></svg>العرض الفعّال بعد الركوب</span></th><td data-p="effWidth"></td></tr>
+        <tr data-item data-main-only><th scope="row"><span class="specs__k"><svg aria-hidden="true"><use href="#icon-layers"/></svg>السُمك</span></th><td data-p="thicks"></td></tr>
+        <tr data-item data-main-only><th scope="row"><span class="specs__k"><svg aria-hidden="true"><use href="#icon-layers"/></svg>عدد الطبقات</span></th><td data-p="layers"></td></tr>
+        <tr data-item><th scope="row"><span class="specs__k"><svg aria-hidden="true"><use href="#icon-shield"/></svg>الوزن</span></th><td data-p="weight"></td></tr>
+        <tr data-item><th scope="row"><span class="specs__k"><svg aria-hidden="true"><use href="#icon-pin"/></svg>بلد المنشأ</span></th><td data-p="origin"></td></tr>
+        <tr data-item data-main-only><th scope="row"><span class="specs__k"><svg aria-hidden="true"><use href="#icon-sun"/></svg>الألوان</span></th><td data-p="colors"></td></tr>
       </tbody>
     </table>
   </div>
