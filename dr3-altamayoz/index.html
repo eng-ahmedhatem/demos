@@ -26,19 +26,7 @@
 .hero__trust{list-style:none;margin:var(--s-5) 0 0;padding:var(--s-4) 0 0;border-top:1px solid var(--c-line);display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3) var(--s-4)}
 .hero__trust li{display:flex;align-items:center;gap:8px;font-size:.9375rem;line-height:1.5}
 .hero__trust svg{width:20px;height:20px;color:var(--c-measure);flex-shrink:0}
-.calc-card{padding:var(--s-4);position:relative;z-index:2}
-.calc-card__title{font-family:var(--f-body);font-size:1rem;font-weight:600;margin:2px 4px var(--s-3)}
-.calc-card__types{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:var(--s-2)}
-.calc-card__types .tile-opt{min-height:80px;padding:8px 2px 6px;font-size:.75rem}
-.calc-card__types .tile-opt svg{width:36px;height:24px}
-.calc-card__drawing{position:relative;margin:var(--s-3) 0 var(--s-2);border-radius:var(--r-sm);overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center;padding:var(--s-3) var(--s-4) var(--s-2);
-  background:radial-gradient(120% 80% at 50% 0%,#FFFDF9 0%,var(--c-cream) 55%,#E9DFCC 100%)}
-.calc-card__drawing::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(180deg,transparent,rgba(8,36,65,.04));pointer-events:none}
-.calc-card__drawing svg{width:100%;height:100%;animation:roofIn 520ms var(--ease-out)}
-.calc-card__drawing svg *{vector-effect:non-scaling-stroke}
 @keyframes roofIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
-.calc-card__readout{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--s-3)}
-.calc-card__readout>span{font-size:var(--fs-caption);padding:6px 12px;border-radius:var(--r-sm);background:var(--c-cream);line-height:1.4}
 .hero .profile{margin-top:var(--s-7);margin-inline:calc(50% - 50vw)}
 @media (min-width:640px){
   .calc-card{padding:var(--s-5)}
@@ -97,185 +85,6 @@
 .cat__text{color:var(--c-ink-2);max-width:44ch}
 @media (min-width:860px){.cats{grid-template-columns:1fr 1fr;gap:var(--s-5)}.cat__body{padding:var(--s-6)}}
 
-/* S4 — Comparison (C2) + Layers (C3) */
-.cmp-wrap{background:var(--c-paper);border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:var(--s-4)}
-.cmp-tabs{display:inline-grid;grid-auto-flow:column;gap:4px;padding:4px;border-radius:var(--r-sm);background:var(--c-cream-2);margin-bottom:var(--s-5)}
-.cmp-tabs button{min-height:44px;padding:0 var(--s-5);border:0;border-radius:7px;background:transparent;font-weight:600;transition:background-color var(--d-ui),color var(--d-ui)}
-.cmp-tabs button[aria-selected="true"]{background:var(--c-ink);color:#fff}
-.cmp{width:100%;border-collapse:collapse}
-.cmp.is-swap tbody{animation:cmpIn 450ms var(--ease-out)}
-@keyframes cmpIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.cmp thead th{font-family:var(--f-display);font-weight:var(--fw-heading);font-size:1.375rem;padding:var(--s-2) var(--s-3);text-align:start}
-.cmp tbody th{font-weight:500;color:var(--c-ink-2);font-size:var(--fs-small);text-align:start}
-.cmp td{font-size:.9375rem;line-height:1.6;vertical-align:top}
-.cmp__price{font-family:var(--f-display);font-weight:var(--fw-heading);font-size:1.5rem;color:var(--c-ink)}
-.cmp__layers{display:inline-flex;align-items:center;gap:6px;font-weight:600}
-.cmp__row--cta td{padding-top:var(--s-3)}
-.cmp-note{margin-top:var(--s-4)}
-/* mobile: label on its own line, 3 values below */
-@media (max-width:759px){
-  .cmp thead tr,.cmp tbody tr{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--s-2)}
-  .cmp thead td{display:none}
-  .cmp thead th{padding:0 0 var(--s-2);font-size:1.125rem}
-  .cmp tbody tr{padding-block:var(--s-3);border-top:1px solid var(--c-line)}
-  .cmp tbody th{grid-column:1/-1;padding-bottom:4px}
-  .cmp td{font-size:.875rem}
-  .cmp__price{font-size:1.25rem}
-  .cmp__row--cta{border-top:0}
-  .cmp__row--cta th{display:none}
-  .cmp__row--cta .btn{width:100%;padding:0 6px;font-size:.8125rem;white-space:normal;line-height:1.3}
-}
-@media (min-width:760px){
-  .cmp-wrap{padding:var(--s-6)}
-  .cmp thead th,.cmp td,.cmp tbody th{padding:var(--s-3) var(--s-4)}
-  .cmp tbody tr{border-top:1px solid var(--c-line)}
-  .cmp tbody th{width:22%}
-  .cmp td,.cmp thead th{width:26%}
-  .cmp__row--cta{border-top:0}
-}
-.layers{margin-top:var(--s-8);display:grid;gap:var(--s-6);align-items:center}
-.layers__title{font-size:var(--fs-h3)}
-.layers__count{color:var(--c-measure-text);font-weight:600}
-.layers__origins{margin-top:var(--s-4);max-width:360px}
-.layers__list{list-style:none;margin:var(--s-4) 0 0;padding:0;display:grid;gap:4px}
-.layers__list button{width:100%;display:flex;align-items:center;gap:var(--s-3);min-height:48px;padding:0 var(--s-3);border:0;border-radius:var(--r-sm);background:transparent;text-align:start;font-weight:500}
-.layers__list button:hover{background:var(--c-cream-2)}
-.layers__list button[aria-pressed="true"]{background:var(--c-paper);box-shadow:var(--sh-1)}
-.layers__list i{width:22px;height:14px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(8,36,65,.4);flex-shrink:0}
-.layers__list .num{color:var(--c-muted);font-size:var(--fs-small)}
-.layers__stage{position:relative;background:var(--c-paper);border-radius:var(--r-lg);padding:var(--s-6) var(--s-4) var(--s-5);box-shadow:var(--sh-1)}
-.layers__stage svg{width:100%;height:auto;overflow:visible}
-.lyr{cursor:pointer;transition:transform var(--d-signature) var(--ease-out),opacity var(--d-ui);transform:translateY(calc(var(--i) * 30px))}
-[data-component="layers"].is-stacked .lyr{transform:none}
-.lyr:hover path,.lyr:focus-visible path{stroke-width:2.2}
-.lyr:focus-visible{outline:none}
-.lyr.is-active path{stroke:#082441;stroke-width:2.6}
-.layers__stage:has(.lyr.is-active) .lyr:not(.is-active){opacity:.45}
-.layers__tip{margin-top:var(--s-4);padding:var(--s-3) var(--s-4);border-radius:var(--r-sm);background:var(--c-cream);display:grid;gap:2px}
-.layers__tip b{font-weight:600}
-.layers__tip span{color:var(--c-ink-2);font-size:.9375rem}
-.layers__hint{font-size:var(--fs-caption);color:var(--c-muted);margin-top:var(--s-3)}
-@media (min-width:1080px){.layers{grid-template-columns:1fr 1.5fr;gap:var(--s-8)}}
-
-/* comparison header photo + drawn sheets in column heads */
-.cmp-head{display:grid;gap:var(--s-5);margin-bottom:var(--s-6)}
-.cmp-head .section__head{margin-bottom:0}
-.cmp-head__photo{aspect-ratio:16/9;border-radius:var(--r-lg)}
-.cmp-head__photo img{transition:opacity var(--d-reveal) var(--ease-out)}
-@media (min-width:1080px){.cmp-head{grid-template-columns:1fr 1fr;align-items:center;gap:var(--s-8)}.cmp-head__photo{aspect-ratio:16/8}}
-.cmp__vis{display:grid;place-items:center;height:88px;max-width:190px;margin-bottom:var(--s-2);padding:var(--s-2) var(--s-3);border-radius:var(--r-sm);background:var(--c-cream)}
-.cmp thead th{vertical-align:bottom}
-.cmp__vis--tile{background:#F5E9DE}
-.cmp__vis svg{width:100%;height:100%;overflow:visible}
-.cmp__vis .prod__lyr{transform:translateY(calc(var(--i) * 7px))}
-@media (max-width:759px){.cmp__vis{padding:6px;height:60px}}
-
-/* S5 — Bento */
-.bento{display:grid;gap:var(--s-3);grid-template-columns:1fr}
-.bento__tile{position:relative;overflow:hidden;background:var(--c-paper);border-radius:var(--r-lg);padding:var(--s-5) var(--s-5) var(--s-8);display:grid;gap:var(--s-3);align-content:start;box-shadow:var(--sh-1)}
-/* oversized line drawing anchored to the tile corner (not an icon tile) */
-.bento__icon{position:absolute;inset-inline-end:-10px;bottom:-14px;width:96px;height:96px;color:var(--c-measure);opacity:.3;pointer-events:none}
-.bento__icon svg{width:100%;height:100%;stroke-width:1}
-.bento__tile--audio .bento__icon{display:none}
-.bento__title{font-size:var(--fs-h3)}
-.bento__text{color:var(--c-ink-2)}
-.bento__tile--audio{background:var(--c-ink);color:var(--c-on-ink);box-shadow:var(--sh-2);gap:var(--s-4)}
-.bento__tile--audio .bento__text{color:var(--c-on-ink-2)}
-@media (min-width:760px){.bento{grid-template-columns:1fr 1fr}.bento__tile--audio{grid-column:1/-1}}
-@media (min-width:1080px){.bento{grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto}
-  .bento__tile--audio{grid-column:span 2;grid-row:span 2;padding:var(--s-6)}
-  .bento>.bento__tile:nth-child(3){grid-row:span 2}
-  .bento[data-tiles="3"]>.bento__tile:first-child{grid-row:span 2}}
-/* C4 audio */
-.audio__heading{font-family:var(--f-display);font-size:var(--fs-h3);font-weight:var(--fw-heading)}
-.audio__players{display:grid;gap:var(--s-3)}
-.audio__btn{display:flex;align-items:center;gap:var(--s-3);min-height:72px;padding:var(--s-3) var(--s-4);border-radius:var(--r-sm);border:1.5px solid rgba(201,211,222,.28);
-  background:rgba(255,255,255,.03);color:var(--c-on-ink);text-align:start;font-weight:600;transition:border-color var(--d-ui),background-color var(--d-ui)}
-.audio__btn:hover{border-color:rgba(244,238,227,.6)}
-.audio__btn[aria-pressed="true"]{background:var(--c-cream);color:var(--c-ink);border-color:var(--c-cream)}
-.audio__play{width:44px;height:44px;border-radius:50%;background:var(--c-cream);color:var(--c-ink);display:grid;place-items:center;flex-shrink:0}
-.audio__btn[aria-pressed="true"] .audio__play{background:var(--c-ink);color:var(--c-cream)}
-.audio__play svg{width:18px;height:18px}
-.audio__play .i-pause{display:none}
-.audio__btn[aria-pressed="true"] .i-play{display:none}
-.audio__btn[aria-pressed="true"] .i-pause{display:block}
-.audio__wave{display:flex;align-items:center;gap:3px;height:56px}
-.audio__wave i{flex:1;height:100%;border-radius:2px;background:var(--c-sky);transform:scaleY(.12);transform-origin:center;transition:transform 80ms linear}
-.audio__cap{font-size:var(--fs-caption);color:var(--c-on-ink-2)}
-.audio__demo{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;background:rgba(232,119,46,.18);color:#FFD9BF;margin-inline-start:6px}
-.audio__demo{display:none}
-.show-ph .audio__demo{display:inline-block}
-
-/* S6 — Process */
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-5);counter-reset:st;position:relative}
-.step{display:grid;grid-template-columns:48px 1fr;gap:var(--s-4);align-items:start;position:relative}
-.step__n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--c-ink);color:var(--c-on-ink);font-weight:700;font-size:1.125rem;position:relative;z-index:1}
-.step__title{font-size:var(--fs-h3);margin-bottom:4px}
-.step__text{color:var(--c-ink-2)}
-.steps::before{content:"";position:absolute;inset-inline-start:23px;top:24px;bottom:24px;width:2px;background:repeating-linear-gradient(to bottom,var(--c-measure) 0 6px,transparent 6px 12px)}
-@media (min-width:1080px){
-  .steps{grid-template-columns:repeat(4,1fr);gap:var(--s-6)}
-  .step{grid-template-columns:1fr;gap:var(--s-4)}
-  .steps::before{inset-inline:24px 24px;top:23px;bottom:auto;width:auto;height:2px;background:repeating-linear-gradient(to left,var(--c-measure) 0 6px,transparent 6px 12px)}
-}
-
-/* S7 — Projects: first project big, meta laid over the photo */
-.filters{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-bottom:var(--s-5)}
-.proj-grid{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-3);grid-template-columns:1fr}
-.proj{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--c-ink);min-height:240px}
-.proj[hidden]{display:none}
-.proj__media{position:absolute;inset:0}
-.proj__media img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05);transition:transform 900ms var(--ease-out)}
-.proj:hover .proj__media img{transform:scale(1.05)}
-.proj__media .stock__src{z-index:2;top:10px;bottom:auto}
-.proj__media .ph-media{background:
-   repeating-linear-gradient(90deg,rgba(143,184,230,.08) 0 14px,transparent 14px 28px),
-   linear-gradient(160deg,#12355E,#0A2646);color:var(--c-on-ink-2);align-content:start;justify-items:start;text-align:start;padding:var(--s-5)}
-.proj::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,36,65,0) 40%,rgba(8,36,65,.85));pointer-events:none}
-.proj__meta{position:absolute;z-index:1;inset-inline:0;bottom:0;padding:var(--s-4) var(--s-5);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--s-2);color:#fff}
-.proj__gov{font-family:var(--f-display);font-weight:var(--fw-heading);font-size:1.375rem;line-height:1.2}
-.proj__facts{font-size:var(--fs-small);color:var(--c-on-ink-2)}
-.proj-more{margin-top:var(--s-6)}
-@media (max-width:639px){.proj-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82vw;overflow-x:auto;scroll-snap-type:x mandatory;
-  margin-inline:calc(-1 * var(--gutter));padding:0 var(--gutter) var(--s-3);scrollbar-width:none}.proj-grid::-webkit-scrollbar{display:none}.proj{scroll-snap-align:start;min-height:300px}}
-@media (min-width:640px){.proj-grid{grid-template-columns:1fr 1fr;grid-auto-rows:240px}.proj{min-height:0}}
-@media (min-width:1080px){.proj-grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:240px;gap:var(--s-4)}
-  .proj-grid>.proj:not([hidden]):first-child{grid-column:span 2;grid-row:span 2}
-  .proj-grid>.proj:not([hidden]):first-child .proj__gov{font-size:2rem}}
-
-/* S8 — Reels */
-.reels{list-style:none;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter) var(--s-2);display:grid;grid-auto-flow:column;grid-auto-columns:min(62vw,260px);gap:var(--s-4);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
-.reel{scroll-snap-align:start}
-.reel__poster{position:relative;display:block;width:100%;aspect-ratio:9/16;border:0;padding:0;border-radius:var(--r-lg);overflow:hidden;background:#0E2C4E}
-.reel__poster .ph-media{background:repeating-linear-gradient(100deg,rgba(143,184,230,0) 0 22px,rgba(143,184,230,.10) 22px 23px),linear-gradient(170deg,#163E6B,#0A2646);color:var(--c-on-ink-2);align-content:start;padding-top:var(--s-6)}
-.reel__poster img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05)}
-.reel__poster .stock__src{top:10px;bottom:auto}
-.reel__poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,36,65,0) 50%,rgba(8,36,65,.55))}
-.reel__play{position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:var(--c-cream);color:var(--c-ink);display:grid;place-items:center;transition:transform var(--d-ui) var(--ease-out)}
-.reel__poster:hover .reel__play{transform:scale(1.08)}
-.reel__play svg{width:22px;height:22px;margin-inline-end:-2px}
-.reel__cap{margin-top:var(--s-2);font-size:var(--fs-small);color:var(--c-on-ink-2)}
-.reel video{width:100%;aspect-ratio:9/16;border-radius:var(--r-lg);object-fit:cover}
-
-/* S9 — Testimonials */
-.slider__head{display:flex;align-items:end;justify-content:space-between;gap:var(--s-4);margin-bottom:var(--s-6)}
-.slider__head .section__head{margin-bottom:0}
-.slider__nav{display:flex;gap:var(--s-2)}
-.slider__nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--c-line-strong);background:transparent;display:grid;place-items:center}
-.slider__nav button:hover{background:var(--c-ink);color:#fff;border-color:var(--c-ink)}
-.slider__nav svg{width:20px;height:20px}
-.quotes{list-style:none;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter) var(--s-3);display:grid;grid-auto-flow:column;grid-auto-columns:min(86vw,420px);gap:var(--s-4);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.quotes::-webkit-scrollbar{display:none}
-.quote{scroll-snap-align:start;background:var(--c-paper);border-radius:var(--r-lg);padding:var(--s-6) var(--s-5) var(--s-5);display:grid;gap:var(--s-5);align-content:space-between;box-shadow:var(--sh-1);position:relative}
-.quote::before{content:"";position:absolute;top:0;inset-inline:var(--s-5);height:10px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 10'%3E%3Cpath d='M0 0 H12 L22 8 H42 L52 0 H64' fill='none' stroke='%234F7FB0' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left/64px 10px}
-.quote blockquote{margin:0;font-size:1.125rem;line-height:1.85}
-.quote footer{display:grid;gap:2px;font-size:var(--fs-small)}
-.quote footer b{font-size:1rem}
-.quote footer span{color:var(--c-muted)}
-.slider__nav-wrap{flex-shrink:0}
-@media (max-width:639px){.slider__nav{display:none}}
-
 /* S10 — Warranty */
 .warranty{display:grid;gap:var(--s-6);align-items:center}
 .warranty__title{font-size:var(--fs-h2)}
@@ -285,67 +94,6 @@
 .warranty__seal small{display:block;font-family:var(--f-body);font-weight:600;font-size:1rem;color:var(--c-ink-2)}
 @media (min-width:1080px){.warranty{grid-template-columns:auto 1.1fr 1fr;gap:var(--s-8)}}
 @media (max-width:639px){.warranty__ctas .btn{flex:1 1 100%}}
-
-/* warranty ruler */
-.ruler{background:var(--c-cream);border-radius:var(--r-lg);padding:var(--s-6) var(--s-5) var(--s-5)}
-.ruler__bar{height:18px;border-radius:var(--r-sm);background:var(--c-cream-2);overflow:hidden;box-shadow:inset 0 0 0 1px var(--c-line)}
-.ruler__fill{display:block;height:100%;width:100%;background:repeating-linear-gradient(90deg,var(--c-ink) 0 10px,#0E3561 10px 20px);transform-origin:right;transition:transform 1400ms var(--ease-out)}
-.js .ruler:not(.is-in) .ruler__fill{transform:scaleX(0)}
-.ruler__ticks{display:flex;justify-content:space-between;margin-top:6px;height:28px}
-.ruler__ticks span{position:relative;width:1px;background:var(--c-measure);font-size:11px;color:var(--c-muted)}
-.ruler__ticks span:nth-child(odd){height:14px}.ruler__ticks span:nth-child(even){height:8px}
-.ruler__ticks span b{position:absolute;top:16px;left:50%;translate:-50% 0;font-weight:500}
-.ruler__ends{display:flex;justify-content:space-between;margin-top:var(--s-3);font-size:var(--fs-small);font-weight:600}
-
-/* S11 — FAQ */
-.faq{display:grid;gap:var(--s-6)}
-.faq .acc summary{font-size:1.0625rem}
-@media (min-width:1080px){.faq{grid-template-columns:1fr 2fr;gap:var(--s-9)}.faq .section__head{position:sticky;top:calc(var(--header-h) + var(--s-6));align-self:start}}
-
-
-/* Hero visual: photo behind the calculator card (desktop), card alone on mobile */
-.hero__visual{position:relative}
-.hero__photo{display:none}
-@media (min-width:1080px){
-  .hero__visual{padding-top:var(--s-8);padding-inline-end:var(--s-7)}
-  .hero__photo{display:block;position:absolute;top:0;inset-inline-end:0;width:78%;height:calc(100% - var(--s-9));border-radius:var(--r-lg)}
-  .hero__visual .calc-card{position:relative}
-  .hero__photo .stock__src{top:12px;bottom:auto}
-}
-/* S3 photo + product inset */
-.cat__media{aspect-ratio:16/11}
-.cat__photo{position:absolute;inset:0}
-.cat__media .cat__product{position:absolute;z-index:1;bottom:16px;inset-inline-start:16px;width:30%;max-width:150px;height:auto;aspect-ratio:430/491;object-fit:cover;
-  border-radius:var(--r-sm);background:var(--c-paper);padding:6px;box-shadow:var(--sh-3);transition:transform 700ms var(--ease-out)}
-.cat:hover .cat__product{transform:translateY(-6px) rotate(-2deg)}
-.cat:hover .cat__photo img{transform:scale(1.04)}
-.cat__photo img{transition:transform 900ms var(--ease-out)}
-/* Products */
-.section--tight-top{padding-top:0}
-.products__head,.posts__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--s-4);margin-bottom:var(--s-6)}
-.products__head .section__head,.posts__head .section__head{margin-bottom:0}
-.products__head .cmp-tabs{margin-bottom:0}
-.products__grid,.posts__grid{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-4);grid-template-columns:1fr}
-@media (max-width:639px){.products__grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80vw;overflow-x:auto;scroll-snap-type:x mandatory;
-  margin-inline:calc(-1 * var(--gutter));padding:4px var(--gutter) var(--s-4);scrollbar-width:none}.products__grid::-webkit-scrollbar{display:none}.products__grid>li{scroll-snap-align:start}}
-@media (min-width:640px){.products__grid{grid-template-columns:1fr 1fr}.posts__grid{grid-template-columns:1fr 1fr}}
-@media (min-width:1080px){.products__grid{grid-template-columns:repeat(4,1fr);gap:var(--s-5)}.posts__grid{grid-template-columns:repeat(3,1fr);gap:var(--s-6)}}
-/* Audio tile photo */
-.bento__bg{position:absolute;inset:0;z-index:0;background:transparent}
-.bento__bg img{opacity:.35}
-.bento__bg::after{background:linear-gradient(180deg,rgba(8,36,65,.55),rgba(8,36,65,.95) 70%);mix-blend-mode:normal}
-.bento__tile--audio>*:not(.bento__bg){position:relative;z-index:1}
-/* Process photo */
-.process__top{display:grid;gap:var(--s-5);margin-bottom:var(--s-7)}
-.process__top .section__head{margin-bottom:0}
-.process__photo{aspect-ratio:21/9;border-radius:var(--r-lg)}
-@media (min-width:1080px){.process__top{grid-template-columns:1fr 1.4fr;align-items:end}.process__photo{aspect-ratio:16/7}}
-/* Final CTA photo */
-.final-cta{position:relative;overflow:hidden;isolation:isolate}
-.final-cta__bg{position:absolute;inset:0;z-index:-1;background:var(--c-ink)}
-.final-cta__bg img{opacity:.28}
-.final-cta__bg::after{background:linear-gradient(90deg,rgba(8,36,65,.2),rgba(8,36,65,.9) 60%);mix-blend-mode:normal}
-.final-cta .stock__src{bottom:12px}
 
 /* bottom spacing for the mobile bar */
 @media (max-width:1079px){body{padding-bottom:var(--bar-h)}}
@@ -403,6 +151,9 @@
   <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4.5l3.5 3.5V16h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></symbol>
   <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></symbol>
 </defs></svg>
 
@@ -415,9 +166,9 @@
     <div class="topbar__meta">
       <span><svg aria-hidden="true" style="width:14px;height:14px;display:inline;vertical-align:-2px"><use href="#i-clock"/></svg> <span data-cfg="hours"></span></span>
       <span class="topbar__sep" aria-hidden="true"></span>
-      <a href="#" data-slug="/contact-us/"><svg aria-hidden="true"><use href="#i-pin"/></svg>فرعين: 6 أكتوبر والبساتين</a>
+      <a href="contact.html" data-slug="/contact-us/"><svg aria-hidden="true"><use href="#i-pin"/></svg>فرعين: 6 أكتوبر والبساتين</a>
       <span class="topbar__sep" aria-hidden="true"></span>
-      <a href="#" data-slug="/export-department/">قسم التصدير</a>
+      <a href="export.html" data-slug="/export-department/">قسم التصدير</a>
     </div>
   </div>
 </div>
@@ -430,14 +181,14 @@
     </a>
     <nav class="site-nav" aria-label="القائمة الرئيسية">
       <ul class="site-nav__list">
-        <li class="site-nav__item site-nav__item--mega"><a class="site-nav__link" href="#" data-slug="/بديل-الصاج/" aria-haspopup="true">بديل الصاج <svg aria-hidden="true"><use href="#i-chev"/></svg></a>
-          <ul class="site-nav__menu site-nav__menu--mega" data-mega="sheet"><li><a href="template-product.html">بديل صاج مصري</a></li><li><a href="template-product.html">بديل صاج تركي</a></li><li><a href="template-product.html">بديل صاج كوري</a></li><li><a href="#" data-slug="/صاج-أيكون-شفاف/">صاج أيكون شفاف</a></li></ul></li>
-        <li class="site-nav__item site-nav__item--mega"><a class="site-nav__link" href="#" data-slug="/قرميد-بلاستيك-للأسطح/" aria-haspopup="true">قرميد بلاستيك <svg aria-hidden="true"><use href="#i-chev"/></svg></a>
-          <ul class="site-nav__menu site-nav__menu--mega" data-mega="tile"><li><a href="template-product.html">قرميد مصري</a></li><li><a href="template-product.html">قرميد تركي</a></li><li><a href="template-product.html">قرميد كوري</a></li><li><a href="#" data-slug="/product/إكسسوارات-القرميد/">إكسسوارات القرميد</a></li></ul></li>
+        <li class="site-nav__item site-nav__item--mega"><a class="site-nav__link" href="category-sheets.html" data-slug="/بديل-الصاج/" aria-haspopup="true">بديل الصاج <svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+          <ul class="site-nav__menu site-nav__menu--mega" data-mega="sheet"><li><a href="template-product.html?p=upvc-eg">بديل صاج مصري</a></li><li><a href="template-product.html?p=upvc-tr">بديل صاج تركي</a></li><li><a href="template-product.html?p=upvc-kr">بديل صاج كوري</a></li><li><a href="template-product.html?p=clear" data-slug="/صاج-أيكون-شفاف/">صاج أيكون شفاف</a></li></ul></li>
+        <li class="site-nav__item site-nav__item--mega"><a class="site-nav__link" href="category-tiles.html" data-slug="/قرميد-بلاستيك-للأسطح/" aria-haspopup="true">قرميد بلاستيك <svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+          <ul class="site-nav__menu site-nav__menu--mega" data-mega="tile"><li><a href="template-product.html?p=tile-eg">قرميد مصري</a></li><li><a href="template-product.html?p=tile-tr">قرميد تركي</a></li><li><a href="template-product.html?p=tile-kr">قرميد كوري</a></li><li><a href="template-product.html?p=tile-accessories" data-slug="/product/إكسسوارات-القرميد/">إكسسوارات القرميد</a></li></ul></li>
         <li class="site-nav__item"><button class="site-nav__link" type="button" aria-haspopup="true">الأسعار <svg aria-hidden="true"><use href="#i-chev"/></svg></button>
-          <ul class="site-nav__menu"><li><a href="#" data-slug="/اسعار-بديل-الصاج/">أسعار بديل الصاج</a></li><li><a href="#" data-slug="/اسعار-القرميد-البلاستيك/">أسعار القرميد البلاستيك</a></li></ul></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="#" data-slug="/سابقة-أعمال-درع-التميز/">سابقة الأعمال</a></li>
-        <li class="site-nav__item"><a class="site-nav__link" href="#" data-slug="/للمقاولين/">للمقاولين</a></li>
+          <ul class="site-nav__menu"><li><a href="prices-sheets.html" data-slug="/اسعار-بديل-الصاج/">أسعار بديل الصاج</a></li><li><a href="prices-tiles.html" data-slug="/اسعار-القرميد-البلاستيك/">أسعار القرميد البلاستيك</a></li></ul></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="projects.html" data-slug="/سابقة-أعمال-درع-التميز/">سابقة الأعمال</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="contractors.html" data-slug="/للمقاولين/">للمقاولين</a></li>
       </ul>
     </nav>
     <div class="site-header__end">
@@ -458,11 +209,11 @@
       <button class="icon-btn" type="button" aria-label="اقفل القائمة" data-drawer-close><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <ul class="drawer__list">
-      <li><details><summary>بديل الصاج <svg aria-hidden="true"><use href="#i-chev"/></svg></summary><ul><li><a href="template-product.html">بديل صاج مصري</a></li><li><a href="template-product.html">بديل صاج تركي</a></li><li><a href="template-product.html">بديل صاج كوري</a></li><li><a href="#" data-slug="/صاج-أيكون-شفاف/">صاج أيكون شفاف</a></li></ul></details></li>
-      <li><details><summary>قرميد بلاستيك <svg aria-hidden="true"><use href="#i-chev"/></svg></summary><ul><li><a href="template-product.html">قرميد مصري</a></li><li><a href="template-product.html">قرميد تركي</a></li><li><a href="template-product.html">قرميد كوري</a></li><li><a href="#" data-slug="/product/إكسسوارات-القرميد/">إكسسوارات القرميد</a></li></ul></details></li>
-      <li><details><summary>الأسعار <svg aria-hidden="true"><use href="#i-chev"/></svg></summary><ul><li><a href="#" data-slug="/اسعار-بديل-الصاج/">أسعار بديل الصاج</a></li><li><a href="#" data-slug="/اسعار-القرميد-البلاستيك/">أسعار القرميد البلاستيك</a></li></ul></details></li>
-      <li><a href="#" data-slug="/سابقة-أعمال-درع-التميز/">سابقة الأعمال</a></li>
-      <li><a href="#" data-slug="/للمقاولين/">للمقاولين</a></li>
+      <li><details><summary>بديل الصاج <svg aria-hidden="true"><use href="#i-chev"/></svg></summary><ul><li><a href="template-product.html?p=upvc-eg">بديل صاج مصري</a></li><li><a href="template-product.html?p=upvc-tr">بديل صاج تركي</a></li><li><a href="template-product.html?p=upvc-kr">بديل صاج كوري</a></li><li><a href="template-product.html?p=clear" data-slug="/صاج-أيكون-شفاف/">صاج أيكون شفاف</a></li></ul></details></li>
+      <li><details><summary>قرميد بلاستيك <svg aria-hidden="true"><use href="#i-chev"/></svg></summary><ul><li><a href="template-product.html?p=tile-eg">قرميد مصري</a></li><li><a href="template-product.html?p=tile-tr">قرميد تركي</a></li><li><a href="template-product.html?p=tile-kr">قرميد كوري</a></li><li><a href="template-product.html?p=tile-accessories" data-slug="/product/إكسسوارات-القرميد/">إكسسوارات القرميد</a></li></ul></details></li>
+      <li><details><summary>الأسعار <svg aria-hidden="true"><use href="#i-chev"/></svg></summary><ul><li><a href="prices-sheets.html" data-slug="/اسعار-بديل-الصاج/">أسعار بديل الصاج</a></li><li><a href="prices-tiles.html" data-slug="/اسعار-القرميد-البلاستيك/">أسعار القرميد البلاستيك</a></li></ul></details></li>
+      <li><a href="projects.html" data-slug="/سابقة-أعمال-درع-التميز/">سابقة الأعمال</a></li>
+      <li><a href="contractors.html" data-slug="/للمقاولين/">للمقاولين</a></li>
     </ul>
     <div class="drawer__branches">
       <p><b>فرع 6 أكتوبر (الإدارة والمخزن)</b><span data-cfg="addrOct"></span></p>
@@ -531,7 +282,7 @@
       <button class="aud__pill" type="button" data-aud="farm" aria-pressed="false" data-event="use_audience_select_farm"><span class="aud__ico"><svg aria-hidden="true"><use href="#i-factory"/></svg></span>صاحب مصنع أو مزرعة<span class="aud__tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span></button>
       <button class="aud__pill" type="button" data-aud="contractor" aria-pressed="false" data-event="use_audience_select_contractor"><span class="aud__ico"><svg aria-hidden="true"><use href="#i-helmet"/></svg></span>مقاول أو مهندس<span class="aud__tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span></button>
     </div>
-    <p class="aud__banner" data-aud-banner hidden><a href="#" data-slug="/للمقاولين/">للمقاولين <svg aria-hidden="true" style="width:16px;height:16px;display:inline"><use href="#i-arrow"/></svg></a></p>
+    <p class="aud__banner" data-aud-banner hidden><a href="contractors.html" data-slug="/للمقاولين/">للمقاولين <svg aria-hidden="true" style="width:16px;height:16px;display:inline"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
@@ -540,7 +291,7 @@
   <div class="container">
     <div class="section__head" data-reveal><h2 class="section__title">بتغطي إيه؟</h2></div>
     <div class="cats">
-      <a class="card cat" href="#" data-slug="/بديل-الصاج/" data-event="click_category_sheets" data-reveal>
+      <a class="card cat" href="category-sheets.html" data-slug="/بديل-الصاج/" data-event="click_category_sheets" data-reveal>
         <div class="cat__media"><figure class="stock cat__photo"><img src="https://images.pexels.com/photos/19408308/pexels-photo-19408308.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="سقف جمالون صناعي مقوّس من ألواح معرجة" width="1600" height="1067" loading="lazy" decoding="async" data-fallback><figcaption class="stock__src">من الإنترنت</figcaption></figure><img class="cat__product" data-cfg-img="sheetsCategoryImg" src="https://dr3-altamayoz.com/wp-content/uploads/2025/12/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D9%88%D8%A7%D8%AD-%D8%A8%D8%AF%D9%8A%D9%84-%D8%A7%D9%84%D8%B5%D8%A7%D8%AC-UPVC%D8%A8%D8%AC%D9%85%D9%8A%D8%B9-%D8%A7%D9%84%D9%88%D8%A7%D9%86%D8%A9-430x491.webp" alt="لوح بديل صاج UPVC مموج." width="430" height="491" loading="lazy" decoding="async" data-fallback></div>
         <div class="cat__body">
           <h3 class="cat__title">بديل الصاج <bdi>UPVC</bdi></h3>
@@ -548,7 +299,7 @@
           <span class="link-arrow">شوف الأنواع والأسعار <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </div>
       </a>
-      <a class="card cat" href="#" data-slug="/قرميد-بلاستيك-للأسطح/" data-event="click_category_tiles" data-reveal data-reveal-delay="1">
+      <a class="card cat" href="category-tiles.html" data-slug="/قرميد-بلاستيك-للأسطح/" data-event="click_category_tiles" data-reveal data-reveal-delay="1">
         <div class="cat__media"><figure class="stock cat__photo"><img src="https://images.pexels.com/photos/925684/pexels-photo-925684.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="أسطح قرميد بلون طوبي تحت سما زرقا" width="1600" height="1067" loading="lazy" decoding="async" data-fallback><figcaption class="stock__src">من الإنترنت</figcaption></figure><img class="cat__product" data-cfg-img="tilesCategoryImg" src="https://dr3-altamayoz.com/wp-content/uploads/2025/12/%D8%A7%D9%84%D9%88%D8%A7%D9%86-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D9%88%D8%A7%D8%AD-%D8%A7%D9%84%D9%82%D8%B1%D9%85%D9%8A%D8%AF-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D9%83-430x491.webp" alt="لوح قرميد بلاستيك PVC بلون طوبي." width="430" height="491" loading="lazy" decoding="async" data-fallback></div>
         <div class="cat__body">
           <h3 class="cat__title">قرميد بلاستيك <bdi>PVC</bdi></h3>
@@ -678,7 +429,7 @@
       <button class="chip" type="button" data-filter="pergolas" aria-pressed="false">برجولات</button>
     </div>
     <ul class="proj-grid" data-projects-grid aria-live="polite"></ul>
-    <div class="proj-more"><a class="btn btn-ghost" href="#" data-slug="/سابقة-أعمال-درع-التميز/" data-event="click_projects_all">شوف كل المشاريع <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <div class="proj-more"><a class="btn btn-ghost" href="projects.html" data-slug="/سابقة-أعمال-درع-التميز/" data-event="click_projects_all">شوف كل المشاريع <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
@@ -712,8 +463,8 @@
       <h2 class="warranty__title">مكتوب ومضمون</h2>
       <p class="warranty__text t-lead">ضمان <span data-cfg="warrantyYears"></span> سنين ضد عيوب الصناعة، وتقارير اختبار للمنتجات تقدر تشوفها.</p>
       <div class="warranty__ctas">
-        <a class="btn btn-ink" href="#" data-slug="/الضمان/" data-event="click_warranty_details">تفاصيل الضمان</a>
-        <a class="btn btn-ghost" href="#" data-slug="/product-tests-and-certifications/" data-event="click_certificates">الاختبارات والشهادات</a>
+        <a class="btn btn-ink" href="warranty.html" data-slug="/الضمان/" data-event="click_warranty_details">تفاصيل الضمان</a>
+        <a class="btn btn-ghost" href="certifications.html" data-slug="/product-tests-and-certifications/" data-event="click_certificates">الاختبارات والشهادات</a>
       </div>
     </div>
     <div class="ruler" data-component="warranty-ruler" data-reveal data-reveal-delay="1" aria-hidden="true">
@@ -729,7 +480,7 @@
   <div class="container" data-component="posts">
     <div class="posts__head">
       <div class="section__head" data-reveal><h2 class="section__title">المقالات</h2></div>
-      <a class="btn btn-ghost" href="#" data-slug="/blog/" data-event="click_blog_all">شوف كل المقالات <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="blog.html" data-slug="/blog/" data-event="click_blog_all">شوف كل المقالات <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
     <ul class="posts__grid" data-posts-grid></ul>
   </div>
@@ -752,7 +503,7 @@
       <details><summary>بتعملوا معاينة؟<span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
         <p class="ans" data-cfg="faqInspection"></p></details>
       <details><summary>الضمان بيغطي إيه؟<span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
-        <p class="ans"><span data-cfg="faqWarranty"></span><br><a class="link-arrow" href="#" data-slug="/الضمان/" data-event="click_warranty_details">تفاصيل الضمان <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p></details>
+        <p class="ans"><span data-cfg="faqWarranty"></span><br><a class="link-arrow" href="warranty.html" data-slug="/الضمان/" data-event="click_warranty_details">تفاصيل الضمان <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p></details>
     </div>
   </div>
 </section>
@@ -790,15 +541,15 @@
     </div>
     <div class="site-footer__grid">
       <div class="site-footer__col"><h2>المنتجات</h2><ul>
-        <li><a href="template-product.html">بديل صاج مصري</a></li><li><a href="template-product.html">بديل صاج تركي</a></li><li><a href="template-product.html">بديل صاج كوري</a></li>
-        <li><a href="template-product.html">قرميد مصري</a></li><li><a href="template-product.html">قرميد تركي</a></li><li><a href="template-product.html">قرميد كوري</a></li>
-        <li><a href="#" data-slug="/product/إكسسوارات-القرميد/">إكسسوارات القرميد</a></li><li><a href="#" data-slug="/صاج-أيكون-شفاف/">صاج أيكون شفاف</a></li></ul></div>
+        <li><a href="template-product.html?p=upvc-eg">بديل صاج مصري</a></li><li><a href="template-product.html?p=upvc-tr">بديل صاج تركي</a></li><li><a href="template-product.html?p=upvc-kr">بديل صاج كوري</a></li>
+        <li><a href="template-product.html?p=tile-eg">قرميد مصري</a></li><li><a href="template-product.html?p=tile-tr">قرميد تركي</a></li><li><a href="template-product.html?p=tile-kr">قرميد كوري</a></li>
+        <li><a href="template-product.html?p=tile-accessories" data-slug="/product/إكسسوارات-القرميد/">إكسسوارات القرميد</a></li><li><a href="template-product.html?p=clear" data-slug="/صاج-أيكون-شفاف/">صاج أيكون شفاف</a></li></ul></div>
       <div class="site-footer__col"><h2>أدوات</h2><ul>
-        <li><a href="calculator.html">حاسبة الأسقف</a></li><li><a href="#" data-slug="/اسعار-بديل-الصاج/">أسعار بديل الصاج</a></li><li><a href="#" data-slug="/اسعار-القرميد-البلاستيك/">أسعار القرميد البلاستيك</a></li>
-        <li><a href="#" data-slug="/للمقاولين/">للمقاولين</a></li><li><a href="#" data-slug="/اطلب-معاينة/">اطلب معاينة</a></li></ul></div>
+        <li><a href="calculator.html">حاسبة الأسقف</a></li><li><a href="prices-sheets.html" data-slug="/اسعار-بديل-الصاج/">أسعار بديل الصاج</a></li><li><a href="prices-tiles.html" data-slug="/اسعار-القرميد-البلاستيك/">أسعار القرميد البلاستيك</a></li>
+        <li><a href="contractors.html" data-slug="/للمقاولين/">للمقاولين</a></li><li><a href="inspection.html" data-slug="/اطلب-معاينة/">اطلب معاينة</a></li></ul></div>
       <div class="site-footer__col"><h2>الشركة</h2><ul>
-        <li><a href="#" data-slug="/about-the-company/">من نحن</a></li><li><a href="#" data-slug="/سابقة-أعمال-درع-التميز/">سابقة الأعمال</a></li><li><a href="#" data-slug="/product-tests-and-certifications/">الاختبارات والشهادات</a></li>
-        <li><a href="#" data-slug="/الضمان/">الضمان</a></li><li><a href="#" data-slug="/الشحن-والتوصيل/">الشحن والتوصيل</a></li><li><a href="#" data-slug="/export-department/">قسم التصدير</a></li><li><a href="#" data-slug="/blog/">المقالات</a></li></ul></div>
+        <li><a href="about.html" data-slug="/about-the-company/">من نحن</a></li><li><a href="projects.html" data-slug="/سابقة-أعمال-درع-التميز/">سابقة الأعمال</a></li><li><a href="certifications.html" data-slug="/product-tests-and-certifications/">الاختبارات والشهادات</a></li>
+        <li><a href="warranty.html" data-slug="/الضمان/">الضمان</a></li><li><a href="shipping.html" data-slug="/الشحن-والتوصيل/">الشحن والتوصيل</a></li><li><a href="export.html" data-slug="/export-department/">قسم التصدير</a></li><li><a href="blog.html" data-slug="/blog/">المقالات</a></li></ul></div>
       <div class="site-footer__col site-footer__contact"><h2>تواصل</h2>
         <div class="site-footer__branch"><b>فرع 6 أكتوبر (الإدارة والمخزن)</b><span data-cfg="addrOct"></span><br><a href="#" data-placeholder="MAP_OCT"><svg aria-hidden="true"><use href="#i-map"/></svg>افتح الخريطة</a></div>
         <div class="site-footer__branch"><b>فرع البساتين (المعرض التجاري)</b><span data-cfg="addrBasatin"></span><br><a href="#" data-placeholder="MAP_BASATIN"><svg aria-hidden="true"><use href="#i-map"/></svg>افتح الخريطة</a></div>

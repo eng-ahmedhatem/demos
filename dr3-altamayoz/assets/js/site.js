@@ -75,6 +75,12 @@
     });
   }
 
+  /* ---------- current page in nav (aria-current) ---------- */
+  function currentNav() {
+    const here = location.pathname.split('/').pop() || 'index.html';
+    $$('.site-nav a, .drawer__list a, .site-footer a').forEach(a => { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); });
+  }
+
   /* ---------- header: shrink after 80px ---------- */
   function header() {
     const h = $('[data-component="site-header"]'); if (!h) return;
@@ -170,14 +176,19 @@
   /* ---------- roof drawing for the mini calculator ---------- */
   const ROOF_NAMES = { single: 'ميل واحد', gable: 'جملون', hip: 'هرمي', canopy: 'مظلة أو برجولة', area: 'عارف المساحة' };
   /* isometric roof illustration — real geometry, generated per roof type + material */
-  function roofDrawing(roof, mat) {
+  /** darken/lighten a hex colour by amt (-1..1) */
+  function shade(hex, amt) {
+    const n = parseInt(hex.slice(1), 16), f = c => Math.max(0, Math.min(255, Math.round(c + (amt < 0 ? c * amt : (255 - c) * amt))));
+    return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(f).map(v => v.toString(16).padStart(2, '0')).join('');
+  }
+  function roofDrawing(roof, mat, color, noDims) {
     const L = 8, D = 5, H = 2.5, R = 1.7, c = 0.866;
     const iso = ([x, y, z]) => [(x - y) * c, (x + y) * 0.5 - z];
     const pts = a => a.map(p => iso(p).map(n => n.toFixed(2)).join(',')).join(' ');
     const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
     const tile = mat === 'tile';
     const C = {
-      roof: tile ? ['#C8683F', '#B0552F', '#D9805A'] : ['#AAB9CA', '#8DA0B6', '#C3CFDC'], /* front, side, back */
+      roof: color ? [color, shade(color, -.14), shade(color, .16)] : (tile ? ['#C8683F', '#B0552F', '#D9805A'] : ['#AAB9CA', '#8DA0B6', '#C3CFDC']), /* front, side, back */
       line: tile ? '#6E2C12' : '#082441',
       wallF: '#F2EADC', wallS: '#E0D2BA', ink: '#082441', m: '#4F7FB0'
     };
@@ -251,7 +262,7 @@
     const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
     const pad = .35, vb = [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + pad * 2, Math.max(...ys) - Math.min(...ys) + pad * 2];
     return `<svg viewBox="${vb.map(n => n.toFixed(2)).join(' ')}" role="img" aria-label="رسمة سقف ${ROOF_NAMES[roof]} من ${tile ? 'قرميد' : 'بديل صاج'}، وعليها المقاسات A وB" style="stroke-width:.04">
-      <g style="vector-effect:non-scaling-stroke">${body}${dims}</g></svg>`;
+      <g style="vector-effect:non-scaling-stroke">${body}${noDims ? '' : dims}</g></svg>`;
   }
   window.DR3.roofDrawing = roofDrawing;
   window.DR3.ROOF_NAMES = ROOF_NAMES;
@@ -261,6 +272,7 @@
     $$('[data-component="calc-mini"]').forEach(box => {
       let state = { mat: box.dataset.mat || 'sheet', roof: 'single' };
       try { const s = JSON.parse(localStorage.getItem('dr3_calc_step1')); if (s && s.mat && s.roof) state = s; } catch (e) { /* storage off */ }
+      if (box.dataset.mat) state.mat = box.dataset.mat;
       const draw = $('[data-mini-drawing]', box), read = $('[data-mini-readout]', box), go = $('[data-mini-go]', box);
       let started = false;
       function render() {
@@ -294,11 +306,11 @@
       const type = menu.dataset.mega;
       const ps = C.products.filter(p => p.type === type);
       const extra = C.products.find(p => p.tab === type);
-      menu.innerHTML = ps.map(p => `<li><a class="mega__card" href="template-product.html" data-slug="/product/${p.slug}/">
+      menu.innerHTML = ps.map(p => `<li><a class="mega__card" href="template-product.html?p=${p.slug}" data-slug="/product/${p.slug}/">
           <span class="mega__layers" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i style="height:${i < p.layers ? 100 : 25}%"></i>`).join('')}</span>
           <b>${p.name}</b><span class="mega__price">${p.layers} ${p.layers > 2 ? 'طبقات' : 'طبقة'} · يبدأ من <b>${ph(p.priceFrom, p.priceFromSample, 'product.priceFrom', true)}</b> ج / ${p.priceUnit}</span></a></li>`).join('')
-        + `<li class="mega__side"><a href="#" data-slug="${type === 'tile' ? '/قرميد-بلاستيك-للأسطح/' : '/بديل-الصاج/'}">${type === 'tile' ? 'قرميد بلاستيك' : 'بديل الصاج'} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`
-        + (extra ? `<a href="#" data-slug="/product/${extra.slug}/">${extra.name} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>` : '')
+        + `<li class="mega__side"><a href="${type === 'tile' ? 'category-tiles.html' : 'category-sheets.html'}">${type === 'tile' ? 'قرميد بلاستيك' : 'بديل الصاج'} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`
+        + (extra ? `<a href="template-product.html?p=${extra.slug}" data-slug="/product/${extra.slug}/">${extra.name} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>` : '')
         + `<a href="calculator.html" data-event="click_calc_header">حاسبة الأسقف <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>`;
     });
   }
@@ -322,7 +334,7 @@
 
   /* ---------- boot ---------- */
   document.addEventListener('DOMContentLoaded', () => {
-    bindConfig(); megaMenus(); warrantyRuler(); profiles(); header(); drawer(); waRouting(); mobileBar(); accordions(); calcMini(); events();
+    bindConfig(); currentNav(); megaMenus(); warrantyRuler(); profiles(); header(); drawer(); waRouting(); mobileBar(); accordions(); calcMini(); events();
     watchImages(document); reveal();
   });
 })();

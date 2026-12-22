@@ -41,18 +41,52 @@ window.DR3_CONFIG = {
 
   pricing: {
     updated: '2026-12-19', freeShipMin: 100000, rangePct: 7, wastePct: 5, hipExtraPct: 10, quoteValidDays: 7,
-    addons: { installPerM2: null, framePerM2: null, clearPerSheet: null }
+    addons: { installPerM2: null, framePerM2: null, clearPerSheet: null },
+    addonsSample: { installPerM2: 85, framePerM2: 450, clearPerSheet: 950 },
+    accessories: { cap: null, sideCap: null, fixing: null }, accessoriesSample: { cap: 180, sideCap: 140, fixing: 6 },
+    maxDim: 60, maxArea: 5000, defaultOverhangCm: 30
   },
+
+  /* shipping per governorate (27). costSample/days are SAMPLES until the company supplies the table */
+  shipping: [
+    { gov: 'القاهرة', cost: null, costSample: 1500, days: '1–2' },
+    { gov: 'الجيزة', cost: null, costSample: 1500, days: '1–2' },
+    { gov: 'القليوبية', cost: null, costSample: 1800, days: '1–2' },
+    { gov: 'الإسكندرية', cost: null, costSample: 3200, days: '2–3' },
+    { gov: 'البحيرة', cost: null, costSample: 3000, days: '2–3' },
+    { gov: 'الدقهلية', cost: null, costSample: 2800, days: '2–3' },
+    { gov: 'الشرقية', cost: null, costSample: 2400, days: '2–3' },
+    { gov: 'الغربية', cost: null, costSample: 2700, days: '2–3' },
+    { gov: 'المنوفية', cost: null, costSample: 2500, days: '2–3' },
+    { gov: 'كفر الشيخ', cost: null, costSample: 3000, days: '2–3' },
+    { gov: 'دمياط', cost: null, costSample: 3200, days: '2–3' },
+    { gov: 'بورسعيد', cost: null, costSample: 3200, days: '2–3' },
+    { gov: 'الإسماعيلية', cost: null, costSample: 2800, days: '2–3' },
+    { gov: 'السويس', cost: null, costSample: 2700, days: '2–3' },
+    { gov: 'الفيوم', cost: null, costSample: 2400, days: '2–3' },
+    { gov: 'بني سويف', cost: null, costSample: 2600, days: '2–3' },
+    { gov: 'المنيا', cost: null, costSample: 3400, days: '3–4' },
+    { gov: 'أسيوط', cost: null, costSample: 4200, days: '3–4' },
+    { gov: 'سوهاج', cost: null, costSample: 4800, days: '3–5' },
+    { gov: 'قنا', cost: null, costSample: 5200, days: '3–5' },
+    { gov: 'الأقصر', cost: null, costSample: 5600, days: '3–5' },
+    { gov: 'أسوان', cost: null, costSample: 6200, days: '4–5' },
+    { gov: 'البحر الأحمر', cost: null, costSample: 5800, days: '4–5' },
+    { gov: 'الوادي الجديد', cost: null, costSample: 6500, days: '4–6' },
+    { gov: 'مطروح', cost: null, costSample: 5200, days: '3–5' },
+    { gov: 'شمال سيناء', cost: null, costSample: 5400, days: '4–5' },
+    { gov: 'جنوب سيناء', cost: null, costSample: 5800, days: '4–5' }
+  ],
 
   /* products: only the fields the homepage needs are filled here; calculator constants come in calculator build */
   products: [
-    { slug: 'upvc-eg', type: 'sheet', origin: 'eg', name: 'بديل صاج مصري', layers: 2, warrantyYears: null, priceUnit: 'متر طولي', priceFrom: null, priceFromSample: 220, thicknesses: [2, 2.5, 3], availableLengths: [6], bestFor: 'الميزانية المحدودة والمخازن' },
-    { slug: 'upvc-tr', type: 'sheet', origin: 'tr', name: 'بديل صاج تركي', layers: 4, warrantyYears: null, priceUnit: 'متر طولي', priceFrom: null, priceFromSample: 260, thicknesses: [2, 2.5, 3], availableLengths: [6], bestFor: 'البيوت والفلل' },
-    { slug: 'upvc-kr', type: 'sheet', origin: 'kr', name: 'بديل صاج كوري', layers: 4, warrantyYears: null, priceUnit: 'متر طولي', priceFrom: null, priceFromSample: 245, thicknesses: [2, 2.5, 3], availableLengths: [6], bestFor: 'المصانع والأماكن اللي عليها شمس قوية' },
-    { slug: 'tile-eg', type: 'tile', origin: 'eg', name: 'قرميد مصري', layers: 2, warrantyYears: null, priceUnit: 'لوح', priceFrom: null, priceFromSample: 1150, thicknesses: [2, 2.5, 3], availableLengths: [5.5, 5.93], bestFor: 'الميزانية المحدودة والمخازن' },
-    { slug: 'tile-tr', type: 'tile', origin: 'tr', name: 'قرميد تركي', layers: 3, warrantyYears: null, priceUnit: 'لوح', priceFrom: null, priceFromSample: 1350, thicknesses: [2, 2.5, 3], availableLengths: [5.5, 5.93], bestFor: 'البيوت والفلل' },
+    { slug: 'upvc-eg', type: 'sheet', origin: 'eg', name: 'بديل صاج مصري', layers: 2, warrantyYears: null, priceUnit: 'متر طولي', priceFrom: null, priceFromSample: 220, thicknesses: [2, 2.5, 3], availableLengths: [6], bestFor: 'الميزانية المحدودة والمخازن', weightPerThickness: { '2': null, '2.5': null, '3': null }, colors: [{ n: 'طوبي', c: '#B5532A' }, { n: 'أزرق', c: '#2F5D8A' }, { n: 'رمادي', c: '#8A9099' }, { n: 'بيج', c: '#D8C7A6' }, { n: 'أخضر', c: '#3F6B4A' }, { n: 'أبيض', c: '#F1F0EB' }], colorsSample: true, calc: { sample: true, totalWidth: 1.08, effectiveWidth: 1.0, overlap: 0.15, customLength: { allowed: true, min: 1, max: 11.8 }, capEffectiveLength: 1.8, fixingsPerSheet: 8, pricePerMeter: { '2': 220, '2.5': 250, '3': 290 } } },
+    { slug: 'upvc-tr', type: 'sheet', origin: 'tr', name: 'بديل صاج تركي', layers: 4, warrantyYears: null, priceUnit: 'متر طولي', priceFrom: null, priceFromSample: 260, thicknesses: [2, 2.5, 3], availableLengths: [6], bestFor: 'البيوت والفلل', weightPerThickness: { '2': null, '2.5': null, '3': null }, colors: [{ n: 'طوبي', c: '#B5532A' }, { n: 'أزرق', c: '#2F5D8A' }, { n: 'رمادي', c: '#8A9099' }, { n: 'بيج', c: '#D8C7A6' }, { n: 'أخضر', c: '#3F6B4A' }, { n: 'أبيض', c: '#F1F0EB' }], colorsSample: true, calc: { sample: true, totalWidth: 1.08, effectiveWidth: 1.0, overlap: 0.15, customLength: { allowed: true, min: 1, max: 11.8 }, capEffectiveLength: 1.8, fixingsPerSheet: 8, pricePerMeter: { '2': 260, '2.5': 295, '3': 340 } } },
+    { slug: 'upvc-kr', type: 'sheet', origin: 'kr', name: 'بديل صاج كوري', layers: 4, warrantyYears: null, priceUnit: 'متر طولي', priceFrom: null, priceFromSample: 245, thicknesses: [2, 2.5, 3], availableLengths: [6], bestFor: 'المصانع والأماكن اللي عليها شمس قوية', weightPerThickness: { '2': null, '2.5': null, '3': null }, colors: [{ n: 'طوبي', c: '#B5532A' }, { n: 'أزرق', c: '#2F5D8A' }, { n: 'رمادي', c: '#8A9099' }, { n: 'بيج', c: '#D8C7A6' }, { n: 'أخضر', c: '#3F6B4A' }, { n: 'أبيض', c: '#F1F0EB' }], colorsSample: true, calc: { sample: true, totalWidth: 1.08, effectiveWidth: 1.0, overlap: 0.15, customLength: { allowed: true, min: 1, max: 11.8 }, capEffectiveLength: 1.8, fixingsPerSheet: 8, pricePerMeter: { '2': 245, '2.5': 280, '3': 320 } } },
+    { slug: 'tile-eg', type: 'tile', origin: 'eg', name: 'قرميد مصري', layers: 2, warrantyYears: null, priceUnit: 'لوح', priceFrom: null, priceFromSample: 1150, thicknesses: [2, 2.5, 3], availableLengths: [5.5, 5.93], bestFor: 'الميزانية المحدودة والمخازن', weightPerThickness: { '2': null, '2.5': null, '3': null }, colors: [{ n: 'طوبي', c: '#B5532A' }, { n: 'أزرق', c: '#2F5D8A' }, { n: 'رمادي', c: '#8A9099' }, { n: 'بيج', c: '#D8C7A6' }, { n: 'أخضر', c: '#3F6B4A' }, { n: 'أبيض', c: '#F1F0EB' }], colorsSample: true, calc: { sample: true, totalWidth: 1.05, effectiveWidth: 0.96, overlap: 0.2, customLength: { allowed: false }, capEffectiveLength: 1.8, fixingsPerSheet: 10, pricePerSheet: { '2|5.5': 1150, '2|5.93': 1240, '2.5|5.5': 1290, '2.5|5.93': 1390, '3|5.5': 1430, '3|5.93': 1540 } } },
+    { slug: 'tile-tr', type: 'tile', origin: 'tr', name: 'قرميد تركي', layers: 3, warrantyYears: null, priceUnit: 'لوح', priceFrom: null, priceFromSample: 1350, thicknesses: [2, 2.5, 3], availableLengths: [5.5, 5.93], bestFor: 'البيوت والفلل', weightPerThickness: { '2': null, '2.5': null, '3': null }, colors: [{ n: 'طوبي', c: '#B5532A' }, { n: 'أزرق', c: '#2F5D8A' }, { n: 'رمادي', c: '#8A9099' }, { n: 'بيج', c: '#D8C7A6' }, { n: 'أخضر', c: '#3F6B4A' }, { n: 'أبيض', c: '#F1F0EB' }], colorsSample: true, calc: { sample: true, totalWidth: 1.05, effectiveWidth: 0.96, overlap: 0.2, customLength: { allowed: false }, capEffectiveLength: 1.8, fixingsPerSheet: 10, pricePerSheet: { '2|5.5': 1350, '2|5.93': 1455, '2.5|5.5': 1500, '2.5|5.93': 1615, '3|5.5': 1660, '3|5.93': 1790 } } },
     { slug: 'clear', type: 'clear', origin: null, name: 'صاج أيكون شفاف', layers: null, warrantyYears: null, priceUnit: 'لوح', priceFrom: null, priceFromSample: null, thicknesses: [], availableLengths: [], bestFor: '', tab: 'sheet' },
-    { slug: 'tile-kr', type: 'tile', origin: 'kr', name: 'قرميد كوري', layers: 4, warrantyYears: null, priceUnit: 'لوح', priceFrom: null, priceFromSample: 1300, thicknesses: [2, 2.5, 3], availableLengths: [5.5, 5.93], bestFor: 'المصانع والأماكن اللي عليها شمس قوية' },
+    { slug: 'tile-kr', type: 'tile', origin: 'kr', name: 'قرميد كوري', layers: 4, warrantyYears: null, priceUnit: 'لوح', priceFrom: null, priceFromSample: 1300, thicknesses: [2, 2.5, 3], availableLengths: [5.5, 5.93], bestFor: 'المصانع والأماكن اللي عليها شمس قوية', weightPerThickness: { '2': null, '2.5': null, '3': null }, colors: [{ n: 'طوبي', c: '#B5532A' }, { n: 'أزرق', c: '#2F5D8A' }, { n: 'رمادي', c: '#8A9099' }, { n: 'بيج', c: '#D8C7A6' }, { n: 'أخضر', c: '#3F6B4A' }, { n: 'أبيض', c: '#F1F0EB' }], colorsSample: true, calc: { sample: true, totalWidth: 1.05, effectiveWidth: 0.96, overlap: 0.2, customLength: { allowed: false }, capEffectiveLength: 1.8, fixingsPerSheet: 10, pricePerSheet: { '2|5.5': 1300, '2|5.93': 1400, '2.5|5.5': 1445, '2.5|5.93': 1560, '3|5.5': 1600, '3|5.93': 1725 } } },
     { slug: 'tile-accessories', type: 'accessory', origin: null, name: 'إكسسوارات القرميد', layers: null, warrantyYears: null, priceUnit: 'قطعة', priceFrom: null, priceFromSample: null, thicknesses: [], availableLengths: [], bestFor: '', tab: 'tile' }
   ],
   productImg: {

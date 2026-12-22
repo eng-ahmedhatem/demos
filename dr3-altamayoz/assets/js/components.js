@@ -68,7 +68,7 @@
     }
     function layers(root) {
       const svgBox = $('[data-layers-svg]', root), list = $('[data-layers-list]', root), tip = $('[data-layers-tip]', root);
-      let type = root.dataset.type || 'sheet', origin = 'tr', active = null, touched = false;
+      let type = root.dataset.type || 'sheet', origin = root.dataset.origin || 'tr', active = null, touched = false;
       function render() {
         const p = product(type, origin), keys = STACK[p.layers];
         $$('[data-layers-origin]', root).forEach(b => b.setAttribute('aria-pressed', b.dataset.layersOrigin === origin));
@@ -216,7 +216,7 @@
       };
       root.addEventListener('click', e => { const b = e.target.closest('[data-filter]'); if (b) filter(b.dataset.filter); });
       bus.addEventListener('audience', e => filter(e.detail.filter));
-      filter('all');
+      filter(root.dataset.only || 'all');
       window.DR3.watchImages(grid);
     }
 
@@ -281,20 +281,20 @@
         ? `<a class="btn btn-ink btn-sm prod__cta" href="calculator.html?type=${p.type}&origin=${p.origin}" data-event="click_calc_card_${p.slug}">احسب بالنوع ده</a>`
         : `<a class="btn btn-wa btn-sm prod__cta" href="${waLink('retail', 'السلام عليكم، محتاج سعر ' + p.name)}" target="_blank" rel="noopener" data-event="click_whatsapp_product_${p.slug}"><svg aria-hidden="true"><use href="#i-wa"/></svg>اسأل عن السعر</a>`;
       return `<li class="prod prod--${p.type}${p.origin ? ' prod--' + p.origin : ''}">
-        <a class="prod__visual" href="template-product.html" data-slug="/product/${p.slug}/" tabindex="-1" aria-hidden="true">
+        <a class="prod__visual" href="template-product.html?p=${p.slug}" data-slug="/product/${p.slug}/" tabindex="-1" aria-hidden="true">
           ${p.origin ? `<span class="prod__origin">${ORIGIN_N[p.origin]}</span>` : ''}
           ${p.layers ? `<span class="prod__count"><b class="num">${p.layers}</b>${p.layers > 2 ? 'طبقات' : 'طبقة'}</span>` : ''}
           ${productVisual(p)}
         </a>
         <div class="prod__body">
-          <h3 class="prod__name"><a href="template-product.html" data-slug="/product/${p.slug}/">${p.name}</a></h3>
+          <h3 class="prod__name"><a href="template-product.html?p=${p.slug}" data-slug="/product/${p.slug}/">${p.name}</a></h3>
           ${isMain ? `<dl class="prod__specs">
             <div><dt>السُمك</dt><dd>${range(p.thicknesses)} مم</dd></div>
             <div><dt>الطول</dt><dd>${p.availableLengths.map(l => `<span class="num">${l}</span>`).join(' · ')} م</dd></div>
             <div><dt>الضمان</dt><dd>${ph(p.warrantyYears, S.warrantyYears, 'product.warrantyYears', true)} سنين</dd></div></dl>` : ''}
           ${p.bestFor ? `<p class="prod__best">الأنسب لـ ${p.bestFor}</p>` : ''}
           <div class="prod__foot">${price}
-            <div class="prod__actions">${cta}<a class="prod__more" href="template-product.html" data-slug="/product/${p.slug}/" aria-label="تفاصيل ${p.name}"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+            <div class="prod__actions">${cta}<a class="prod__more" href="template-product.html?p=${p.slug}" data-slug="/product/${p.slug}/" aria-label="تفاصيل ${p.name}"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
           </div>
         </div></li>`;
     }
@@ -310,6 +310,14 @@
       bus.addEventListener('audience', e => { tab = e.detail.tab; render(); });
       render();
     }
+
+    /* ---------- related products (product page P9) ---------- */
+    function related(root) {
+      const slugs = (root.dataset.slugs || '').split(',').filter(Boolean);
+      const grid = $('[data-related-grid]', root);
+      grid.innerHTML = slugs.map(sl => C.products.find(p => p.slug === sl)).filter(Boolean).map(productCard).join('');
+    }
+    window.DR3.productVisual = productVisual;
 
     /* ---------- latest posts ---------- */
     function posts(root) {
@@ -328,6 +336,7 @@
     $$('[data-component="audio-compare"]').forEach(audioCompare);
     $$('[data-component="products"]').forEach(productsGrid);
     $$('[data-component="posts"]').forEach(posts);
+    $$('[data-component="related"]').forEach(related);
     $$('[data-component="projects"]').forEach(projects);
     $$('[data-component="audience"]').forEach(audience);
     $$('[data-component="reels"]').forEach(reels);
