@@ -200,24 +200,48 @@
     /* ---------- C10: projects grid with filter [HIDE-IF-EMPTY] ---------- */
     function projects(root) {
       const items = C.media.projects.filter(p => !p.demo || C.showDemoMedia);
-      if (!items.length) { (root.closest('[data-hide-if-empty]') || root).remove(); return; }
       const grid = $('[data-projects-grid]', root);
-      const CAT = { homes: 'بيوت وفلل', factories: 'مصانع ومزارع', pergolas: 'برجولات' };
+      if (!items.length) {
+        /* empty state (projects page only): the current site photos, no filters, no cards */
+        const legacy = $('[data-legacy]', root), imgs = C.media.legacyProjectImages || [];
+        if (legacy && imgs.length) {
+          $$('[data-filters], [data-projects-grid]', root).forEach(el => el.remove());
+          $('[data-legacy-grid]', legacy).innerHTML = imgs.map(src => `<li class="gallery__item"><img src="${src}" alt="سقف ركّبته درع التميز" width="640" height="480" loading="lazy" decoding="async" data-fallback></li>`).join('');
+          legacy.hidden = false; window.DR3.watchImages(legacy); return;
+        }
+        (root.closest('[data-hide-if-empty]') || root).remove(); return;
+      }
+      const CAT = { homes: 'بيوت وفلل', factories: 'مصانع وهناجر', farms: 'مزارع', pergolas: 'برجولات ومظلات' };
+      const modal = root.dataset.modal === '1';
       grid.innerHTML = items.map((p, i) => {
         const alt = `سقف ${p.product} بمساحة ${p.area ?? '—'} م² في ${p.gov ?? '—'}`;
-        return `<li class="proj" data-cat="${p.cat}">
-          <div class="proj__media">${p.stock ? '<span class="stock__src">من الإنترنت</span>' : ''}${p.img ? `<img src="${p.img}" alt="${alt}" width="640" height="480" loading="lazy" decoding="async" data-fallback>` : `<div class="ph-media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span>صورة مشروع حقيقي — ${CAT[p.cat]}</span></div>`}</div>
-          <div class="proj__meta"><span class="proj__gov">${ph(p.gov, 'المحافظة', 'PROJECT_GOV')}</span>
-          <span class="proj__facts">${ph(p.area, 320, 'PROJECT_AREA', true)} م² · ${p.product}</span></div></li>`;
+        const media = `${p.stock ? '<span class="stock__src">من الإنترنت</span>' : ''}${p.img ? `<img src="${p.img}" alt="${alt}" width="640" height="480" loading="lazy" decoding="async" data-fallback>` : `<div class="ph-media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span>صورة مشروع حقيقي — ${CAT[p.cat]}</span></div>`}`;
+        const meta = `<span class="proj__gov">${ph(p.gov, 'المحافظة', 'PROJECT_GOV')}</span>
+          <span class="proj__facts">${ph(p.area, 320, 'PROJECT_AREA', true)} م² · ${p.product}</span>`;
+        return modal
+          ? `<li class="proj" data-cat="${p.cat}" data-item><button class="proj__btn" type="button" data-proj="${i}" aria-haspopup="dialog"><div class="proj__media">${media}<span class="proj__open" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></div><div class="proj__meta"><span class="proj__cat">${CAT[p.cat]}</span>${meta}</div></button></li>`
+          : `<li class="proj" data-cat="${p.cat}"><div class="proj__media">${media}</div><div class="proj__meta">${meta}</div></li>`;
       }).join('');
+      const empty = $('[data-proj-empty]', root);
+      /* the home audience band says "factories" for factories + farms */
+      const match = (cat, li) => cat === 'all' || li.dataset.cat === cat || (root.dataset.urlFilter !== '1' && cat === 'factories' && li.dataset.cat === 'farms');
       const filter = cat => {
-        $$('[data-filter]', root).forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === cat));
-        $$('.proj', grid).forEach(li => li.hidden = !(cat === 'all' || li.dataset.cat === cat));
+        $$('[data-filters] [data-filter], .filters [data-filter]', root).forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === cat));
+        let n = 0; $$('.proj', grid).forEach(li => { li.hidden = !match(cat, li); if (!li.hidden) n++; });
+        if (empty) empty.hidden = n > 0;
       };
       root.addEventListener('click', e => { const b = e.target.closest('[data-filter]'); if (b) filter(b.dataset.filter); });
       bus.addEventListener('audience', e => filter(e.detail.filter));
-      filter(root.dataset.only || 'all');
+      /* coming from C7 (audience) → filter preselected: ?type=homes|factories|farms|pergolas */
+      let start = root.dataset.only || 'all';
+      if (root.dataset.urlFilter === '1') {
+        const q = new URLSearchParams(location.search).get('type');
+        let aud = null; try { aud = { home: 'homes', farm: 'factories', contractor: 'factories' }[localStorage.getItem('dr3_audience') || '']; } catch (e) { /* storage off */ }
+        start = (q && (q in CAT)) ? q : (aud || 'all');
+      }
+      filter(start);
       window.DR3.watchImages(grid);
+      if (modal) window.DR3.projectItems = items;
     }
 
     /* ---------- C6: install reels [HIDE-IF-EMPTY] ---------- */
@@ -236,18 +260,52 @@
       });
     }
 
-    /* ---------- testimonials slider [HIDE-IF-EMPTY] ---------- */
+    /* ---------- testimonials: featured stage + customer list [HIDE-IF-EMPTY] ---------- */
     function testimonials(root) {
       const items = C.media.testimonials;
       if (!items.length) { (root.closest('[data-hide-if-empty]') || root).remove(); return; }
-      const track = $('[data-slider-track]', root);
-      track.innerHTML = items.map(t => `<li class="quote"><blockquote><p>${t.text}</p></blockquote>
-        <footer><b>${t.name}</b><span>${[t.gov, t.projectType].filter(Boolean).join(' · ')}</span></footer></li>`).join('');
-      const step = dir => { const w = track.firstElementChild.getBoundingClientRect().width + 16; track.scrollBy({ left: dir * w, behavior: reduced ? 'auto' : 'smooth' }); };
-      $('[data-slider-prev]', root).addEventListener('click', () => step(1));   /* RTL: previous = towards the right */
-      $('[data-slider-next]', root).addEventListener('click', () => step(-1));
+      const list = $('[data-v-list]', root), panel = $('[data-v-panel]', root), bars = $('[data-v-bars]', root);
+      const pad = n => String(n).padStart(2, '0');
+      const plain = n => n.replace(/^(م\.|أ\/|م\/|د\.|أ\.)\s*/, '');
+      const icon = t => /مزرعة|دواجن/.test(t) ? 'i-feather' : /مخزن|مصنع|جمالون|هنجر/.test(t) ? 'i-factory' : /فيلا|بيت|روف/.test(t) ? 'i-house' : 'i-layers';
+      list.innerHTML = items.map((t, i) => `<li data-item><button type="button" role="tab" id="v-tab-${i}" aria-controls="v-panel" aria-selected="false" data-v="${i}">
+          <span class="voices__mono" aria-hidden="true">${plain(t.name).charAt(0)}</span>
+          <span class="voices__li"><b data-field="name">${t.name}</b><span data-field="projectType"><svg aria-hidden="true"><use href="#${icon(t.projectType || '')}"/></svg>${[t.projectType, t.gov].filter(Boolean).join(' · ')}</span></span></button></li>`).join('');
+      bars.innerHTML = items.map(() => '<i></i>').join('');
+      panel.id = 'v-panel';
+      $('[data-v-n]', root).textContent = pad(items.length);
+      let cur = -1;
+      function show(i) {
+        i = (i + items.length) % items.length; if (i === cur) return;
+        const t = items[i];
+        const apply = () => {
+          $('[data-v-text]', root).textContent = t.text;
+          $('[data-v-name]', root).textContent = t.name;
+          $('[data-v-meta]', root).textContent = [t.projectType, t.gov].filter(Boolean).join(' · ');
+          $('[data-v-mono]', root).textContent = plain(t.name).charAt(0);
+          $('[data-v-i]', root).textContent = pad(i + 1);
+          panel.setAttribute('aria-labelledby', 'v-tab-' + i);
+          panel.classList.remove('is-out');
+        };
+        $$('[role="tab"]', list).forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+        $$('i', bars).forEach((b, k) => b.classList.toggle('is-on', k === i));
+        if (cur < 0 || reduced) apply(); else { panel.classList.add('is-out'); setTimeout(apply, 180); }
+        cur = i;
+        const tab = $('#v-tab-' + i); if (matchMedia('(max-width:1023px)').matches) tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced ? 'auto' : 'smooth' });
+      }
+      list.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { show(+b.dataset.v); track('use_testimonial_select'); } });
+      list.addEventListener('keydown', e => {
+        const k = { ArrowDown: 1, ArrowUp: -1, ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (k == null) return;
+        e.preventDefault(); show(cur + k); $('#v-tab-' + cur).focus();
+      });
+      $('[data-slider-prev]', root).addEventListener('click', () => show(cur - 1));
+      $('[data-slider-next]', root).addEventListener('click', () => show(cur + 1));
+      /* swipe on the stage (mobile) */
+      let x0 = null; const stage = $('.voices__stage', root);
+      stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(cur + (dx > 0 ? 1 : -1)); x0 = null; });
+      show(0);
     }
-
 
     /* ---------- C9 grid: products we sell (tabs sheet / tile) ---------- */
     const ORIGIN_N = { eg: 'مصري', tr: 'تركي', kr: 'كوري' };

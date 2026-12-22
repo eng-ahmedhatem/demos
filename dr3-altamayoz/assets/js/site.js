@@ -53,7 +53,9 @@
       year: () => `<span class="num">${new Date().getFullYear()}</span>`,
       faqInspection: () => ph(C.faq.inspection, S.faqInspection, 'FAQ_INSPECTION'),
       faqWarranty: () => ph(C.faq.warranty, S.faqWarranty, 'FAQ_WARRANTY'),
-      colorClaim: () => ph(C.claims.colorClaim, S.colorClaim, 'COLOR_CLAIM')
+      colorClaim: () => ph(C.claims.colorClaim, S.colorClaim, 'COLOR_CLAIM'),
+      callbackTime: () => ph(C.company.callbackTime, S.callbackTime, 'CALLBACK_TIME'),
+      faqShowroom: () => ph(C.about.showroomFaq || null, S.faqShowroom, 'FAQ_SHOWROOM')
     };
     $$('[data-cfg]').forEach(el => { const f = map[el.dataset.cfg]; if (f) el.innerHTML = f(); });
     $$('[data-cfg-href="tel"]').forEach(a => a.href = 'tel:' + C.company.phoneTel);
@@ -112,6 +114,7 @@
       btn.addEventListener('click', () => { const o = fl.classList.toggle('is-open'); btn.setAttribute('aria-expanded', o); });
       document.addEventListener('click', e => { if (!fl.contains(e.target)) { fl.classList.remove('is-open'); btn.setAttribute('aria-expanded', false); } });
     }
+    $$('[data-wa-custom]').forEach(a => { a.href = waLink(a.dataset.waCustom, a.dataset.waText || ''); });
     $$('[data-wa-dept]').forEach(a => { const d = WA_DEPTS.find(x => x.dept === a.dataset.waDept); if (d) a.href = waLink(d.dept, d.text); });
     const sheet = $('[data-component="wa-sheet"]'); if (!sheet) return;
     let last = null;
@@ -327,7 +330,7 @@
   /* ---------- global event tracking via data-event ---------- */
   function events() {
     document.addEventListener('click', e => {
-      const el = e.target.closest('[data-event]'); if (!el) return;
+      const el = e.target.closest('[data-event]'); if (!el || el.type === 'submit') return;   /* submits are tracked on a valid submit only */
       track(el.dataset.event, { source: el.dataset.source || el.closest('[data-section]')?.dataset.section || 'global', department: el.dataset.dept });
     });
   }

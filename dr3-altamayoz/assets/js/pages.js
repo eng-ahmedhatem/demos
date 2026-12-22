@@ -59,7 +59,8 @@
       const rules = {
         name: v => v.trim().length > 1 || 'اكتب اسمك من فضلك',
         phone: v => /^01[0125][0-9]{8}$/.test(v.replace(/\s/g, '')) || 'اكتب رقم موبايل مصري صحيح من 11 رقم يبدأ بـ 01',
-        gov: v => !!v || 'اختار المحافظة'
+        gov: v => !!v || 'اختار المحافظة',
+        need: v => !!v || 'اختار نوع الطلب'
       };
       function check(el) {
         const r = rules[el.name]; if (!r) return true;
@@ -75,8 +76,8 @@
         const els = $$('input[name],select[name]', form), bad = els.filter(el => !check(el));
         if (bad.length) { bad[0].focus(); return; }
         const btn = $('button[type="submit"]', form); btn.disabled = true; btn.classList.add('is-loading'); btn.setAttribute('aria-busy', 'true');
-        track('submit_inspection_form', {});
-        const done = () => { location.href = 'thank-you.html'; };
+        track(btn.dataset.event || 'submit_inspection_form', {});
+        const done = () => { location.href = form.dataset.success || 'thank-you.html'; };
         const fail = () => { btn.disabled = false; btn.classList.remove('is-loading'); $('[data-form-fail]', form).hidden = false; };
         const action = form.getAttribute('action');
         if (!action || action.startsWith('{{')) { setTimeout(done, 700); return; }   /* prototype: no endpoint yet */
@@ -87,6 +88,6 @@
     $$('[data-component="prices"]').forEach(initPrices);
     $$('[data-component="shipping-lookup"]').forEach(initShipping);
     $$('[data-component="warranty-table"]').forEach(initWarrantyTable);
-    $$('[data-component="inspection-form"]').forEach(initForm);
+    $$('[data-component="inspection-form"], [data-component="lead-form"]').forEach(initForm);
   });
 })();

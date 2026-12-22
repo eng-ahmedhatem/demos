@@ -188,6 +188,7 @@
         <li class="site-nav__item"><button class="site-nav__link" type="button" aria-haspopup="true">الأسعار <svg aria-hidden="true"><use href="#i-chev"/></svg></button>
           <ul class="site-nav__menu"><li><a href="prices-sheets.html" data-slug="/اسعار-بديل-الصاج/">أسعار بديل الصاج</a></li><li><a href="prices-tiles.html" data-slug="/اسعار-القرميد-البلاستيك/">أسعار القرميد البلاستيك</a></li></ul></li>
         <li class="site-nav__item"><a class="site-nav__link" href="projects.html" data-slug="/سابقة-أعمال-درع-التميز/">سابقة الأعمال</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="about.html" data-slug="/about-the-company/">عن الشركة</a></li>
         <li class="site-nav__item"><a class="site-nav__link" href="contractors.html" data-slug="/للمقاولين/">للمقاولين</a></li>
       </ul>
     </nav>
@@ -213,6 +214,7 @@
       <li><details><summary>قرميد بلاستيك <svg aria-hidden="true"><use href="#i-chev"/></svg></summary><ul><li><a href="template-product.html?p=tile-eg">قرميد مصري</a></li><li><a href="template-product.html?p=tile-tr">قرميد تركي</a></li><li><a href="template-product.html?p=tile-kr">قرميد كوري</a></li><li><a href="template-product.html?p=tile-accessories" data-slug="/product/إكسسوارات-القرميد/">إكسسوارات القرميد</a></li></ul></details></li>
       <li><details><summary>الأسعار <svg aria-hidden="true"><use href="#i-chev"/></svg></summary><ul><li><a href="prices-sheets.html" data-slug="/اسعار-بديل-الصاج/">أسعار بديل الصاج</a></li><li><a href="prices-tiles.html" data-slug="/اسعار-القرميد-البلاستيك/">أسعار القرميد البلاستيك</a></li></ul></details></li>
       <li><a href="projects.html" data-slug="/سابقة-أعمال-درع-التميز/">سابقة الأعمال</a></li>
+      <li><a href="about.html" data-slug="/about-the-company/">عن الشركة</a></li>
       <li><a href="contractors.html" data-slug="/للمقاولين/">للمقاولين</a></li>
     </ul>
     <div class="drawer__branches">
@@ -443,15 +445,30 @@
 
 <!-- ===== S9: عملاء ركبوا عندنا [HIDE-IF-EMPTY] ===== -->
 <section id="testimonials" class="section" data-section="testimonials" data-hide-if-empty>
-  <div class="container" data-component="testimonials">
-    <div class="slider__head">
+  <div class="container voices" data-component="testimonials">
+    <div class="voices__side">
       <div class="section__head" data-reveal><h2 class="section__title">عملاء ركبوا عندنا</h2></div>
-      <div class="slider__nav">
-        <button type="button" data-slider-prev aria-label="السابق"><svg aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
-        <button type="button" data-slider-next aria-label="التالي"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      </div>
+      <ol class="voices__list" role="tablist" aria-label="آراء العملاء" data-v-list data-repeater="testimonials"></ol>
     </div>
-    <ul class="quotes" data-slider-track tabindex="0" aria-label="آراء العملاء"></ul>
+    <figure class="voices__stage" data-reveal data-reveal-delay="1">
+      <svg class="voices__mark" viewBox="0 0 96 72" aria-hidden="true"><path d="M8 72V44C8 22 18 8 40 2l4 9C31 16 26 25 25 36h17v36H8Zm50 0V44c0-22 10-36 32-42l4 9c-13 5-18 14-19 25h17v36H58Z"/></svg>
+      <div class="voices__body" role="tabpanel" aria-live="polite" data-v-panel>
+        <blockquote class="voices__text"><p data-v-text></p></blockquote>
+        <figcaption class="voices__who">
+          <span class="voices__mono" aria-hidden="true" data-v-mono></span>
+          <span><b data-v-name></b><span class="voices__meta" data-v-meta></span></span>
+        </figcaption>
+      </div>
+      <div class="voices__ctrl">
+        <p class="voices__count num" aria-hidden="true"><b data-v-i>01</b> / <span data-v-n>04</span></p>
+        <div class="voices__bars" aria-hidden="true" data-v-bars></div>
+        <div class="slider__nav">
+          <button type="button" data-slider-prev aria-label="الرأي السابق"><svg aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+          <button type="button" data-slider-next aria-label="الرأي التالي"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <span class="voices__wave" aria-hidden="true"></span>
+    </figure>
   </div>
 </section>
 

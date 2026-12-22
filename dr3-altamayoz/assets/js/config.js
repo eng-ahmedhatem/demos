@@ -15,7 +15,12 @@ window.DR3_CONFIG = {
     faqWarranty: 'ملخص وثيقة الضمان',
     layerAsa: 'بتحمي اللون من البهتان من الشمس', layerCore: 'بتدي اللوح الصلابة',
     layerReinf: 'بتزود مقاومة الصدمات', layerInner: 'سطح ناعم من تحت ومقاوم للرطوبة',
-    audioLocation: 'المكان'
+    audioLocation: 'المكان',
+    projectsCount: 1200, foundedYear: 2010, taxId: '000-000-000', callbackTime: 'ساعتين',
+    otherServices: ['أسوار خرسانية جاهزة', 'تشطيب واجهات'],
+    faqShowroom: 'إجابة: هل في معرض في البساتين تقدر تشوف فيه الألواح؟',
+    exportRows: { countries: '[الدول اللي بنصدّر لها]', moq: '[الحد الأدنى]', incoterms: '[FOB / CIF]', payment: '[طرق الدفع]', leadTime: '[مدة التجهيز]' },
+    certificate: { name: '[اسم الاختبار]', issuer: '[الجهة]', product: '[المنتج]', date: '[التاريخ]', number: '[الرقم]' }
   },
 
   company: {
@@ -25,13 +30,32 @@ window.DR3_CONFIG = {
     whatsapp: { retail: '201002020182', b2b: '201002020182', export: '201002020182' },
     hours: null,
     branches: [
-      { key: 'oct', name: 'فرع 6 أكتوبر', role: 'الإدارة والمخزن', address: null, map: null },
-      { key: 'basatin', name: 'فرع البساتين', role: 'المعرض التجاري', address: null, map: null }
+      /* OPEN ADDR_OCT: the current site has 2 different addresses for 6 October — one correct value, matching Google Business Profile.
+         mapImage = static map picture (click opens mapUrl). whatsapp = branch number (null → retail). */
+      { key: 'oct', name: 'فرع 6 أكتوبر', role: 'الإدارة والمخزن', address: null, map: null, mapImage: null, mapUrl: null, whatsapp: null },
+      { key: 'basatin', name: 'فرع البساتين', role: 'الفرع التجاري', address: null, map: null, mapImage: null, mapUrl: null, whatsapp: null }
     ],
     social: [],                            /* [{name:'Facebook', url:''}] */
     replyTime: null, callbackTime: null, b2bQuoteTime: null, deliveryDays: null,
     catalogPdf: 'https://dr3-altamayoz.com/wp-content/uploads/2026/01/%D9%83%D8%AA%D8%A7%D9%84%D9%88%D8%AC-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AF%D8%B1%D8%B9-%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D8%B2-%D9%84%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%84%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%AA%D9%88%D8%B1%D9%8A%D8%AF%D8%A7%D8%AA.pdf'
   },
+
+  /* ===== v1.2 — عن الشركة / الاختبارات / التصدير. null or empty → the item hides (demo shows a flagged sample while showDemoMedia is true) ===== */
+  about: {
+    legalName: 'درع التميز للمقاولات والتوريدات', taxId: null, foundedYear: null,
+    story: [],                       /* OPEN COMPANY_STORY: 3 short paragraphs [البداية، ليه الأسقف، النهارده] */
+    projectsCount: null,             /* OPEN PROJECTS_COUNT */
+    otherServices: [],               /* OPEN: owner decision — e.g. ['أسوار خرسانية جاهزة', 'تشطيب واجهات'] */
+    heroImage: '', storyImage: '',   /* real photos only — no stock */
+    gallery: [],                     /* [{src:'', caption:'ألواح قرميد تركي متخزنة في مخزن 6 أكتوبر'}] max 6 */
+    freeConsultation: null,          /* OPEN: still free? */
+    showroomFaq: ''                  /* OPEN FAQ_SHOWROOM */
+  },
+  tests: {
+    videos: { impact: { url: '', poster: '', note: '' }, fire: { url: '', poster: '', note: '' } },
+    certificates: []                 /* [{name, issuer, product, date, number, pdf}] — never write a name that is not here */
+  },
+  export: { countries: [], moq: null, incoterms: '', payment: '', leadTime: '', image: '' },
 
   warranty: { years: null },
   claims: { colorClaim: null },            /* OPEN: لو مفيش ASA → null وخانة "ألوان ثابتة" تختفي (set hideColorTile: true) */
@@ -105,13 +129,19 @@ window.DR3_CONFIG = {
       { poster: 'https://images.pexels.com/photos/37623622/pexels-photo-37623622.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, video: null, type: null, gov: null, demo: true },
       { poster: 'https://images.pexels.com/photos/32050401/pexels-photo-32050401.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, video: null, type: null, gov: null, demo: true }
     ],
+    /* projects: cat = homes | factories | farms | pergolas. Modal fields: gallery[] (extra photos), productSlug (calculator preset), thickness, color, days (PROJECT_DAYS) */
     projects: [
-      { cat: 'homes', img: 'https://dr3-altamayoz.com/wp-content/uploads/2025/12/%D8%B3%D8%A7%D8%A8%D9%82%D8%A9-%D8%A7%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%B1%D9%85%D9%8A%D8%AF-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D9%83.webp', gov: null, area: null, product: 'قرميد بلاستيك', demo: true },
-      { cat: 'factories', img: 'https://dr3-altamayoz.com/wp-content/uploads/2025/12/%D8%B3%D8%A7%D8%A8%D9%82%D8%A9-%D8%A7%D8%B9%D9%85%D8%A7%D9%84-%D8%A8%D8%AF%D9%8A%D9%84-%D8%A7%D9%84%D8%B5%D8%A7%D8%AC.webp', gov: null, area: null, product: 'بديل صاج UPVC', demo: true },
-      { cat: 'pergolas', img: 'https://images.pexels.com/photos/28720913/pexels-photo-28720913.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, gov: null, area: null, product: 'قرميد بلاستيك', demo: true },
-      { cat: 'factories', img: 'https://images.pexels.com/photos/18275847/pexels-photo-18275847.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, gov: null, area: null, product: 'بديل صاج UPVC', demo: true },
-      { cat: 'homes', img: 'https://images.pexels.com/photos/31763541/pexels-photo-31763541.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, gov: null, area: null, product: 'قرميد بلاستيك', demo: true },
-      { cat: 'factories', img: 'https://images.pexels.com/photos/38340835/pexels-photo-38340835.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, gov: null, area: null, product: 'بديل صاج UPVC', demo: true }
+      { cat: 'homes', img: 'https://dr3-altamayoz.com/wp-content/uploads/2025/12/%D8%B3%D8%A7%D8%A8%D9%82%D8%A9-%D8%A7%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%B1%D9%85%D9%8A%D8%AF-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D9%83.webp', gov: null, area: null, product: 'قرميد بلاستيك', productSlug: 'tile-tr', thickness: null, color: null, days: null, gallery: [], demo: true },
+      { cat: 'factories', img: 'https://dr3-altamayoz.com/wp-content/uploads/2025/12/%D8%B3%D8%A7%D8%A8%D9%82%D8%A9-%D8%A7%D8%B9%D9%85%D8%A7%D9%84-%D8%A8%D8%AF%D9%8A%D9%84-%D8%A7%D9%84%D8%B5%D8%A7%D8%AC.webp', gov: null, area: null, product: 'بديل صاج UPVC', productSlug: 'upvc-kr', thickness: null, color: null, days: null, gallery: [], demo: true },
+      { cat: 'pergolas', img: 'https://images.pexels.com/photos/28720913/pexels-photo-28720913.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, gov: null, area: null, product: 'قرميد بلاستيك', productSlug: 'tile-eg', thickness: null, color: null, days: null, gallery: [], demo: true },
+      { cat: 'farms', img: 'https://images.pexels.com/photos/18275847/pexels-photo-18275847.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, gov: null, area: null, product: 'بديل صاج UPVC', productSlug: 'upvc-eg', thickness: null, color: null, days: null, gallery: [], demo: true },
+      { cat: 'homes', img: 'https://images.pexels.com/photos/31763541/pexels-photo-31763541.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, gov: null, area: null, product: 'قرميد بلاستيك', productSlug: 'tile-kr', thickness: null, color: null, days: null, gallery: [], demo: true },
+      { cat: 'factories', img: 'https://images.pexels.com/photos/38340835/pexels-photo-38340835.jpeg?auto=compress&cs=tinysrgb&w=1200', stock: true, gov: null, area: null, product: 'بديل صاج UPVC', productSlug: 'upvc-tr', thickness: null, color: null, days: null, gallery: [], demo: true }
+    ],
+    /* W2 empty state: the photos on the current projects page (6). Two URLs are known; add the other four from the live page. */
+    legacyProjectImages: [
+      'https://dr3-altamayoz.com/wp-content/uploads/2025/12/%D8%B3%D8%A7%D8%A8%D9%82%D8%A9-%D8%A7%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%B1%D9%85%D9%8A%D8%AF-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D9%83.webp',
+      'https://dr3-altamayoz.com/wp-content/uploads/2025/12/%D8%B3%D8%A7%D8%A8%D9%82%D8%A9-%D8%A7%D8%B9%D9%85%D8%A7%D9%84-%D8%A8%D8%AF%D9%8A%D9%84-%D8%A7%D9%84%D8%B5%D8%A7%D8%AC.webp'
     ],
     /* real testimonials from the current homepage (verbatim). Four more exist there but were read truncated — add them verbatim. */
     testimonials: [
@@ -135,6 +165,7 @@ window.DR3_CONFIG = {
     install: { src: 'https://images.pexels.com/photos/37704240/pexels-photo-37704240.jpeg?auto=compress&cs=tinysrgb&w=1600', page: 'https://www.pexels.com/photo/37704240/', alt: 'فنيين بيركبوا ألواح سقف' },
     cmpSheet: { src: 'https://images.pexels.com/photos/18289258/pexels-photo-18289258.jpeg?auto=compress&cs=tinysrgb&w=1200', page: 'https://www.pexels.com/photo/18289258/', alt: 'مخزن بسقف ألواح معرجة تحت سما زرقا' },
     cmpTile: { src: 'https://images.pexels.com/photos/19603110/pexels-photo-19603110.jpeg?auto=compress&cs=tinysrgb&w=1200', page: 'https://www.pexels.com/photo/19603110/', alt: 'سقف قرميد بلون طوبي في الشمس' },
+    export:  { src: 'https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&cs=tinysrgb&w=1600', page: 'https://www.pexels.com/photo/4483610/', alt: 'مخزن فيه بضاعة متغلفة على بالتات وجاهزة للشحن' },
     cta:     { src: 'https://images.pexels.com/photos/12319412/pexels-photo-12319412.jpeg?auto=compress&cs=tinysrgb&w=1600', page: 'https://www.pexels.com/photo/12319412/', alt: 'سقف ألواح معرجة في يوم ممطر' }
   },
 
