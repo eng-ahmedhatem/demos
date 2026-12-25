@@ -8,24 +8,29 @@ const track=(event,d={})=>window.dataLayer.push(Object.assign({event},d));
 
 /* Rooms (sample data) */
 const rooms=[
-  {n:'غرفة ديلوكس',img:'assets/img/room-a.webp',alt:'غرفة مشرقة بنوافذ واسعة',cat:'room',fam:false,area:32,bed:'سرير كينج',g:2,p:450},
-  {n:'جناح العرسان',img:'assets/img/room-b.webp',alt:'جناح بسرير كبير وإضاءة دافئة',cat:'suite',fam:false,area:48,bed:'سرير كينج',g:2,p:890},
-  {n:'غرفة عائلية',img:'assets/img/lounge.webp',alt:'غرفة عائلية بجلسة واسعة',cat:'room',fam:true,area:42,bed:'سريران',g:4,p:620},
-  {n:'جناح جونيور',img:'assets/img/lobby.webp',alt:'جناح بصالة جلوس منفصلة',cat:'suite',fam:true,area:60,bed:'كينج + أريكة',g:3,p:780}
+  {n:'ستاندرد كينج',s:'rooms-standard-king',img:'assets/img/room-a.webp',alt:'غرفة بسرير كينج',cat:'room',area:32,bed:'سرير كينج',v:'إطلالة على المدينة',p:390,f:1},
+  {n:'ستاندرد توين',s:'rooms-standard-twin',img:'assets/img/room-b.webp',alt:'غرفة بسريرين منفصلين',cat:'room',area:35,bed:'سريران منفصلان',v:'إطلالة على المدينة',p:410},
+  {n:'ديلوكس كينج',s:'rooms-deluxe',img:'assets/img/lounge.webp',alt:'غرفة واسعة بجلسة',cat:'room',area:46,bed:'سرير كينج',v:'إطلالة على المسبح',p:472,f:1},
+  {n:'سوبيريور',s:'rooms-superior',img:'assets/img/room-a.webp',alt:'غرفة سوبيريور',cat:'room',area:57,bed:'سرير كينج',v:'إطلالة على المدينة',p:513},
+  {n:'الغرفة التنفيذية',s:'rooms-executive',img:'assets/img/lounge.webp',alt:'صالة وغرفة نوم منفصلة',cat:'room',area:70,bed:'سرير كينج',v:'صالة وغرفة نوم منفصلة',p:595},
+  {n:'جناح جونيور',s:'rooms-junior-suite',img:'assets/img/lobby.webp',alt:'جناح بصالة جلوس منفصلة',cat:'suite',area:47,bed:'سرير كينج',v:'صالة وحمّامان',p:697,f:1},
+  {n:'WA كلوب',s:'rooms-wa-club',img:'assets/img/room-b.webp',alt:'جناح واسع بجلسة',cat:'suite',area:72,bed:'سرير كينج',v:'إطلالة على المدينة',p:738},
+  {n:'جناح WA',s:'rooms-wa-suite',img:'assets/img/room-b.webp',alt:'جناح بصالة وغرفة نوم منفصلة',cat:'suite',area:62,bed:'سرير كينج',v:'صالة وحمّامان',p:1025,f:1}
 ];
-const amen=[['snowflake','تكييف'],['tv','تلفزيون'],['briefcase','مكتب'],['vault','خزنة'],['mug-hot','أدوات شاي وقهوة']];
-if($('#rgrid'))$('#rgrid').innerHTML=rooms.map(r=>`
-  <article class="room" data-item data-cat="${r.cat}" data-fam="${r.fam}" data-acc="false">
+const amen=[['snowflake','تكييف'],['tv','تلفزيون'],['bottle-droplet','ميني بار'],['mug-hot','أدوات شاي وقهوة']];
+const rg=$('#rgrid'),rlist=rg&&rg.dataset.featured!==undefined?rooms.filter(r=>r.f):rooms;
+if(rg)rg.innerHTML=rlist.map(r=>`
+  <article class="room" data-item data-cat="${r.cat}" data-fam="false" data-acc="false">
     <div class="photo" data-alt="${r.alt}"><img src="${r.img}" alt="${r.alt}" width="1464" height="823" loading="lazy" decoding="async">
       <span class="rcat">${ic(r.cat==='suite'?'crown':'bed')} ${r.cat==='suite'?'جناح':'غرفة'}</span>
-      <span class="rprice"><small>تبدأ من</small><b class="num">${r.p}</b> <span>ر.س / الليلة</span></span>
+      <span class="rprice"><small>تبدأ من</small><b class="num">${r.p.toLocaleString("en")}</b> <span>ر.س / الليلة</span></span>
     </div>
     <div class="rbody">
       <h3>${r.n}</h3>
-      <div class="rspecs"><span><svg class="i" aria-hidden="true"><use href="#i-up-right-and-down-left-from-center"/></svg>${r.area} م²</span><span><svg class="i" aria-hidden="true"><use href="#i-bed"/></svg>${r.bed}</span><span><svg class="i" aria-hidden="true"><use href="#i-user-group"/></svg>حتى ${r.g} ضيوف</span></div>
+      <div class="rspecs"><span><svg class="i" aria-hidden="true"><use href="#i-up-right-and-down-left-from-center"/></svg>${r.area} م²</span><span><svg class="i" aria-hidden="true"><use href="#i-bed"/></svg>${r.bed}</span><span><svg class="i" aria-hidden="true"><use href="#i-mountain-city"/></svg>${r.v}</span></div>
       <div class="amen" aria-label="في الغرفة">${amen.map(a=>`<span title="${a[1]}">${ic(a[0])}<span class="sr-only">${a[1]}</span></span>`).join('')}</div>
-      <p class="tax">الأسعار شاملة الضريبة</p>
-      <div class="racts"><button type="button" class="btn btn-gold" data-book data-event="booking_open" data-room="${r.n}">احجز هذه الغرفة</button><a href="rooms-deluxe.html" class="btn btn-line" data-event="room_view">التفاصيل</a></div>
+      <p class="tax">سعر الحجز المباشر لليلة، قبل الضريبة</p>
+      <div class="racts"><button type="button" class="btn btn-gold" data-book data-event="booking_open" data-room="${r.n}">احجز هذه الغرفة</button><a href="${r.s}.html" class="btn btn-line" data-event="room_view">التفاصيل</a></div>
     </div>
   </article>`).join('');
 $$('.fbtn').forEach(b=>b.addEventListener('click',()=>{
@@ -68,66 +73,80 @@ dr.addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false);trap($('.pan
 let tt;const toast=m=>{if(!$('#toast'))return;$('#toast-m').textContent=m;$('#toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('show'),3200);};
 
 
-/* Booking bar (only on pages that have #book) */
-const form=$('#book'),ci=$('#ci'),co=$('#co'),err=$('#b-err');
+/* ===== Booking: bar + sheet → Swiftbook (no iframe, no results modal) ===== */
+const BK={
+  base:'https://www.swiftbook.io/inst/#home',
+  propertyId:'863NTILbAJ5I278LDdZuiA1oytzklQzdIUJxcBA6M4xX5MHcUwNzc=', // [OPEN] final PROPERTY_ID, one place only
+  maxRooms:4,
+  maxAdults:null,      // [OPEN] max adults per room (null = no cap until the client confirms)
+  maxChildren:null,    // [OPEN] max children per room
+  longStayNights:null  // [OPEN] nights that count as a long stay
+};
+const PAGE=(location.pathname.split('/').pop().replace(/\.html$/,'')||'index').replace(/^index$/,'home');
 const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10);};
 const today=new Date();today.setHours(0,0,0,0);
-let g=2;const gv=$('#g-v');
-const guestsText=()=>gv?gv.textContent:(g+' ضيوف');
-const fmt=v=>new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long'}).format(new Date(v+'T00:00'));
-let valid=()=>false;
-if(form){
-const gm=$('#g-m'),gp=$('#g-p');
-ci.min=iso(today);co.min=iso(new Date(today.getTime()+864e5));
-const rg=()=>{gv.textContent=g===1?'ضيف واحد':g+' ضيوف';gm.disabled=g<=1;gp.disabled=g>=8;};
-gm.addEventListener('click',()=>{g=Math.max(1,g-1);rg();});gp.addEventListener('click',()=>{g=Math.min(8,g+1);rg();});rg();
+const arRooms=n=>n===1?'غرفة واحدة':n===2?'غرفتان':n+' غرف';
+const arAdults=n=>n===1?'بالغ واحد':n===2?'بالغان':n<=10?n+' بالغين':n+' بالغًا';
+const arKids=n=>n===1?'طفل واحد':n===2?'طفلان':n<=10?n+' أطفال':n+' طفلًا';
 const dFmt=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{weekday:'short',day:'numeric',month:'long'});
-const show=()=>[[ci,'#ci-s'],[co,'#co-s']].forEach(([i,id])=>{const el=$(id);if(i.value){el.textContent=dFmt.format(new Date(i.value+'T00:00'));el.classList.remove('empty');}else{el.textContent='اختر التاريخ';el.classList.add('empty');}});
-valid=function(showErr){let m='';$('#f-in').classList.remove('bad');$('#f-out').classList.remove('bad');
-  if(!ci.value){m='اختر تاريخ الوصول.';$('#f-in').classList.add('bad');}
-  else if(ci.value<iso(today)){m='تاريخ الوصول لازم يكون اليوم أو بعده.';$('#f-in').classList.add('bad');}
-  else if(!co.value){m='اختر تاريخ المغادرة.';$('#f-out').classList.add('bad');}
-  else if(co.value<=ci.value){m='تاريخ المغادرة لازم يكون بعد تاريخ الوصول.';$('#f-out').classList.add('bad');}
-  if(showErr||err.textContent)err.textContent=m;return !m;}
-ci.addEventListener('change',()=>{if(ci.value){const n=new Date(ci.value+'T00:00');n.setDate(n.getDate()+1);co.min=iso(n);if(!co.value||co.value<=ci.value)co.value=iso(n);}show();valid(false);});
-co.addEventListener('change',()=>{show();valid(false);});
-[ci,co].forEach(i=>i.closest('.fld').addEventListener('click',e=>{if(e.target!==i){try{i.showPicker();}catch(_){i.focus();}}}));
-show();
-form.addEventListener('submit',e=>{e.preventDefault();if(!valid(true)){(ci.value?co:ci).focus();return;}
-  const n=Math.round((new Date(co.value)-new Date(ci.value))/864e5);
-  track('booking_search',{checkin:ci.value,checkout:co.value,guests:g,nights:n});open({n});});
-
+const mobileQ=matchMedia('(max-width:767px)');
+function initBooking(f){
+  const ci=$('[name=checkin]',f),co=$('[name=checkout]',f),err=$('.err',f),msg=$('.bk-msg',f);
+  const gbox=$('.fld-g',f),btn=$('.rg-btn',f),pop=$('.rg-pop',f),list=$('.rg-rooms',f),sum=$('.rg-sum',f),add=$('.rg-add',f);
+  let rs=[{a:2,c:0}];
+  ci.min=iso(today);ci.value=iso(today);
+  const plus1=v=>{const d=new Date(v+'T00:00');d.setDate(d.getDate()+1);return iso(d);};
+  co.min=plus1(ci.value);co.value=co.min;
+  const show=()=>[ci,co].forEach(i=>{const el=$('.shown',i.closest('.fld'));el.textContent=i.value?dFmt.format(new Date(i.value+'T00:00')):'اختر التاريخ';el.classList.toggle('empty',!i.value);});
+  const nights=()=>Math.round((new Date(co.value+'T00:00')-new Date(ci.value+'T00:00'))/864e5);
+  const tot=k=>rs.reduce((s,r)=>s+r[k],0);
+  const summary=()=>{let t=arRooms(rs.length)+'، '+arAdults(tot('a'));const c=tot('c');if(c)t+='، '+arKids(c);return t;};
+  const note=()=>{const long=BK.longStayNights&&ci.value&&co.value&&nights()>=BK.longStayNights;msg.hidden=!(rs.length>=BK.maxRooms||long);};
+  const row=(i,k,label,v,min,max)=>`<div class="rg-row"><span>${label}</span><div class="ctr"><button type="button" class="step" data-i="${i}" data-k="${k}" data-d="-1" aria-label="إنقاص ${label}، الغرفة ${i+1}"${v<=min?' disabled':''}>${ic('minus')}</button><output aria-live="polite">${v}</output><button type="button" class="step" data-i="${i}" data-k="${k}" data-d="1" aria-label="زيادة ${label}، الغرفة ${i+1}"${max!=null&&v>=max?' disabled':''}>${ic('plus')}</button></div></div>`;
+  const render=()=>{list.innerHTML=rs.map((r,i)=>`<fieldset class="rg-room"><legend><span>الغرفة ${i+1}</span>${rs.length>1?`<button type="button" class="rg-rm" data-rm="${i}">حذف</button>`:''}</legend>${row(i,'a','البالغون',r.a,1,BK.maxAdults)}${row(i,'c','الأطفال',r.c,0,BK.maxChildren)}</fieldset>`).join('');
+    sum.textContent=summary();add.disabled=rs.length>=BK.maxRooms;note();};
+  list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();
+    if(b.dataset.rm!==undefined){rs.splice(+b.dataset.rm,1);render();add.focus();return;}
+    const i=+b.dataset.i,k=b.dataset.k,d=+b.dataset.d,min=k==='a'?1:0,max=k==='a'?BK.maxAdults:BK.maxChildren;
+    let v=rs[i][k]+d;v=Math.max(min,v);if(max!=null)v=Math.min(max,v);rs[i][k]=v;render();
+    const same=$(`[data-i="${i}"][data-k="${k}"][data-d="${d}"]`,list);(same&&!same.disabled?same:$(`[data-i="${i}"][data-k="${k}"]:not([disabled])`,list))?.focus();});
+  add.addEventListener('click',()=>{if(rs.length<BK.maxRooms){rs.push({a:1,c:0});render();$$('.rg-room',list).pop()?.querySelector('button:not([disabled])')?.focus();}});
+  const openPop=()=>{if(mobileQ.matches&&pop.parentNode!==document.body)document.body.append(pop);pop.hidden=false;btn.setAttribute('aria-expanded','true');f.classList.add('rg-open');if(mobileQ.matches)document.body.classList.add('rg-lock');setTimeout(()=>$('button:not([disabled])',list)?.focus(),30);};
+  const closePop=(back=true)=>{if(pop.hidden)return;pop.hidden=true;if(pop.parentNode!==gbox)gbox.append(pop);btn.setAttribute('aria-expanded','false');f.classList.remove('rg-open');document.body.classList.remove('rg-lock');if(back)btn.focus();};
+  btn.addEventListener('click',e=>{e.stopPropagation();pop.hidden?openPop():closePop();});
+  gbox.addEventListener('click',e=>{if(e.target===gbox||e.target.closest('.lbl'))pop.hidden?openPop():closePop();});
+  $('.rg-x',pop).addEventListener('click',()=>closePop());$('.rg-done',pop).addEventListener('click',()=>closePop());
+  pop.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closePop();}else trap(pop,e);});
+  document.addEventListener('click',e=>{if(!pop.hidden&&e.target.isConnected&&!gbox.contains(e.target)&&!pop.contains(e.target))closePop(false);});
+  const valid=showErr=>{let m='',bad=null;[ci,co].forEach(i=>i.closest('.fld').classList.remove('bad'));
+    if(!ci.value){m='اختر تاريخ الوصول.';bad=ci;}
+    else if(ci.value<iso(today)){m='تاريخ الوصول يجب أن يكون اليوم أو بعده.';bad=ci;}
+    else if(!co.value){m='اختر تاريخ المغادرة.';bad=co;}
+    else if(co.value<=ci.value){m='تاريخ المغادرة يجب أن يكون بعد تاريخ الوصول.';bad=co;}
+    if(bad)bad.closest('.fld').classList.add('bad');if(showErr||err.textContent)err.textContent=m;return bad;};
+  ci.addEventListener('change',()=>{if(ci.value){co.min=plus1(ci.value);if(!co.value||co.value<=ci.value)co.value=co.min;}show();valid(false);note();});
+  co.addEventListener('change',()=>{show();valid(false);note();});
+  [ci,co].forEach(i=>i.closest('.fld').addEventListener('click',e=>{if(e.target!==i){try{i.showPicker();}catch(_){i.focus();}}}));
+  const go=e=>{e.preventDefault();const bad=valid(true);if(bad){bad.focus();return;}
+    let u=`${BK.base}?propertyId=${BK.propertyId}&JDRN=Y&checkIn=${ci.value}&checkOut=${co.value}&noofrooms=${rs.length}`;
+    rs.forEach((r,i)=>{u+=`&adult${i}=${r.a}&child${i}=${r.c}`;});
+    u+=`&utm_source=wa-hotels.com&utm_medium=booking_bar&utm_campaign=${encodeURIComponent(PAGE)}`;
+    track('booking_search',{checkin:ci.value,nights:nights(),rooms:rs.length,adults:tot('a'),children:tot('c'),page:PAGE});
+    location.href=u;};
+  f.addEventListener('submit',go);$('[data-go]',f).addEventListener('click',go);
+  show();render();
 }
+$$('form[data-booking]').forEach(initBooking);
 
-/* Modal */
+/* Booking sheet: opened by any [data-book] (header, bottom bar, room price box) */
 const md=$('#modal');
-function chip(name,t){const s=document.createElement('span');s.innerHTML=ic(name);s.append(t);return s;}
-let nights=0;
-function renderResults(){
-  const list=$('#results');const n=nights||1;
-  const order=[...rooms].sort((a,b)=>(b.n===room)-(a.n===room));
-  list.innerHTML=order.map(r=>`<article class="res${r.n===room?' sel':''}" data-n="${r.n}" data-p="${r.p}">
-    <img src="${r.img}" alt="" width="150" height="110" loading="lazy">
-    <div><h3>${r.n}${r.n===room?'<span class="tagb"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> اختيارك</span>':''}</h3>
-      <div class="meta"><span><svg class="i" aria-hidden="true"><use href="#i-up-right-and-down-left-from-center"/></svg>${r.area} م²</span><span><svg class="i" aria-hidden="true"><use href="#i-bed"/></svg>${r.bed}</span><span><svg class="i" aria-hidden="true"><use href="#i-user-group"/></svg>حتى ${r.g}</span><span><svg class="i" aria-hidden="true"><use href="#i-rotate-left"/></svg>إلغاء واضح قبل الدفع</span></div></div>
-    <div class="pr"><div><small>${nights?('لـ '+(n===1?'ليلة واحدة':n===2?'ليلتين':n+' ليالٍ')):'لليلة الواحدة'}</small><b><span class="num">${(r.p*n).toLocaleString('en-US')}</span> ر.س</b></div><button type="button" class="btn btn-line pick" aria-pressed="${r.n===room}">${r.n===room?'تم الاختيار':'اختيار'}</button></div>
-  </article>`).join('');
-  $$('.res .pick',list).forEach(b=>b.addEventListener('click',()=>{room=b.closest('.res').dataset.n;renderResults();updSum();track('booking_search',{room});}));
-  updSum();
-}
-function updSum(){const sb=$('#sumbar');const r=rooms.find(x=>x.n===room);if(!r){sb.hidden=true;return;}sb.hidden=false;const n=nights||1;$('#sum-v').textContent=(r.p*n).toLocaleString('en-US');$('#sum-d').textContent=r.n+' · '+(nights?(n===1?'ليلة واحدة':n===2?'ليلتان':n+' ليالٍ'):'لليلة الواحدة')+' · '+guestsText();}
-$('#sum-go')?.addEventListener('click',()=>toast('في النسخة الفعلية ينتقل الزائر لإتمام الحجز والدفع في Swiftbook'));
-function open(d){const c=$('#chips');c.innerHTML='';nights=d?d.n:0;
-  if(d){if(room)c.append(chip('bed',room));c.append(chip('calendar-o',fmt(ci.value)+' ← '+fmt(co.value)),chip('moon-o',d.n===1?'ليلة واحدة':d.n===2?'ليلتان':d.n+' ليالٍ'),chip('user-group',guestsText()));}
-  else{if(room)c.append(chip('bed',room));c.append(chip('circle-info','اختر التواريخ داخل محرك الحجز'));}
+function openSheet(room){if(!md)return;const r=$('.bk-room',md);if(r){r.hidden=!room;if(room)$('b',r).textContent=room;}
   last=document.activeElement;md.classList.add('open');md.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
-  renderResults();
-  setTimeout(()=>$('.sh-h button',md).focus(),60);track('booking_open');}
-const close=()=>{md.classList.remove('open');md.setAttribute('aria-hidden','true');document.body.style.overflow='';last&&last.focus();};
-$$('[data-close]',md).forEach(b=>b.addEventListener('click',close));
-md.addEventListener('keydown',e=>{if(e.key==='Escape')close();trap($('.sheet',md),e);});
-let room=null;
-$$('[data-book]').forEach(b=>b.addEventListener('click',()=>{room=b.dataset.room||null;if(dr.classList.contains('open'))drawer(false);if(form&&ci.value&&co.value&&valid(false))form.requestSubmit();else open(null);}));
+  setTimeout(()=>$('.sh-h button',md).focus(),60);track('booking_open',room?{room}:{});}
+const closeSheet=()=>{md.classList.remove('open');md.setAttribute('aria-hidden','true');document.body.style.overflow='';last&&last.focus();};
+if(md){$$('[data-close]',md).forEach(b=>b.addEventListener('click',closeSheet));
+  md.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();else if(!e.target.closest('.rg-pop'))trap($('.sheet',md),e);});}
+$$('[data-book]').forEach(b=>b.addEventListener('click',()=>{if(dr.classList.contains('open'))drawer(false);openSheet(b.dataset.room||null);}));
 
 /* Hero slider */
 if($('#slides')){
@@ -202,7 +221,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver
 }
 
 /* Tracking + stubs */
-document.addEventListener('click',e=>{const t=e.target.closest('[data-event]');if(t&&!t.matches('[data-book],#sum-go,[type=submit]'))track(t.dataset.event);});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-event]');if(t&&!t.matches('[data-book],[data-go],[type=submit]'))track(t.dataset.event);});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(a){e.preventDefault();toast('الصفحة الداخلية دي هتتبني في المرحلة الجاية');}});
 
 /* ===== Quote forms (weddings / meetings / catering): validation + redirect ===== */
@@ -245,11 +264,54 @@ $$('[data-component="room-gallery"]').forEach(g=>{const tr=$('.rgal__track',g),c
   $('[data-dir=prev]',g)?.addEventListener('click',()=>tr.scrollBy({left:tr.clientWidth,behavior:'smooth'}));
   tr.addEventListener('scroll',upd,{passive:true});upd();});
 /* ===== Thank-you message by type ===== */
-{const t=$('[data-ty]');if(t){const ty=new URLSearchParams(location.search).get('type');const map={wedding:'طلب عرض سعر الفرح',catering:'طلب الضيافة الخارجية',meeting:'طلب الاجتماع أو الفعالية'};if(map[ty])t.textContent=map[ty];}}
+{const t=$('[data-ty]');if(t){const ty=new URLSearchParams(location.search).get('type');const map={wedding:'طلب عرض سعر الفرح',catering:'طلب الضيافة الخارجية',meeting:'طلب الاجتماع أو الفعالية','booking-request':'طلب الحجز'};if(map[ty])t.textContent=map[ty];
+  const rb=$('[data-ty-ref]');if(rb&&ty==='booking-request'){const ref=(new URLSearchParams(location.search).get('ref')||'').replace(/[^A-Z0-9-]/gi,'').slice(0,20);if(ref){$('b',rb).textContent=ref;rb.hidden=false;}}}}
 
 
 /* Event pages: header + bottom bar CTA becomes quote request */
 if(document.body.dataset.cta==='quote'&&$('#quote')){
   $$('.hbook,.bk').forEach(b=>{const a=document.createElement('a');a.href='#quote';a.className=b.className;a.dataset.event='quote_open';a.innerHTML=ic('file-lines')+' '+(b.classList.contains('bk')||b.textContent.trim()==='احجز'?'عرض سعر':'اطلب عرض سعر');b.replaceWith(a);});
 }
+
+/* ===== Gallery filter ===== */
+$$('[data-component="gallery-filter"]').forEach(w=>{const bs=$$('[data-gf]',w),it=$$('.gal__item',w);bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));it.forEach(i=>i.hidden=b.dataset.gf!=='all'&&i.dataset.cat!==b.dataset.gf);}));});
+
+/* ===== Booking request form (long stays, packages, groups) ===== */
+$$('form[data-component="booking-request"]').forEach(f=>{
+  const q=new URLSearchParams(location.search),T=['long-stay','honeymoon','group','other'];
+  const typ=q.get('type');if(T.includes(typ)){const r=$(`input[name="br-type"][value="${typ}"]`,f);if(r)r.checked=true;}
+  const $f=id=>$('#'+id,f),ci=$f('br-in'),co=$f('br-out');
+  ci.min=iso(today);co.min=iso(new Date(today.getTime()+864e5));
+  ci.addEventListener('change',()=>{if(ci.value){const d=new Date(ci.value+'T00:00');d.setDate(d.getDate()+1);co.min=iso(d);}});
+  const rules={
+    'br-type':()=>$('input[name="br-type"]:checked',f)?'':'اختر نوع الطلب.',
+    'br-name':()=>$f('br-name').value.trim().length>=2?'':'اكتب اسمك من فضلك.',
+    'br-phone':()=>{const v=$f('br-phone').value.replace(/[\s-]/g,'');return /^05\d{8}$/.test(v)||/^\+\d{8,15}$/.test(v)?'':'رقم الجوال غير صحيح.';},
+    'br-email':()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($f('br-email').value.trim())?'':'البريد الإلكتروني غير صحيح.',
+    'br-in':()=>!ci.value?'اختر تاريخ الوصول.':ci.value<iso(today)?'تاريخ الوصول يجب أن يكون اليوم أو بعده.':'',
+    'br-out':()=>!co.value?'اختر تاريخ المغادرة.':(ci.value&&co.value<=ci.value)?'تاريخ المغادرة يجب أن يكون بعد تاريخ الوصول.':'',
+    'br-rooms':()=>+$f('br-rooms').value>=1?'':'اكتب عدد الغرف.',
+    'br-guests':()=>+$f('br-guests').value>=1?'':'اكتب عدد الضيوف.'};
+  const touched=new Set();
+  const check=id=>{const m=rules[id]();const e=$('#'+id+'-e',f);$('span',e).textContent=m;e.hidden=!m;
+    const el=id==='br-type'?$f('br-type'):$f(id);el.setAttribute('aria-invalid',m?'true':'false');return !m;};
+  Object.keys(rules).forEach(id=>{const el=id==='br-type'?$f('br-type'):$f(id);
+    el.addEventListener(id==='br-type'?'change':'input',()=>{touched.add(id);check(id);if(id==='br-in'&&touched.has('br-out'))check('br-out');});
+    if(id!=='br-type')el.addEventListener('blur',()=>{if(el.value)touched.add(id);if(touched.has(id))check(id);});});
+  const btn=$('.br-submit',f),fail=$('.br-fail',f);
+  const busy=b=>{btn.disabled=b;btn.classList.toggle('is-busy',b);btn.setAttribute('aria-busy',b);};
+  const makeRef=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let x='';for(let i=0;i<4;i++)x+=a[Math.floor(Math.random()*a.length)];return `WA-${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${x}`;};
+  f.addEventListener('submit',async e=>{e.preventDefault();fail.hidden=true;
+    const ids=Object.keys(rules);ids.forEach(id=>touched.add(id));const bad=ids.filter(id=>!check(id));
+    if(bad.length){const el=bad[0]==='br-type'?$('input[name="br-type"]',f):$f(bad[0]);el.focus();return;}
+    if($f('br-website').value){return;} /* honeypot: bots fill it, people never see it */
+    const type=$('input[name="br-type"]:checked',f).value;busy(true);
+    try{let ref;
+      if(f.dataset.endpoint){ /* backend creates WA-YYMMDD-XXXX, stores the request, emails reception and guest */
+        const r=await fetch(f.dataset.endpoint,{method:'POST',body:new FormData(f)});if(!r.ok)throw 0;ref=(await r.json()).ref;}
+      else{await new Promise(r=>setTimeout(r,900));ref=makeRef();} /* prototype only */
+      track('booking_request_submit',{type});
+      location.href=`thank-you.html?type=booking-request&ref=${encodeURIComponent(ref)}`;
+    }catch(_){busy(false);fail.hidden=false;}});
+});
 })();
