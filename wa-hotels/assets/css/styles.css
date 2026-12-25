@@ -941,3 +941,4 @@ body.rg-lock .bbar{visibility:hidden}
 .ph--fill{align-content:center;justify-items:center}
 .ph--fill>span{display:grid;justify-items:center;gap:.35rem}
 .ab-hero .ph--fill{align-content:start;padding-top:7.5rem}
+.tlink--on .i{width:1em;height:1em;font-size:.9rem;position:static;transform:none}
