@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style Guide</title>
+  <meta name="description" content="[وصف الصفحة من ملف التخطيط]">
+  <meta name="theme-color" content="#3d3d3d">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .sg { display: grid; gap: var(--space-8); padding-block: var(--space-8); }
+    .sg > section { display: grid; gap: var(--space-5); justify-items: start; }
+    .sg > section > * { inline-size: 100%; }
+    .sg .media { max-inline-size: 30rem; }
+    .sg-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+    .sg-list { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+    .sg-chip { display: block; block-size: 6rem; border: 1px solid var(--color-line); border-radius: var(--radius-2); }
+    .sg-chip--primary { background: var(--color-primary); }
+    .sg-chip--secondary { background: var(--color-secondary); }
+    .sg-chip--accent { background: var(--color-accent); }
+    .sg-chip--bg { background: var(--color-bg); }
+    .sg-chip--surface { background: var(--color-surface); }
+    .sg-chip--text { background: var(--color-text); }
+    .sg-chip--muted { background: var(--color-muted); }
+    .sg-chip--line { background: var(--color-line); }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+    <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></symbol>
+    <symbol id="icon-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-4 4 3 4-5 5 5"/></symbol>
+  </svg>
+  <main class="container sg">
+<h1 data-field="title">نظام التصميم</h1>
+<section><h2 data-field="title">الألوان</h2><ul class="sg-list" data-repeater="sg-list"><li class="sg-swatch" data-field="text" data-item><span class="sg-chip sg-chip--primary"></span><b dir="ltr">--color-primary</b></li><li class="sg-swatch" data-field="text" data-item><span class="sg-chip sg-chip--secondary"></span><b dir="ltr">--color-secondary</b></li><li class="sg-swatch" data-field="text" data-item><span class="sg-chip sg-chip--accent"></span><b dir="ltr">--color-accent</b></li><li class="sg-swatch" data-field="text" data-item><span class="sg-chip sg-chip--bg"></span><b dir="ltr">--color-bg</b></li><li class="sg-swatch" data-field="text" data-item><span class="sg-chip sg-chip--surface"></span><b dir="ltr">--color-surface</b></li><li class="sg-swatch" data-field="text" data-item><span class="sg-chip sg-chip--text"></span><b dir="ltr">--color-text</b></li><li class="sg-swatch" data-field="text" data-item><span class="sg-chip sg-chip--muted"></span><b dir="ltr">--color-muted</b></li><li class="sg-swatch" data-field="text" data-item><span class="sg-chip sg-chip--line"></span><b dir="ltr">--color-line</b></li></ul></section>
+<section><h2 data-field="title">الخطوط والأحجام</h2><h1 data-field="title">عنوان أول ١٢٣</h1><h2 data-field="title">عنوان ثاني</h2><h3 data-field="title">عنوان ثالث</h3><p data-field="text">نص القراءة الأساسي، بطول سطر مريح وارتفاع سطر مناسب للعربي، ومعاه <bdi>Latin text</bdi> ورقم <span class="num" dir="ltr">0100 000 0000</span>.</p></section>
+<section><h2 data-field="title">الأزرار</h2><div class="sg-row"><a class="btn btn--primary" data-field="button" href="index.html">أساسي</a><a class="btn btn--ghost" data-field="button" href="index.html">ثانوي</a><button class="btn btn--primary" data-field="button" disabled="">معطّل</button><button class="btn btn--primary" data-field="button" data-loading="">جاري الإرسال</button></div></section>
+<section><h2 data-field="title">الحقول</h2><div class="sg-list">
+<div class="field"><label class="field__label" for="a">عادي</label><input class="field__input" id="a" name="a" type="text"/></div>
+<div class="field"><label class="field__label" for="b">خطأ</label><input aria-invalid="true" class="field__input" id="b" name="b" type="text"/><p class="field__error" data-field="text"><svg aria-hidden="true" height="18" width="18"><use href="#icon-alert"></use></svg>اكتب اسمك</p></div>
+</div></section>
+<section><h2 data-field="title">إطار الصورة قبل وصولها</h2><div class="media media--empty"><svg aria-hidden="true" height="28" width="28"><use href="#icon-image"></use></svg><p data-field="text">وصف الصورة المطلوبة</p></div></section>
+</main>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
