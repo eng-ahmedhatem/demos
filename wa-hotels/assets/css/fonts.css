@@ -8,3 +8,6 @@
 @font-face{font-family:'WA Sans';font-style:normal;font-display:swap;font-weight:400;src:url('../fonts/avenir-roman.woff2') format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+20AC,U+2122}
 @font-face{font-family:'WA Sans';font-style:normal;font-display:swap;font-weight:500 600;src:url('../fonts/avenir-medium.woff2') format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+20AC,U+2122}
 @font-face{font-family:'WA Sans';font-style:normal;font-display:swap;font-weight:700 900;src:url('../fonts/avenir-heavy.woff2') format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+20AC,U+2122}
+/* Logo wordmark (client request): The Seasons. Fontspring DEMO files: buy a web licence before launch. */
+@font-face{font-family:'The Seasons';font-style:normal;font-display:swap;font-weight:400;src:url('../fonts/the-seasons-regular.woff2') format('woff2')}
+@font-face{font-family:'The Seasons';font-style:normal;font-display:swap;font-weight:700;src:url('../fonts/the-seasons-bold.woff2') format('woff2')}

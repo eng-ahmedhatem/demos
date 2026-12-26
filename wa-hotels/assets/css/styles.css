@@ -1082,3 +1082,67 @@ a.fc:hover b{color:var(--champ)}
 [dir="ltr"] .icon--directional{transform:scaleX(-1)}
 /* avoid two booking CTAs back to back */
 body:has(main .final) .f-cta{display:none}
+
+/* ===== NOTICE (all info messages) =====
+   Developer: data-visible="false" hides a notice (Elementor switch). */
+.notice{display:flex;align-items:center;gap:.85rem;width:fit-content;max-width:min(100%,46rem);margin:1.75rem auto 0;padding:.85rem 1.4rem .85rem 1rem;border-radius:18px;background:linear-gradient(135deg,#FBF6EA 0%,#F6EEDB 100%);border:1px solid rgba(210,159,34,.28);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 8px 24px -18px rgba(126,92,14,.45);color:var(--ink);font-size:.95rem;line-height:1.75;text-align:start;white-space:normal;box-sizing:border-box}
+.notice__i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--white);border:1px solid rgba(210,159,34,.35);color:var(--gold-ink)}
+.notice__i .i{width:15px;height:15px;margin:0;color:inherit}
+.notice__t{min-width:0}
+.notice__t b,.notice__t .num{font-weight:600;color:var(--gold-ink)}
+.notice__t s{color:var(--ink-2)}
+.notice a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(210,159,34,.7);text-underline-offset:.3em}
+.notice[data-visible="false"]{display:none!important}
+.blk--night .notice,.on-photo .notice,.sec--night .notice{background:rgba(255,255,255,.06);border-color:rgba(227,189,94,.3);color:var(--ink-n);box-shadow:none}
+.blk--night .notice__i,.on-photo .notice__i,.sec--night .notice__i{background:transparent;color:var(--champ);border-color:rgba(227,189,94,.4)}
+.blk--night .notice__t b,.sec--night .notice__t b{color:var(--champ)}
+.blk--night .notice a,.sec--night .notice a{color:var(--ink-n)}
+@media (max-width:640px){.notice{width:100%;align-items:flex-start;padding:.85rem 1rem;font-size:.92rem}.notice__i{width:30px;height:30px}}
+.direct-note,.rates-note,#compare .note-line,.br-note{font-size:.95rem}
+.br-note{margin-inline:auto;text-align:start;color:var(--ink)}
+.wa-note{text-align:center}
+.empty-note{justify-content:center;text-align:center}
+.notice{flex-wrap:nowrap}
+/* logo English name: The Seasons (client request) */
+.logo .ltxt small{font:400 .86rem/1 var(--font-logo);word-spacing:.15em;margin-top:7px;color:var(--gold-ink)}
+.giant{font-family:var(--font-logo);font-weight:400}
+
+/* ===== AWAIT: content the client still has to send =====
+   Shows the final layout with skeleton lines + one label. Developer: replace the whole .await with the real field. */
+.await{display:grid;gap:.7rem;width:100%;max-width:38rem;font-style:normal}
+.await__tag{display:inline-flex;align-items:center;gap:.45rem;width:fit-content;padding:.3rem .75rem .3rem .65rem;border-radius:999px;background:#FBF3DF;border:1px dashed rgba(210,159,34,.6);color:var(--gold-ink);font:500 .8rem/1.5 var(--f-body);white-space:normal}
+.await__tag .i{width:12px;height:12px;flex:none}
+.await__what{font-size:.82rem;color:var(--ink-2);line-height:1.5}
+.await__sk{display:grid;gap:.6rem}
+.await__sk i{display:block;height:.62rem;width:var(--w,100%);border-radius:999px;background:linear-gradient(90deg,#EDE5D6 0%,#F6F0E4 50%,#EDE5D6 100%);background-size:200% 100%;animation:skw 2.4s ease-in-out infinite}
+@keyframes skw{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.await__sk i{animation:none}}
+/* on dark */
+.blk--night .await__tag,.tier--diamond .await__tag,.ph .await__tag,.on-photo .await__tag,.certs .await__tag{background:rgba(227,189,94,.1);border-color:rgba(227,189,94,.45);color:var(--champ)}
+.blk--night .await__sk i,.tier--diamond .await__sk i,.chair .await__sk i{background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.16),rgba(255,255,255,.08));background-size:200% 100%}
+.blk--night .await__what,.tier--diamond .await__what{color:var(--ink-n2)}
+.ph .await__tag{margin-top:.6rem}
+/* list skeletons (packages) */
+.tier__list .await-li{display:block;margin-bottom:.4rem}
+.tier__list .sk-li{display:flex;align-items:center;gap:.6rem}
+.tier__list .sk-li .await__sk{flex:1}
+.tier__list .sk-li .i{opacity:.45}
+.faq .ans .await{padding-block:.25rem}
+blockquote .await,.chair-q .await{max-width:none}
+/* inline field slot (short values) */
+.pending{display:inline-flex;align-items:center;gap:.4em;padding:.05em .6em .05em .5em;border-radius:8px;background:rgba(210,159,34,.1);border:1px dashed rgba(210,159,34,.55);color:var(--gold-ink);text-decoration:none;font:500 max(.82em,12px)/1.6 var(--f-body);cursor:help;vertical-align:middle}
+.pending::before{content:"";flex:none;width:.85em;height:.85em;border-radius:0;opacity:1;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 0a256 256 0 1 1 0 512A256 256 0 1 1 256 0zm-24 120v136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2V120c0-13.3-10.7-24-24-24s-24 10.7-24 24z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 0a256 256 0 1 1 0 512A256 256 0 1 1 256 0zm-24 120v136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2V120c0-13.3-10.7-24-24-24s-24 10.7-24 24z'/%3E%3C/svg%3E") center/contain no-repeat}
+.blk--night .pending,.tier--diamond .pending,.foot .pending,.ph .pending,.offer .pending,.pattern .pending,.certs .pending,.ty .pending,.site-footer .pending{background:rgba(227,189,94,.1);border-color:rgba(227,189,94,.45);color:var(--champ)}
+.notice .pending{background:transparent;border:0;padding:0;font-weight:600}
+/* steps: always fill the row */
+@media (min-width:900px){.steps{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}}
+/* honeymoon terms */
+.terms{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.term{position:relative;display:grid;gap:.9rem;align-content:start;padding:1.6rem 1.5rem 1.7rem;border-radius:22px;background:var(--white);border:1px solid var(--line);overflow:hidden}
+.term::after{content:"";position:absolute;inset-block-start:0;inset-inline:1.5rem;height:2px;background:linear-gradient(90deg,transparent,var(--primary),transparent);opacity:.7}
+.term__i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--night);color:var(--champ)}
+.term__i .i{width:18px;height:18px}
+.term__t{margin:0;font:500 1.2rem/1.4 var(--f-display)}
+.term .await{max-width:none}
+#hm-terms + #how{padding-top:0}
+.tier__price .pending,.hall__cap .pending{font-size:.9rem;font-weight:500}
