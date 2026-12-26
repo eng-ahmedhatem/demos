@@ -2,7 +2,7 @@
 :root{
   --color-primary:#D29F22;--color-secondary:#231F20;--color-text:#231F20;--color-accent:#E6C57A;
   --color-on-primary:#231F20;--color-bg:#FAF9F7;--color-surface:#F6F1E6;--color-muted:#6B6466;--color-line:#E7E1D6;--color-error:#B3402A;--color-success:#2F6B4A;
-  --font-display:'Alexandria Variable','Alexandria',system-ui,sans-serif;--font-body:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  --font-display:'WA Sans',system-ui,sans-serif;--font-body:'WA Sans',system-ui,sans-serif;
 
   --night:#231F20;--night-deep:#1A1718;--surface-night:#2F2A2B;
   --day:#F6F1E6;--paper:#FAF9F7;--white:#FFFFFF;--cream:#F6ECD3;

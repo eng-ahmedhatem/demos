@@ -49,14 +49,21 @@ $$('.photo img').forEach(i=>i.addEventListener('error',()=>{i.remove();i.closest
 const hdr=$('#hdr');const onS=()=>hdr.classList.toggle('shrink',scrollY>40);const sp=$('#sprog');const max=document.documentElement.scrollHeight-innerHeight;if(sp)sp.style.transform=`scaleX(${max>0?scrollY/max:0})`;$('#totop')?.classList.toggle('show',scrollY>innerHeight);
 addEventListener('scroll',onS,{passive:true});onS();
 
-/* Dropdown */
-const ddb=$('#dd-btn'),ddm=$('#dd-menu');
-const dd=o=>{ddb.setAttribute('aria-expanded',o);ddm.classList.toggle('open',o);};
-ddb.addEventListener('click',e=>{e.stopPropagation();dd(ddb.getAttribute('aria-expanded')!=='true');});
-ddb.parentElement.addEventListener('mouseenter',()=>matchMedia('(hover:hover)').matches&&dd(true));
-ddb.parentElement.addEventListener('mouseleave',()=>matchMedia('(hover:hover)').matches&&dd(false));
-document.addEventListener('click',()=>dd(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ddb.getAttribute('aria-expanded')==='true'){dd(false);ddb.focus();}});
+/* Dropdowns (header) */
+const dds=$$('.nav .dd');
+const ddSet=(d,o)=>{const b=$('.dd-btn',d),m=$('.dd-menu',d);b.setAttribute('aria-expanded',o);m.classList.toggle('open',o);};
+const ddAll=(except)=>dds.forEach(d=>{if(d!==except)ddSet(d,false);});
+dds.forEach(d=>{const b=$('.dd-btn',d);let t;
+  b.addEventListener('click',e=>{e.stopPropagation();const o=b.getAttribute('aria-expanded')!=='true';ddAll(d);ddSet(d,o);});
+  d.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches){clearTimeout(t);ddAll(d);ddSet(d,true);}});
+  d.addEventListener('mouseleave',()=>{if(matchMedia('(hover:hover)').matches)t=setTimeout(()=>ddSet(d,false),160);});
+  d.addEventListener('focusout',e=>{if(!d.contains(e.relatedTarget))ddSet(d,false);});});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav .dd'))ddAll();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=dds.find(d=>$('.dd-btn',d).getAttribute('aria-expanded')==='true');if(o){ddSet(o,false);$('.dd-btn',o).focus();}}});
+/* Current page in nav, drawer and footer */
+{const here=(location.pathname.split('/').pop()||'index.html');
+  $$('.nav a[href], #drawer nav a[href], .fcols a[href]').forEach(a=>{const h=a.getAttribute('href');if(h===here){a.setAttribute('aria-current','page');a.classList.add('cur');const dd=a.closest('.dd');if(dd)$('.dd-btn',dd).classList.add('cur');const det=a.closest('#drawer details');if(det)det.open=true;}});
+  if(/^rooms/.test(here)){const rb=$('.dd--rooms .dd-btn');if(rb)rb.classList.add('cur');}}
 
 /* Focus trap */
 let last=null;
@@ -315,3 +322,6 @@ $$('form[data-component="booking-request"]').forEach(f=>{
     }catch(_){busy(false);fail.hidden=false;}});
 });
 })();
+
+/* footer: back to top */
+document.querySelectorAll('[data-totop]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const r=matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});const t=document.querySelector('a,button');t&&t.focus({preventScroll:true});}));
