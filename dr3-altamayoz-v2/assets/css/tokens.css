@@ -1,0 +1,64 @@
+/* درع التميز — tokens from the client's logo: the logo's gold on its deep navy.
+   Breakpoints (Elementor defaults): 768 / 1024 / 1440. Mobile first. */
+:root {
+  /* color roles: the developer links the first four to Elementor's global colors */
+  --color-primary: #04264a;         /* navy from the logo background */
+  --color-secondary: #0b3a6b;       /* lighter navy for layers and hovers */
+  --color-text: #0c1e33;            /* deep navy ink, never black */
+  --color-accent: #f2b705;          /* logo gold: actions only */
+  --color-on-primary: #ffffff;
+  --color-on-accent: #04264a;
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-2: #e9eef4;       /* navy-tinted panel */
+  --color-muted: #4a5a6c;           /* navy-tinted neutral */
+  --color-line: #d5dde7;
+  --color-error: #b3261e;
+  --color-success: #1d6b45;
+
+  --color-navy-deep: #021a33;       /* darkest band, top bar, footer */
+  --color-gold-deep: #8a6400;       /* gold text on light backgrounds (AA) */
+  --color-gold-soft: #ffe38a;
+  --color-on-navy-2: #b9c8d9;       /* secondary text on navy (AA) */
+  --color-gold-tint: #fff8e0;
+  --color-accent-hover: #ffc61a;
+  --color-on-dark-soft: #dfe7f0;
+  --color-navy-glow: #0c3f75;
+  --color-wa: #25d366;
+  --color-wa-hover: #3be07a;
+  --color-on-wa: #052e16;
+
+  --font-display: "Beiruti", "Segoe UI", sans-serif;
+  --font-body: "Beiruti", "Segoe UI", sans-serif;
+  --font-latin: "Beiruti", "Segoe UI", sans-serif;
+
+  /* fluid type, 375 to 1440 — one family (Beiruti), 17px is the smallest size anywhere */
+  --step--1: 1.0625rem;
+  --step-0: 1.125rem;
+  --step-lead: clamp(1.1875rem, 1.15rem + 0.2vw, 1.3125rem);
+  --step-1: clamp(1.25rem, 1.18rem + 0.3vw, 1.4375rem);
+  --step-2: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --step-3: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --step-4: clamp(2.4rem, 1.7rem + 3vw, 4rem);
+  --step-5: clamp(2.6rem, 1.75rem + 3.4vw, 4.75rem);
+  --fw-display: 900;
+  --fw-heading: 800;
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.5rem;  --space-6: 2rem;   --space-7: 3rem;    --space-8: 4rem;
+  --space-9: 6rem;    --space-10: 8rem;
+  --section-y: clamp(4rem, 2.6rem + 6vw, 8.5rem);
+  --gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem);
+  --container: 80rem;
+  --header-h: 7.25rem;               /* top bar + header row */
+
+  --radius-1: 10px;
+  --radius-2: 18px;
+  --radius-3: 24px;
+  --shadow-1: 0 1px 2px rgb(4 38 74 / 0.06), 0 10px 28px rgb(4 38 74 / 0.08);
+  --shadow-2: 0 2px 6px rgb(2 26 51 / 0.12), 0 28px 60px rgb(2 26 51 / 0.22);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-ui: 200ms;
+  --dur-enter: 700ms;
+}
