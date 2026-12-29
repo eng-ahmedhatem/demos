@@ -9,7 +9,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/beiruti-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/hero-poster.webp" as="image">
+  <link rel="preload" href="assets/img/hero-poster-v2.webp" as="image">
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
@@ -130,7 +130,7 @@
     <section id="hero" class="hero" data-section="hero">
       <div class="hero__sticky">
         <div class="scene" data-component="scene-roof">
-          <img class="scene__poster" data-field="image" src="assets/img/hero-poster.webp" width="1600" height="880" alt="مجسم هنجر بهيكل حديد وسقف ألواح بديل صاج مموجة تحت المطر" fetchpriority="high">
+          <img class="scene__poster" data-field="image" src="assets/img/hero-poster-v2.webp" width="1600" height="880" alt="مجسم هنجر بهيكل حديد وسقف ألواح بديل صاج مموجة تحت المطر" fetchpriority="high">
         </div>
         <div class="hero__shade" aria-hidden="true"></div>
         <div class="container hero__layout">
@@ -139,8 +139,8 @@
             <h1 class="hero__title" data-field="title">احسب <em>سقفك</em> قبل ما تتصل</h1>
             <p class="hero__lead" data-field="text">اختار نوع السقف واكتب مقاساته، وهتعرف عدد الألواح والإكسسوارات والتكلفة التقريبية في دقيقة. وبعدها تبعت الحسبة لنا على واتساب بضغطة.</p>
             <div class="hero__actions">
-              <a class="btn btn--primary btn--lg" href="#calc" data-field="button" data-event="hero_cta">احسب سقفك الآن<svg class="icon--directional" width="20" height="20" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
-              <a class="btn btn--wa btn--lg" href="https://wa.me/201002020182?text=السلام عليكم، محتاج استفسار عن سقف لبيتي" target="_blank" rel="noopener" data-field="button" data-event="whatsapp_click"><svg width="20" height="20" aria-hidden="true"><use href="#icon-whatsapp"/></svg>كلمنا واتساب</a>
+              <a class="btn btn--primary hero-btn hero-btn--calc" href="#calc" data-field="button" data-event="hero_cta">احسب سقفك الآن<span class="hero-btn__dot" aria-hidden="true"><svg class="icon--directional" width="20" height="20"><use href="#icon-arrow"/></svg></span></a>
+              <a class="btn hero-btn hero-btn--work" href="#projects" data-field="button" data-event="hero_projects"><span class="hero-btn__thumbs" aria-hidden="true"><img src="assets/img/real-hangar.webp" width="881" height="829" alt=""><img src="assets/img/real-tile-roof.webp" width="384" height="400" alt=""><img src="assets/img/real-blue-roof.webp" width="881" height="829" alt=""></span>سابقة الأعمال</a>
             </div>
           </div>
           <div class="hero__panel">
@@ -184,7 +184,7 @@
     </section>
 
     <!-- ===== S2: What are you covering ===== -->
-    <section id="cover" class="cover section" data-section="cover">
+    <section id="cover" class="cover section on-navy is-deep" data-section="cover">
       <div class="container">
         <div class="head head--split">
           <h2 class="head__title" data-field="title">بتغطي إيه؟</h2>
@@ -218,37 +218,8 @@
       </div>
     </section>
 
-    <!-- ===== S3 (new): Before / after ===== -->
-    <section id="before-after" class="ba section" data-section="before-after">
-      <div class="container">
-        <div class="head head--center">
-          <h2 class="head__title" data-field="title">نفس السقف… قبل وبعد</h2>
-          <p class="head__text" data-field="text">اسحب الخط يمين وشمال وشوف الفرق.</p>
-        </div>
-        <div class="ba__tabs seg seg--light" role="tablist" aria-label="اختار المشروع" data-repeater="ba-pairs-tabs">
-          <button class="seg__btn" type="button" role="tab" aria-selected="true" data-item data-ba-tab="0" data-field="title" data-event="before_after_tab">مخزن بسقف صاج</button>
-          <button class="seg__btn" type="button" role="tab" aria-selected="false" data-item data-ba-tab="1" data-field="title" data-event="before_after_tab">فيلا بسقف قرميد</button>
-        </div>
-        <div class="ba__frame" data-component="before-after" data-reveal>
-          <div class="ba__pair" data-ba-pair="0">
-            <img class="ba__img ba__img--after" src="assets/img/roof-new-metal.webp" width="1600" height="1068" alt="بعد: سقف ألواح جديدة نضيفة" loading="lazy" data-field="image">
-            <div class="ba__clip"><img class="ba__img" src="assets/img/roof-rust-barn.webp" width="1400" height="928" alt="قبل: سقف صاج قديم مصدي ومكسور" loading="lazy" data-field="image"></div>
-          </div>
-          <div class="ba__pair" data-ba-pair="1" hidden>
-            <img class="ba__img ba__img--after" src="assets/img/tile-red.webp" width="1400" height="934" alt="بعد: سقف قرميد جديد لونه ثابت" loading="lazy" data-field="image">
-            <div class="ba__clip"><img class="ba__img" src="assets/img/tile-old.webp" width="1400" height="934" alt="قبل: سقف قرميد قديم باهت ومتآكل" loading="lazy" data-field="image"></div>
-          </div>
-          <span class="ba__label ba__label--before">قبل</span>
-          <span class="ba__label ba__label--after">بعد</span>
-          <div class="ba__handle" aria-hidden="true"><span class="ba__knob"><svg width="22" height="22"><use href="#icon-drag"/></svg><span class="ba__hint">اسحب</span></span></div>
-          <input class="ba__range" type="range" name="ba-pos" min="0" max="100" value="50" aria-label="حرّك الخط بين قبل وبعد" data-event="before_after_drag">
-        </div>
-        <p class="ba__note" data-field="text">صور توضيحية مؤقتة، هتتبدل بصور قبل وبعد من مشاريع درع التميز.</p>
-      </div>
-    </section>
-
     <!-- ===== S4: Products (carousel) ===== -->
-    <section id="products" class="products section" data-section="products" data-component="pin-products">
+    <section id="products" class="products section on-navy is-deep" data-section="products" data-component="pin-products">
       <div class="pin__inner">
       <div class="container">
         <div class="head head--split">
@@ -394,7 +365,7 @@
 
     <!-- ===== S4b (new): Most requested ===== -->
     <!-- The client confirms which products are the most requested; these three are placeholders. -->
-    <section id="popular" class="popular section" data-section="popular">
+    <section id="popular" class="popular section on-navy" data-section="popular">
       <div class="container">
         <div class="head head--split">
           <h2 class="head__title" data-field="title">الأكثر طلبًا</h2>
@@ -616,7 +587,7 @@
     </section>
 
     <!-- ===== S8: 4 steps (horizontal line along a roof profile) ===== -->
-    <section id="steps" class="steps section" data-section="steps">
+    <section id="steps" class="steps section on-navy is-deep" data-section="steps">
       <img class="steps__bg" data-field="image" src="assets/img/tile-dormers.webp" width="1400" height="928" alt="" loading="lazy">
       <div class="container">
         <h2 class="head__title" data-field="title">من الحسبة للتركيب في 4 خطوات</h2>
@@ -630,10 +601,38 @@
     </section>
 
     <!-- ===== S9: Roofs we installed ===== -->
-    <section id="projects" class="projects section" data-section="projects">
+    <section id="projects" class="projects section on-navy" data-section="projects">
       <div class="container">
-        <div class="head head--split">
+        <div class="head">
           <h2 class="head__title" data-field="title">أسقف ركبناها</h2>
+          
+        </div>
+        <div class="ba">
+          <div class="ba__side">
+            <h3 class="ba__title" data-field="title">نفس السقف… قبل وبعد</h3>
+            <p class="ba__text" data-field="text">اسحب الخط يمين وشمال وشوف الفرق.</p>
+            <div class="ba__tabs seg seg--light" role="tablist" aria-label="اختار المشروع" data-repeater="ba-pairs-tabs">
+          <button class="seg__btn" type="button" role="tab" aria-selected="true" data-item data-ba-tab="0" data-field="title" data-event="before_after_tab">مخزن بسقف صاج</button>
+          <button class="seg__btn" type="button" role="tab" aria-selected="false" data-item data-ba-tab="1" data-field="title" data-event="before_after_tab">فيلا بسقف قرميد</button>
+        </div>
+            <p class="ba__note" data-field="text">صور توضيحية مؤقتة، هتتبدل بصور قبل وبعد من مشاريع درع التميز.</p>
+          </div>
+          <div class="ba__frame" data-component="before-after" data-reveal>
+          <div class="ba__pair" data-ba-pair="0">
+            <img class="ba__img ba__img--after" src="assets/img/roof-new-metal.webp" width="1600" height="1068" alt="بعد: سقف ألواح جديدة نضيفة" loading="lazy" data-field="image">
+            <div class="ba__clip"><img class="ba__img" src="assets/img/roof-rust-barn.webp" width="1400" height="928" alt="قبل: سقف صاج قديم مصدي ومكسور" loading="lazy" data-field="image"></div>
+          </div>
+          <div class="ba__pair" data-ba-pair="1" hidden>
+            <img class="ba__img ba__img--after" src="assets/img/tile-red.webp" width="1400" height="934" alt="بعد: سقف قرميد جديد لونه ثابت" loading="lazy" data-field="image">
+            <div class="ba__clip"><img class="ba__img" src="assets/img/tile-old.webp" width="1400" height="934" alt="قبل: سقف قرميد قديم باهت ومتآكل" loading="lazy" data-field="image"></div>
+          </div>
+          <span class="ba__label ba__label--before">قبل</span>
+          <span class="ba__label ba__label--after">بعد</span>
+          <div class="ba__handle" aria-hidden="true"><span class="ba__knob"><svg width="22" height="22"><use href="#icon-drag"/></svg><span class="ba__hint">اسحب</span></span></div>
+          <input class="ba__range" type="range" name="ba-pos" min="0" max="100" value="50" aria-label="حرّك الخط بين قبل وبعد" data-event="before_after_drag">
+        </div>
+        </div>
+        <div class="projects__bar">
           <div class="chips" role="group" aria-label="فلتر المشاريع" data-component="filter" data-filter-target="projects-grid" data-repeater="project-filters">
             <button class="chip" type="button" aria-pressed="true" data-filter="all" data-item data-field="title" data-event="projects_filter">الكل</button>
             <button class="chip" type="button" aria-pressed="false" data-filter="home" data-item data-field="title" data-event="projects_filter">بيوت وفلل</button>
@@ -646,7 +645,7 @@
           <figure class="project" data-item data-cat="farm"><img src="assets/img/real-blue-roof.webp" width="881" height="829" alt="سطح مبنى بسقف بديل صاج أزرق" loading="lazy" data-field="image"><figcaption><a href="#" data-field="link">[نوع المشروع] · المحافظة</a></figcaption></figure>
           <figure class="project" data-item data-cat="home"><img src="assets/img/real-tile-roof.webp" width="384" height="400" alt="سقف قرميد بلاستيك أحمر" loading="lazy" data-field="image"><figcaption><a href="#" data-field="link">[نوع المشروع] · المحافظة</a></figcaption></figure>
           <figure class="project" data-item data-cat="farm"><img src="assets/img/real-shed.webp" width="384" height="400" alt="جمالون صناعي تحت الإنشاء بسقف ألواح" loading="lazy" data-field="image"><figcaption><a href="#" data-field="link">[نوع المشروع] · المحافظة</a></figcaption></figure>
-          <figure class="project" data-item data-cat="pergola"><img src="assets/img/pergola-wood.webp" width="1200" height="1200" alt="برجولة خشب فوق جلسة في جنينة" loading="lazy" data-field="image"><figcaption><a href="#" data-field="link">[نوع المشروع] · المحافظة</a></figcaption></figure>
+          <figure class="project project--wide" data-item data-cat="pergola"><img src="assets/img/pergola-wood.webp" width="1200" height="1200" alt="برجولة خشب فوق جلسة في جنينة" loading="lazy" data-field="image"><figcaption><a href="#" data-field="link">[نوع المشروع] · المحافظة</a></figcaption></figure>
           <figure class="project project--wide" data-item data-cat="home"><img src="assets/img/villa-aerial.webp" width="1200" height="899" alt="فيلا بسقف قرميد من فوق" loading="lazy" data-field="image"><figcaption><a href="#" data-field="link">[نوع المشروع] · المحافظة</a></figcaption></figure>
           <figure class="project" data-item data-cat="pergola"><img src="assets/img/pergola-patio.webp" width="1000" height="1500" alt="مظلة سقف خشب فوق تراس" loading="lazy" data-field="image" style="--focus:50% 30%"><figcaption><a href="#" data-field="link">[نوع المشروع] · المحافظة</a></figcaption></figure>
         </div>
@@ -656,7 +655,7 @@
     </section>
 
     <!-- ===== S10: From our sites (marquee) ===== -->
-    <section id="sites" class="sites" data-section="sites" aria-labelledby="sites-title">
+    <section id="sites" class="sites on-navy" data-section="sites" aria-labelledby="sites-title">
       <div class="container sites__head">
         <h2 class="head__title" id="sites-title" data-field="title">من مواقع شغلنا</h2>
         <span class="tag tag--dark">من الإنترنت</span>
@@ -675,7 +674,7 @@
     </section>
 
     <!-- ===== S11: Clients ===== -->
-    <section id="reviews" class="reviews section" data-section="reviews">
+    <section id="reviews" class="reviews section on-navy is-deep" data-section="reviews">
       <div class="container reviews__grid" data-component="slider">
         <div class="reviews__side">
           <h2 class="head__title" data-field="title">عملاء ركبوا عندنا</h2>
@@ -773,7 +772,7 @@
     </section>
 
     <!-- ===== S15: FAQ ===== -->
-    <section id="faq" class="faq section" data-section="faq">
+    <section id="faq" class="faq section on-navy" data-section="faq">
       <div class="container faq__grid">
         <div class="faq__side">
           <h2 class="head__title" data-field="title">أسئلة بتوصلنا كل يوم</h2>
@@ -791,7 +790,7 @@
     </section>
 
     <!-- ===== S16 (new): Branches ===== -->
-    <section id="branches" class="branches section" data-section="branches">
+    <section id="branches" class="branches section on-navy is-deep" data-section="branches">
       <div class="container">
         <h2 class="head__title" data-field="title">فرعين: 6 أكتوبر والبساتين</h2>
         <div class="branches__grid" data-repeater="branches">
@@ -834,11 +833,24 @@
   </main>
 
   <footer class="site-footer" data-section="footer">
-    <div class="container site-footer__grid">
-      <div class="site-footer__brand">
+    <div class="container site-footer__top">
+      <div class="site-footer__intro">
+        <div class="site-footer__brand">
         <img src="assets/img/logo-mark.webp" width="600" height="822" alt="درع التميز" loading="lazy">
         <p>توريد وتركيب أسقف UPVC في مصر</p>
       </div>
+        <div class="site-footer__call">
+          <a class="site-footer__phone" href="tel:+201002020182" data-event="phone_click"><bdi dir="ltr">0100 202 0182</bdi></a>
+          <p class="site-footer__addr">مواعيد العمل: السبت – الخميس 9 ص – 6 م</p>
+          <a class="btn btn--wa" href="https://wa.me/201002020182?text=السلام عليكم، محتاج استفسار عن سقف لبيتي" target="_blank" rel="noopener" data-field="button" data-event="whatsapp_click"><svg width="20" height="20" aria-hidden="true"><use href="#icon-whatsapp"/></svg>كلمنا واتساب</a>
+        </div>
+      </div>
+      <div class="site-footer__map">
+        <iframe title="خريطة فرع 6 أكتوبر" src="https://maps.google.com/maps?q=6%20October%20City%20Giza%20Egypt&amp;z=12&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="site-footer__map-link" href="https://www.google.com/maps/search/?api=1&amp;query=6 أكتوبر – الحي الثالث – مجاورة 8 – شارع 43 – عمارة 1761" target="_blank" rel="noopener" data-event="map_click"><svg width="18" height="18" aria-hidden="true"><use href="#icon-pin"/></svg>افتح الخريطة</a>
+      </div>
+    </div>
+    <div class="container site-footer__grid">
       <nav aria-labelledby="f-products"><h2 id="f-products">المنتجات</h2><ul data-repeater="footer-products">
         <li data-item><a href="#products" data-field="link">كل أنواع بديل الصاج</a></li>
         <li data-item><a href="#products" data-field="link">بديل صاج مصري</a></li>
@@ -849,7 +861,8 @@
       <nav aria-labelledby="f-tools"><h2 id="f-tools">أدوات</h2><ul data-repeater="footer-tools">
         <li data-item><a href="#calc" data-field="link">حاسبة الأسقف</a></li>
         <li data-item><a href="#" data-field="link">اطلب معاينة</a></li>
-      </ul><h2>الشركة</h2><ul data-repeater="footer-company">
+      </ul></nav>
+      <nav aria-labelledby="f-company"><h2 id="f-company">الشركة</h2><ul data-repeater="footer-company">
         <li data-item><a href="#" data-field="link">من نحن</a></li>
         <li data-item><a href="#" data-field="link">الضمان</a></li>
         <li data-item><a href="#" data-field="link">الشحن والتوصيل</a></li>
@@ -857,14 +870,9 @@
       <div><h2>تواصل</h2>
         <p class="site-footer__addr"><strong>فرع 6 أكتوبر (الإدارة والمخزن)</strong>6 أكتوبر – الحي الثالث – مجاورة 8 – شارع 43 – عمارة 1761</p>
         <p class="site-footer__addr"><strong>فرع البساتين (المعرض التجاري)</strong>البساتين – شارع 306 – ناصية فرغلي</p>
-        <p class="site-footer__addr">مواعيد العمل: السبت – الخميس 9 ص – 6 م</p>
-        <a class="site-footer__phone" href="tel:+201002020182" data-event="phone_click"><bdi dir="ltr">0100 202 0182</bdi></a>
-      </div>
-      <div class="site-footer__map">
-        <iframe title="خريطة فرع 6 أكتوبر" src="https://maps.google.com/maps?q=6%20October%20City%20Giza%20Egypt&amp;z=12&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <a class="site-footer__map-link" href="https://www.google.com/maps/search/?api=1&amp;query=6 أكتوبر – الحي الثالث – مجاورة 8 – شارع 43 – عمارة 1761" target="_blank" rel="noopener" data-event="map_click"><svg width="18" height="18" aria-hidden="true"><use href="#icon-pin"/></svg>افتح الخريطة</a>
       </div>
     </div>
+    <svg class="site-footer__skyline" viewBox="0 0 1440 152" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="thin" d="M30 150v-20M30 116.0a10 10 0 1 1 -0.1 0z"/><path d="M70 150V88h120v62M60 92L130.0 44l70.0 48"/><path class="thin" d="M98.5 65.6H161.5M79.6 78.56H180.4M91.6 150v-34.1h24.0v34.1M139.6 106.6h28.799999999999997v18.599999999999998h-28.799999999999997z"/><path d="M233 150V96M317 150V96M219 96H331M219 86H331"/><path class="thin" d="M225 86l10 -8M238 86l10 -8M250 86l10 -8M262 86l10 -8M275 86l10 -8M288 86l10 -8M300 86l10 -8M312 86l10 -8M325 86l10 -8"/><path d="M365 150V88L480.0 48L595 88V150M365 88H595"/><path class="thin" d="M388 80V92M411 72V84M434 64V76M457 56V68M480 48V60M503 56V68M526 64V76M549 72V84M572 80V92M434.0 150v-37.199999999999996h92.0v37.199999999999996"/><path class="thin" d="M625 150v-26M625 105.80000000000001a13 13 0 1 1 -0.1 0z"/><path d="M660 150V92Q755.0 30 850 92V150"/><path class="thin" d="M672 92Q755.0 46 838 92M707.5 150V70M755.0 150V61M802.5 150V70"/><path d="M895 150V80h140v70M885 84L965.0 30l80.0 54"/><path class="thin" d="M929.0 54.3H1001.0M907.4 68.88H1022.6M920.2 150v-38.5h28.0v38.5M976.2 101.0h33.6v21.0h-33.6z"/><path class="thin" d="M1065 150v-20M1065 116.0a10 10 0 1 1 -0.1 0z"/><path d="M1095 150V96L1190.0 64L1285 96V150M1095 96H1285"/><path class="thin" d="M1114 90V102M1133 83V95M1152 77V89M1171 70V82M1190 64V76M1209 70V82M1228 77V89M1247 83V95M1266 90V102M1152.0 150v-32.4h76.0v32.4"/><path d="M1318 150V102M1392 150V102M1304 102H1406M1304 92H1406"/><path class="thin" d="M1310 92l10 -8M1321 92l10 -8M1332 92l10 -8M1344 92l10 -8M1355 92l10 -8M1366 92l10 -8M1378 92l10 -8M1389 92l10 -8M1400 92l10 -8"/><path d="M0 150H1440"/></svg>
     <div class="container site-footer__bottom">
       <p>© درع التميز للمقاولات والتوريدات <span class="num">2026</span> · سجل تجاري رقم <span class="num">000000</span> · <a href="#">سياسة الخصوصية</a></p>
       <p class="site-footer__credit">تصميم وتطوير <a href="https://eng-ahmedhatem.com/" target="_blank" rel="noopener"><bdi dir="ltr">Eng. Ahmed Hatem</bdi></a></p>
