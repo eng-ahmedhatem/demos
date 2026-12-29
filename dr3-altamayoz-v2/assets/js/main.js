@@ -323,7 +323,7 @@
       const shape = form.querySelector('input[name="shape"]:checked')?.value;
       const tile = form.querySelector('input[name="material"]:checked')?.value === 'tile';
       prev.querySelectorAll('[data-shape]').forEach((g) => g.toggleAttribute('data-on', g.dataset.shape === shape));
-      prev.style.setProperty('--roof', tile ? '#b5532a' : '#ecebe4');
+      prev.dataset.mat = tile ? 'tile' : 'sheet';
       if (lab) lab.textContent = [form.querySelector('input[name="material"]:checked'), form.querySelector('input[name="shape"]:checked')].map((i) => i?.closest('label')?.textContent.trim()).join(' · ');
     };
     form.addEventListener('change', draw);

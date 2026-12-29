@@ -50,7 +50,7 @@
   --section-y: clamp(4rem, 2.6rem + 6vw, 8.5rem);
   --gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem);
   --container: 80rem;
-  --header-h: 7.25rem;               /* top bar + header row */
+  --header-h: 8rem;               /* top bar + header row */
 
   --radius-1: 10px;
   --radius-2: 18px;
